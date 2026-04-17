@@ -8,48 +8,65 @@
 import SwiftUI
 
 struct FirstScreen: View {
+
     var body: some View {
-        
+
+        // MARK: NavStack - Start
         NavigationStack {
-            VStack(spacing: 32) {
+            // MARK: VStack Wrapper - Start
+            VStack {
 
-                // Greeting Text
-                VStack(spacing: 8) {
-                    Text("Shalom! 👋")
-                        .font(.system(size: 38, weight: .bold, design: .rounded))
-
-                    Text("Mari mulai refleksi rohanimu hari ini!")
-                        .font(.system(size: 16, weight: .medium, design: .rounded))
-                        .foregroundColor(.secondary)
-                        .multilineTextAlignment(.center)
-                }
-                .padding()
-
-                // Reflection cards will appear here
+                // MARK: Status Bar Spacer - Start
                 Spacer()
+                    .frame(height: 20)
+                // MARK: Status Bar Spacer - End
 
-                // Action Button
-                NavigationLink {
-                    SecondScreen()
-                } label: {
-                    HStack(spacing: 10) {
-                        Image(systemName: "plus.circle.fill")
-                            .font(.system(size: 20, weight: .semibold))
-                        Text("Mulai Refleksi Baru")
-                            .font(.system(size: 17, weight: .semibold, design: .rounded))
-                    }
-                    .foregroundColor(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
-                    .background(Color.accentColor)
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
+                // MARK: VStack Title - Start
+                VStack(alignment: .leading) {
+                    Text("Reflections")
+                        .font(.system(.largeTitle, design: .rounded))
+                        .fontWeight(.bold)
+                        .foregroundStyle(Color.primaryButtonAndText)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(.horizontal, 24)
-                .padding(.bottom, 48)
+                // MARK: VStack Title - End
+
+                // MARK: Reflection History - Start
+                VStack {
+                    Spacer()
+                    Text("Belum ada refleksi\nMari bicara pada-Nya")
+                        .font(.body)
+                        .italic()
+                        .foregroundColor(Color.gray)
+                        .multilineTextAlignment(.center)
+                    Spacer()
+                }
+                // MARK: Reflection History - End
+
+                // MARK: HStack NavLink - Start
+                HStack {
+                    Spacer()
+                    NavigationLink {
+                        SecondScreen()
+                    } label: {
+                        Image(systemName: "plus")
+                            .foregroundColor(.white)
+                            .font(.title2.bold())
+                            .frame(width: 41, height: 41)
+                            .background(Color.primaryButtonAndText)
+                            .clipShape(RoundedRectangle(cornerRadius: 20))
+                            .shadow(radius: 1)
+                    }
+                }
+                .padding(.trailing, 20)
+                // MARK: HStack NavLink - End
+
             }
-            .padding(.horizontal, 24)
+            .padding(.horizontal)
+            // MARK: VStack Wrapper - End
         }
-        
+        // NavStack - End
+
     }
 }
 

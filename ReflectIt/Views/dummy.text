@@ -1,0 +1,333 @@
+//
+//  zstack.swift
+//  ReflectIt
+//
+//  Created by Walker Valentinus Simanjuntak on 13/04/26.
+//
+
+//import SwiftUI
+//
+//struct zstack: View {
+//    var body: some View {
+//        VStack {
+//        ZStack {
+//            RoundedRectangle(cornerRadius: 10)
+//                .frame(width: .infinity, height: 80)
+//            VStack{
+//                Text("Hello")
+//                    .background(.yellow)
+//                    .foregroundColor(.black)
+//                Text("Hello")
+//                    .background(.yellow)
+//                    .foregroundColor(.black)
+//                Text("Hello")
+//                    .background(.yellow)
+//                    .foregroundColor(.black)
+//                Text("dfgdshgsdfhgdfhsdfhdsghhdsfhsdfhsf")
+//                    .background(.yellow)
+//                    .foregroundColor(.black)
+//            }
+//        }
+//        
+//                VStack{
+//                    RoundedRectangle(cornerRadius: 10)
+//                        .frame(width: .infinity, height: 80)
+//                    Text("Hello")
+//                        .background(.yellow)
+//                        .foregroundColor(.black)
+//                    Text("wgw")
+//                        .background(.yellow)
+//                        .foregroundColor(.black)
+//                    Text("wgwg")
+//                        .background(.yellow)
+//                        .foregroundColor(.black)
+//                    Text("wgw")
+//                        .background(.yellow)
+//                        .foregroundColor(.black)
+//                    
+//                        Text("Hello")
+//                            .background(.yellow)
+//                            .foregroundColor(.black)
+//                    Text("Hello")
+//                        .background(.yellow)
+//                        .foregroundColor(.black)
+//                }
+//                .padding()
+//                .background(.red)
+//    }
+//        
+//    }
+//}
+//
+//#Preview {
+//    zstack()
+//}
+
+-------------------------------- FIRST SCREEN ----------------------------------
+
+
+
+// Navigation Start
+NavigationStack {
+    // VStack Layout Start
+    VStack {
+
+        // MARK: Greeting Text
+        
+        // VStack Text Start
+        VStack(spacing: 8) {
+            Text("Shalom! 👋")
+                .font(.system(
+                    size: 38,
+                    weight: .bold,
+                    design: .rounded)
+                )
+
+            // Ask Mentor: Why do i have to delete .font so it can be italic?
+            // Answer: Italic identified as a design, the problem is the .rounded modifier identified as a design by the compiler
+            Text("Mari bicara pada-Nya")
+                .italic()
+                .foregroundColor(.secondary)
+                .multilineTextAlignment(.center)
+        }
+        .padding()
+        // VStack Text End
+
+        // MARK: Reflection Card
+        Spacer()
+
+        // MARK: Action Button
+        NavigationLink {
+            ExpandingCardListView()
+        } label: {
+            HStack(spacing: 10) {
+                Text("Mulai")
+                    .font(.system(size: 17, weight: .semibold, design: .rounded))
+            }
+            .foregroundColor(.black)
+            .frame(maxWidth: 100)
+            .padding(.vertical, 16)
+            .background(Color(buttonColorName))
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+        }
+    }
+    .padding(.horizontal, 24)
+    // VStack Layout End
+}
+// Navigation End
+
+-------------------------------- SECOND SCREEN ----------------------------------
+
+// Navigation Stack Start
+
+NavigationStack {
+    
+    // VStack Layout Start
+    VStack(spacing: 32) {
+        
+        ScrollView {
+            // MARK: Greeting Text
+            
+            // VStack Text Start
+            VStack(spacing: 8) {
+                Text("Halo,")
+                    .font(.system(
+                        size: 38,
+                        weight: .bold,
+                        design: .rounded)
+                    )
+
+                // Ask Mentor: Why do i have to delete .font so it can be italic?
+                Text("Apa yang kamu rasakan hari ini?")
+                    .italic()
+                    .foregroundColor(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            .padding()
+            // VStack Text End
+
+            // MARK: Emoji Card
+            ExpandingCardListView()
+            
+
+            // MARK: Action Button
+            NavigationLink {
+                ThirdScreen()
+            } label: {
+                HStack(spacing: 10) {
+                    Text("Selanjutnya")
+                        .font(.system(size: 17, weight: .semibold, design: .rounded))
+                }
+                .foregroundColor(.black)
+                .frame(maxWidth: 150)
+                .padding(.vertical, 16)
+                .background(Color.accentColor)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+            }
+        }
+        .padding(.horizontal, 24)
+        // VStack Layout End
+        }
+
+        
+    
+}
+
+// Navigation Stack End
+
+
+-------------------------------- THIRD SCREEN ----------------------------------
+
+
+        ScrollView {
+            VStack(spacing: 24) {
+
+                // MARK: - Header
+                VStack(spacing: 6) {
+                    Text("Refleksi Harianmu")
+                        .font(.title2)
+                        .fontWeight(.bold)
+                        .foregroundColor(.primary)
+                    Text("Berdasarkan emosi yang kamu rasakan")
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                }
+                .padding(.top, 24)
+
+                // MARK: - Bible Verse Card
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "book.closed.fill")
+                            .foregroundColor(.indigo)
+                        Text("Firman Tuhan")
+                            .font(.headline)
+                            .foregroundColor(.indigo)
+                    }
+
+                    Text(bibleVerseContent)
+                        .font(.body)
+                        .italic()
+                        .foregroundColor(.primary)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    Text("— \(bibleVerse)")
+                        .font(.footnote)
+                        .fontWeight(.semibold)
+                        .foregroundColor(.indigo.opacity(0.8))
+                }
+                .padding(20)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(
+                    RoundedRectangle(cornerRadius: 16)
+                        .fill(Color.indigo.opacity(0.08))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16)
+                        .stroke(Color.indigo.opacity(0.2), lineWidth: 1)
+                )
+                .padding(.horizontal, 20)
+
+                // MARK: - Song Card
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "music.note")
+                            .foregroundColor(.pink)
+                        Text("Lagu Untukmu")
+                            .font(.headline)
+                            .foregroundColor(.pink)
+                    }
+
+                    HStack(spacing: 14) {
+                        ZStack {
+                            Circle()
+                                .fill(Color.pink.opacity(0.15))
+                                .frame(width: 52, height: 52)
+                            Image(systemName: "music.quarternote.3")
+                                .font(.title3)
+                                .foregroundColor(.pink)
+                        }
+
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(songTitle)
+                                .font(.title3)
+                                .fontWeight(.semibold)
+                                .foregroundColor(.primary)
+                            Text("Sebuah lagu untuk menemanimu")
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                        }
+
+                        Spacer()
+                    }
+                }
+                .padding(20)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(
+                    RoundedRectangle(cornerRadius: 16)
+                        .fill(Color.pink.opacity(0.06))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16)
+                        .stroke(Color.pink.opacity(0.2), lineWidth: 1)
+                )
+                .padding(.horizontal, 20)
+
+                // MARK: - Journaling Card
+                Button(action: {
+                    showJournalingModal = true
+                }) {
+                    VStack(alignment: .leading, spacing: 12) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "pencil.and.list.clipboard")
+                                .foregroundColor(.teal)
+                            Text("Jurnal Refleksi")
+                                .font(.headline)
+                                .foregroundColor(.teal)
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.subheadline)
+                                .foregroundColor(.teal.opacity(0.6))
+                        }
+
+                        Text(
+                            "Luangkan waktu sejenak untuk hadir di hadapan Tuhan dan tuangkan hatimu dalam sebuah doa."
+                        )
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                        HStack {
+                            Spacer()
+                            Label("Mulai Menulis", systemImage: "square.and.pencil")
+                                .font(.subheadline)
+                                .fontWeight(.semibold)
+                                .foregroundColor(.white)
+                                .padding(.horizontal, 20)
+                                .padding(.vertical, 10)
+                                .background(Color.teal)
+                                .clipShape(Capsule())
+                            Spacer()
+                        }
+                        .padding(.top, 4)
+                    }
+                    .padding(20)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(
+                        RoundedRectangle(cornerRadius: 16)
+                            .fill(Color.teal.opacity(0.07))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(Color.teal.opacity(0.2), lineWidth: 1)
+                    )
+                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 32)
+            }
+        }
+        .background(Color(.systemGroupedBackground).ignoresSafeArea())
+        .sheet(isPresented: $showJournalingModal) {
+            JournalingModalView()
+        }
