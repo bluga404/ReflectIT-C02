@@ -8,15 +8,19 @@
 import SwiftUI
 
 struct JournalingModalView: View {
-    let emotion: String = "Happy"
+    let emotion: String = "Senang"
     let bibleVerse: String = "Psalm 23:4"
-
+    
     @Environment(\.dismiss) private var dismiss
 
-    @State private var thankfulText: String = ""
-    @State private var reasonText: String = ""
-    @State private var reminderText: String = ""
-    @State private var actionText: String = ""
+    // Binding yang sudah kamu buat sebelumnya
+    @Binding var thankfulText: String
+    @Binding var reasonText: String
+    @Binding var reminderText: String
+    @Binding var actionText: String
+    
+    // Tambahkan closure ini untuk mengirim balik model yang sudah jadi
+    var onSave: (JournalItem) -> Void
 
     var body: some View {
         NavigationStack {
@@ -47,7 +51,7 @@ struct JournalingModalView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                             .overlay(
                                 RoundedRectangle(cornerRadius: 10)
-                                    .stroke(Color.teal.opacity(0.4), lineWidth: 1)
+                                    .stroke(Color.secondaryButtonAndText.opacity(0.4), lineWidth: 1)
                             )
                     }
 
@@ -70,7 +74,7 @@ struct JournalingModalView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                         .overlay(
                             RoundedRectangle(cornerRadius: 10)
-                                .stroke(Color.teal.opacity(0.4), lineWidth: 1)
+                                .stroke(Color.secondaryButtonAndText.opacity(0.4), lineWidth: 1)
                         )
                     }
 
@@ -89,7 +93,7 @@ struct JournalingModalView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 10))
                         .overlay(
                             RoundedRectangle(cornerRadius: 10)
-                                .stroke(Color.teal.opacity(0.4), lineWidth: 1)
+                                .stroke(Color.secondaryButtonAndText.opacity(0.4), lineWidth: 1)
                         )
 
                     Divider()
@@ -109,24 +113,9 @@ struct JournalingModalView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 10))
                             .overlay(
                                 RoundedRectangle(cornerRadius: 10)
-                                    .stroke(Color.teal.opacity(0.4), lineWidth: 1)
+                                    .stroke(Color.secondaryButtonAndText.opacity(0.4), lineWidth: 1)
                             )
                     }
-
-                    // Submit Button
-                    Button(action: {
-                        dismiss()
-                    }) {
-                        Text("Simpan Refleksiku")
-                            .font(.headline)
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 14)
-                            .background(Color.teal)
-                            .clipShape(RoundedRectangle(cornerRadius: 14))
-                    }
-                    .padding(.top, 8)
-                    .padding(.bottom, 32)
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
@@ -135,10 +124,26 @@ struct JournalingModalView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Tutup") {
+                    Button("X") {
+                        // add function to alert user
                         dismiss()
                     }
-                    .foregroundColor(.teal)
+                    .foregroundColor(.red)
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("", systemImage: "checkmark") {
+                        // add function to save
+                        let newItem = JournalItem(
+                            thankfulText: thankfulText,
+                            reasonText: reasonText,
+                            reminderText: reminderText,
+                            actionText: actionText
+                        )
+                        
+                        onSave(newItem)
+                        
+                        dismiss()
+                    }
                 }
             }
         }
@@ -146,5 +151,13 @@ struct JournalingModalView: View {
 }
 
 #Preview {
-    JournalingModalView()
+    JournalingModalView(
+            thankfulText: .constant(""),
+            reasonText: .constant(""),
+            reminderText: .constant(""),
+            actionText: .constant(""),
+            onSave: { _ in
+                // Kosongkan saja untuk kebutuhan preview
+            }
+        )
 }

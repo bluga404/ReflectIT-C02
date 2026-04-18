@@ -8,111 +8,82 @@
 import SwiftUI
 
 struct ThirdScreen: View {
+    @Environment(\.dismiss) private var dismiss
+    
     @State private var showJournalingModal = false
-
-    let emotion = "marah"
+    @State private var thankfulText = ""
+    @State private var reasonText = ""
+    @State private var reminderText = ""
+    @State private var actionText = ""
+    @State private var savedJournals: [JournalItem] = []
+    
     let bibleVerse = "Mazmur 118:18"
     let bibleVerseContent = "\"Lebih baik berlindung pada TUHAN dari pada percaya kepada manusia.\""
     let songTitle = "Pelangi Kasihmu"
 
     var body: some View {
-        ScrollView {
-            // MARK: VStack Wraper - Start
-            VStack (alignment: .center, spacing: 20) {
-                // MARK: VStack Text - Start
-                VStack (alignment: .center, spacing:4) {
-                    Text("Janji-Nya Untukmu")
-                        .font(.system(.largeTitle,
-                                      design: .rounded))
-                        .fontWeight(.bold)
-                    Text("Berikut ayat Alkitab dan lagu rohani yang mungkin relate dengan perasaanmu sekarang!")
-                        .font(.subheadline)
-                        .italic()
-                        .foregroundColor(.secondary)
-                        .multilineTextAlignment(.center)
-                }
-                .padding(.top, 20)
-                
-                // MARK: VStack Text - End
-                
-                // MARK: Verse, Song, Journal - Start
-                VStack (spacing: 30) {
+            ScrollView {
+                // MARK: VStack Wraper - Start
+                VStack (alignment: .center, spacing: 20) {
+                    
                     // MARK: - Bible Verse Card
                     VStack(alignment: .leading, spacing: 12) {
                         HStack(spacing: 8) {
                             Image(systemName: "book.closed.fill")
-                                .foregroundColor(.black)
+                                .foregroundColor(.white)
                             Text("Firman Tuhan")
-                                .font(.headline)
-                                .foregroundColor(.black)
+                                .font(.title2.bold())
+                                .foregroundColor(.white)
                         }
 
                         Text(bibleVerseContent)
                             .font(.body)
                             .italic()
-                            .foregroundColor(.primary)
+                            .foregroundColor(.white)
                             .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
 
                         Text("— \(bibleVerse)")
                             .font(.footnote)
                             .fontWeight(.semibold)
-                            .foregroundColor(.black.opacity(0.8))
+                            .foregroundColor(.white)
                     }
                     .padding(20)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(
                         RoundedRectangle(cornerRadius: 16)
-                            .fill(Color.accentColor.opacity(0.08))
+                            .fill(Color.primaryButtonAndText.opacity(0.8))
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 16)
-                            .stroke(Color.black.opacity(0.2), lineWidth: 1)
+                            .stroke(Color.white.opacity(0.9), lineWidth: 1)
                     )
                     .padding(.horizontal, 20)
                     
+                    
                     // MARK: - Song Card
                     VStack(alignment: .leading, spacing: 12) {
-//                        HStack(spacing: 8) {
-//                            Image(systemName: "music.note")
-//                                .foregroundColor(.black)
-//                            Text("Lagu Untukmu")
-//                                .font(.headline)
-//                                .foregroundColor(.black)
-//                        }
-
-                        HStack(spacing: 14) {
-                            ZStack {
-                                Circle()
-                                    .fill(Color.accentColor.opacity(0.4))
-                                    .frame(width: 52, height: 52)
-                                Image(systemName: "music.quarternote.3")
-                                    .font(.title3)
-                                    .foregroundColor(.black)
-                            }
-
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(songTitle)
-                                    .font(.title3)
-                                    .fontWeight(.semibold)
-                                    .foregroundColor(.primary)
-                                Text("Sebuah lagu untuk menemanimu")
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
-                            }
-
-                            Spacer()
+                        HStack(spacing: 8) {
+                            Image(systemName: "music.note")
+                                .foregroundColor(.white)
+                            Text("Lagu Untukmu")
+                                .font(.title2.bold())
+                                .foregroundColor(.white)
                         }
+
+                        Text(songTitle)
+                            .font(.body)
+                            .foregroundColor(.white)
                     }
                     .padding(20)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(
                         RoundedRectangle(cornerRadius: 16)
-                            .fill(Color.accentColor.opacity(0.06))
+                            .fill(Color.primaryButtonAndText.opacity(0.8))
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 16)
-                            .stroke(Color.black.opacity(0.2), lineWidth: 1)
+                            .stroke(Color.white.opacity(0.9), lineWidth: 1)
                     )
                     .padding(.horizontal, 20)
                     
@@ -123,56 +94,74 @@ struct ThirdScreen: View {
                         VStack(alignment: .leading, spacing: 12) {
                             HStack(spacing: 8) {
                                 Image(systemName: "pencil.and.list.clipboard")
-                                    .foregroundColor(.black)
+                                    .foregroundColor(.white)
                                 Text("Jurnal Refleksi")
-                                    .font(.headline)
-                                    .foregroundColor(.black)
+                                    .font(.title2.bold())
+                                    .foregroundColor(.white)
+                                
+                                Spacer()
+                                
+                                Image(systemName: "chevron.right")
+                                    .font(.body)
+                                    .foregroundColor(.white)
+                                    .fontWeight(.bold)
                             }
-
+                            
                             Text(
-                                "Luangkan waktu sejenak untuk hadir di hadapan Tuhan dan tuangkan hatimu dalam sebuah doa."
+                                "Luangkan waktu sejenak untuk berdoa pada Tuhan dan tuangkan perasaanmu dalam sebuah refleksi rohani."
                             )
-                            .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .font(.body)
+                            .foregroundColor(.white)
                             .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
-
-                            HStack {
-                                Spacer()
-                                Label("Mulai Menulis", systemImage: "square.and.pencil")
-                                    .font(.subheadline)
-                                    .fontWeight(.semibold)
-                                    .foregroundColor(.white)
-                                    .padding(.horizontal, 20)
-                                    .padding(.vertical, 10)
-                                    .background(Color.teal)
-                                    .clipShape(Capsule())
-                                Spacer()
-                            }
-                            .padding(.top, 4)
                         }
                         .padding(20)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(
                             RoundedRectangle(cornerRadius: 16)
-                                .fill(Color.accentColor.opacity(0.07))
+                                .fill(Color.primaryButtonAndText)
                         )
                         .overlay(
                             RoundedRectangle(cornerRadius: 16)
-                                .stroke(Color.black.opacity(0.2), lineWidth: 1)
+                                .stroke(Color.white, lineWidth: 2)
                         )
                     }
                     .padding(.horizontal, 20)
-                    .padding(.bottom, 32)
                     .sheet(isPresented: $showJournalingModal) {
-                        JournalingModalView()
+                        JournalingModalView(
+                            thankfulText: $thankfulText, reasonText: $reasonText, reminderText: $reminderText, actionText: $actionText, onSave: { newItem in
+                                // 1. Tangkap objek JournalItem yang baru dibuat
+                                print("Data ditangkap: \(newItem.thankfulText)")
+                                
+                                // 2. Kamu bisa simpan ke array atau proses untuk dataset AI
+                                // savedJournals.append(newItem)
+                            }
+                        )
                     }
+                    
+                    // MARK: - TOMBOL SELESAI (KE FIRST SCREEN)
+                    Button(action: {
+                        dismiss()
+                    }) {
+                        Text("Selesai & Kembali")
+                            .font(.headline)
+                            .foregroundColor(.white)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 16)
+                            .background(Color.primaryButtonAndText) // Latar putih agar beda dengan card
+                            .clipShape(RoundedRectangle(cornerRadius: 16))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 16)
+                                    .stroke(Color.white, lineWidth: 2)
+                            )
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.top, 10) // Memberi jarak sedikit dari card atasnya
+                    
                 }
-                // MARK: Verse, Song, Journal - End
+                .padding()
+                // MARK: VStack Wraper - End
             }
-            .padding()
-            // MARK: VStack Wraper - End
-        }
     }
 }
 
