@@ -37,6 +37,7 @@ struct FirstScreen: View {
     /// Because `JournalStore` is `@Observable`, SwiftUI automatically
     /// re-renders this view whenever a new entry is appended.
     @Environment(JournalStore.self) private var journalStore
+    @Environment(\.colorScheme) var colorScheme
 
     // MARK: - Navigation state
 
@@ -68,7 +69,7 @@ struct FirstScreen: View {
                     Text("Reflections")
                         .font(.system(.largeTitle, design: .rounded))
                         .fontWeight(.bold)
-                        .foregroundStyle(Color.white)
+                        .foregroundStyle(colorScheme == .dark ? .white : .black)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
 

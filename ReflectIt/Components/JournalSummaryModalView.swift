@@ -120,7 +120,7 @@ struct JournalSummaryModalView: View {
                     Button {
                         dismiss()
                     } label: {
-                        Image(systemName: "xmark.circle.fill")
+                        Image(systemName: "xmark")
                             .symbolRenderingMode(.hierarchical)
                             .foregroundColor(.secondary)
                             .font(.title3)

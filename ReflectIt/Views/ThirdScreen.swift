@@ -87,6 +87,9 @@ struct ThirdScreen: View {
 
     /// The title of the worship song displayed and saved with the entry.
     let songTitle = "Pelangi Kasihmu"
+    
+    
+    @Environment(\.colorScheme) var colorScheme
 
     // MARK: - Body
 
@@ -122,7 +125,7 @@ struct ThirdScreen: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(
                     RoundedRectangle(cornerRadius: 16)
-                        .fill(Color.primaryButtonAndText.opacity(0.5))
+                        .fill(Color.primaryButtonAndText.opacity(colorScheme == .dark ? 0.5 : 0.8))
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 16)
@@ -149,7 +152,7 @@ struct ThirdScreen: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(
                     RoundedRectangle(cornerRadius: 16)
-                        .fill(Color.primaryButtonAndText.opacity(0.5))
+                        .fill(Color.primaryButtonAndText.opacity(colorScheme == .dark ? 0.5 : 0.8))
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 16)

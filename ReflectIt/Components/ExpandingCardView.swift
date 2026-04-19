@@ -36,6 +36,7 @@ struct ExpandingCardView: View {
     /// Driving layout from a parent-owned bool (rather than local `@State`)
     /// guarantees that only one card can be expanded at a time.
     var isExpanded: Bool
+    @Environment(\.colorScheme) var colorScheme
 
     // MARK: - Body
 
@@ -69,7 +70,7 @@ struct ExpandingCardView: View {
         // Height animates between the two states when isExpanded changes.
         .frame(height: isExpanded ? 178 : 77)
         // Full opacity when expanded (selected), half-opacity when collapsed.
-        .background(Color(isExpanded ? .primaryButtonAndText : item.color.opacity(0.5)))
+        .background(Color(isExpanded ? .primaryButtonAndText : item.color.opacity(colorScheme == .dark ? 0.5 : 0.8)))
         .cornerRadius(20)
         // Subtle drop shadow using the card's accent color.
         .shadow(
