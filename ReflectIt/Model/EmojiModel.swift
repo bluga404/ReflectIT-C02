@@ -73,7 +73,7 @@ extension EmojiItem {
         ),
         EmojiItem(
             emojiName: "Marah",
-            emoji: "😡",
+            emoji: "😤",
             color: .primaryButtonAndText,
             description:
                 "Pilih emoji ini jika kamu merasakan marah akan sesuatu, benci akan orang lain, atau merasa kesal yang mendalam."
@@ -101,7 +101,7 @@ extension EmojiItem {
         ),
         EmojiItem(
             emojiName: "Jijik",
-            emoji: "🤢",
+            emoji: "🤮",
             color: .primaryButtonAndText,
             description:
                 "Gunakan jika kamu merasa tidak suka, merendahkan, atau merasa ada sesuatu yang tidak sejalan dengan nilai-nilaimu."

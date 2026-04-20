@@ -9,256 +9,159 @@ import SwiftUI
 
 // MARK: - ThirdScreen
 
-/// The resources and journaling screen — the final step in the reflection flow.
+/// The "Bahan Refleksi" screen — the third step in the reflection flow.
 ///
-/// `ThirdScreen` presents three pieces of content based on the emotion
-/// the user selected on ``SecondScreen``:
-/// 1. **Bible verse card** — a scripture to meditate on.
-/// 2. **Song card** — a worship song recommendation.
-/// 3. **Journaling card** — a button that opens ``JournalingModalView``
-///    where the user writes their guided reflection.
+/// Shows a centered header, a Bible verse card, and a worship song card,
+/// then offers a "Mulai Refleksi" button that pushes ``ReflectionFlowView``
+/// to begin the 5-step guided journal.
 ///
-/// When the user saves a reflection inside the modal, a new ``JournalItem``
-/// is appended to ``JournalStore``. The "Selesai" button then calls
-/// `dismissToRoot()`, jumping directly back to ``FirstScreen`` so the user
-/// can immediately see their new history card.
-///
-/// ## Navigation
-/// Like ``SecondScreen``, `ThirdScreen` does **not** own a `NavigationStack`.
-/// It lives inside the single stack owned by ``FirstScreen``.
+/// All content constants (verse, song, artist) live here and are forwarded
+/// to ``ReflectionFlowView`` so they can be stored inside ``JournalItem``
+/// when the user finishes the reflection.
 struct ThirdScreen: View {
-
-    // MARK: - Environment
-
-    /// The environment action that resets ``FirstScreen``'s `NavigationPath`
-    /// to empty, popping both this screen and ``SecondScreen`` in one step.
-    ///
-    /// Injected by ``FirstScreen`` via:
-    /// `.environment(\.dismissToRoot) { navigationPath = NavigationPath() }`
-    @Environment(\.dismissToRoot) private var dismissToRoot
-
-    /// The shared journal store injected from ``ReflectItApp``.
-    ///
-    /// New ``JournalItem`` entries are appended here when the user saves
-    /// a reflection, making them immediately visible on ``FirstScreen``.
-    @Environment(JournalStore.self) private var journalStore
 
     // MARK: - Input
 
-    /// The emotion the user selected on ``SecondScreen``.
-    ///
-    /// Passed into ``JournalingModalView`` so the reflection prompt reads
-    /// *"Today I feel [emotion] because …"*. Also stored in ``JournalItem``
-    /// when the reflection is saved.
+    /// The emotion selected on ``SecondScreen``. Forwarded to
+    /// ``ReflectionFlowView`` so it is saved in ``JournalItem``.
     var selectedEmoji: EmojiItem?
 
-    // MARK: - Modal state
+    // MARK: - Content constants
 
-    /// Controls the presentation of ``JournalingModalView``.
-    @State private var showJournalingModal = false
-
-    // MARK: - Form bindings
-    // These four strings are owned here and passed as @Binding to
-    // JournalingModalView. After a successful save they are reset to ""
-    // so the form is blank the next time the modal is opened.
-
-    /// The user's answer to the gratitude prompt.
-    @State private var thankfulText = ""
-
-    /// The user's answer to the emotion-reason prompt.
-    @State private var reasonText = ""
-
-    /// The user's answer to the verse-reminder prompt.
-    @State private var reminderText = ""
-
-    /// The user's answer to the action prompt.
-    @State private var actionText = ""
-
-    // MARK: - Content data
-    // These constants define which verse and song are shown during this
-    // session. In a future version they could be chosen dynamically based
-    // on the selected emotion or rotated daily.
-
-    /// The Bible verse reference displayed and saved with the journal entry.
+    /// Bible verse reference displayed on the verse card and embedded
+    /// in the Step 3 reflection prompt.
     let bibleVerse = "Mazmur 118:18"
 
-    /// The full text of the Bible verse, displayed on the verse card.
-    let bibleVerseContent = "\"Lebih baik berlindung pada TUHAN dari pada percaya kepada manusia.\""
+    /// Full text of the verse, shown as the card subtitle.
+    let bibleVerseContent =
+        "Lebih baik berlindung pada TUHAN dari pada percaya kepada manusia."
 
-    /// The title of the worship song displayed and saved with the entry.
+    /// Title of the recommended worship song.
     let songTitle = "Pelangi Kasihmu"
-    
-    
-    @Environment(\.colorScheme) var colorScheme
+
+    /// Artist / vocalist of the recommended worship song.
+    let songArtist = "Nikita"
 
     // MARK: - Body
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .center, spacing: 20) {
+        VStack(spacing: 0) {
 
-                // MARK: Bible Verse Card
-                // Displays the verse reference and its full text on a
-                // semi-transparent branded card with a white border.
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack(spacing: 8) {
-                        Image(systemName: "book.closed.fill")
-                            .foregroundColor(.white)
-                        Text("Firman Tuhan")
-                            .font(.title2.bold())
-                            .foregroundColor(.white)
-                    }
+            // MARK: Header
+            VStack(spacing: 8) {
+                Text("Bahan Refleksi")
+                    .font(.largeTitle.bold())
+                    .multilineTextAlignment(.center)
 
-                    Text(bibleVerseContent)
-                        .font(.body)
-                        .italic()
-                        .foregroundColor(.white)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-
-                    Text("— \(bibleVerse)")
-                        .font(.footnote)
-                        .fontWeight(.semibold)
-                        .foregroundColor(.white)
-                }
-                .padding(20)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(
-                    RoundedRectangle(cornerRadius: 16)
-                        .fill(Color.primaryButtonAndText.opacity(colorScheme == .dark ? 0.5 : 0.8))
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16)
-                        .stroke(Color.white.opacity(0.9), lineWidth: 1)
-                )
-                .padding(.horizontal, 20)
-
-                // MARK: Song Card
-                // Displays the recommended worship song title.
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack(spacing: 8) {
-                        Image(systemName: "music.note")
-                            .foregroundColor(.white)
-                        Text("Lagu Untukmu")
-                            .font(.title2.bold())
-                            .foregroundColor(.white)
-                    }
-
-                    Text(songTitle)
-                        .font(.body)
-                        .foregroundColor(.white)
-                }
-                .padding(20)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(
-                    RoundedRectangle(cornerRadius: 16)
-                        .fill(Color.primaryButtonAndText.opacity(colorScheme == .dark ? 0.5 : 0.8))
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16)
-                        .stroke(Color.white.opacity(0.9), lineWidth: 1)
-                )
-                .padding(.horizontal, 20)
-
-                // MARK: Journaling Card
-                // Tapping this button opens JournalingModalView as a sheet.
-                // The card uses full opacity to visually stand out as the
-                // primary call-to-action on this screen.
-                Button(action: {
-                    showJournalingModal = true
-                }) {
-                    VStack(alignment: .leading, spacing: 12) {
-                        HStack(spacing: 8) {
-                            Image(systemName: "pencil.and.list.clipboard")
-                                .foregroundColor(.white)
-                            Text("Jurnal Refleksi")
-                                .font(.title2.bold())
-                                .foregroundColor(.white)
-
-                            Spacer()
-
-                            Image(systemName: "chevron.right")
-                                .font(.body)
-                                .foregroundColor(.white)
-                                .fontWeight(.bold)
-                        }
-
-                        Text(
-                            "Luangkan waktu sejenak untuk berdoa pada Tuhan dan tuangkan perasaanmu dalam sebuah refleksi rohani."
-                        )
-                        .font(.body)
-                        .foregroundColor(.white)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .padding(20)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(
-                        RoundedRectangle(cornerRadius: 16)
-                            .fill(Color.primaryButtonAndText.opacity(0.9))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 16)
-                            .stroke(Color.white, lineWidth: 2)
-                    )
-                }
-                .padding(.horizontal, 20)
-                // Present the journaling modal as a sheet.
-                // The four text fields are passed as @Binding so the modal
-                // can write directly into this view's state. The onSave
-                // closure receives the completed JournalItem from the modal
-                // and appends it to the shared store.
-                .sheet(isPresented: $showJournalingModal) {
-                    JournalingModalView(
-                        emotion: selectedEmoji?.emojiName ?? "",
-                        verse: bibleVerse,
-                        song: songTitle,
-                        thankfulText: $thankfulText,
-                        reasonText: $reasonText,
-                        reminderText: $reminderText,
-                        actionText: $actionText,
-                        onSave: { newItem in
-                            // Persist the completed reflection in the shared store.
-                            // FirstScreen observes this array and will show the
-                            // new card as soon as the user returns there.
-                            journalStore.journals.append(newItem)
-
-                            // Reset all text fields so the form is blank
-                            // if the user opens the modal again later.
-                            thankfulText = ""
-                            reasonText = ""
-                            reminderText = ""
-                            actionText = ""
-                        }
-                    )
-                }
-
-                // MARK: Finish Button
-                // Calls dismissToRoot(), which resets FirstScreen's
-                // NavigationPath to empty and pops both ThirdScreen and
-                // SecondScreen simultaneously, returning to FirstScreen.
-                Button(action: {
-                    dismissToRoot()
-                }) {
-                    Text("Selesai")
-                        .font(.headline)
-                        .foregroundColor(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 16)
-                        .background(Color.primaryButtonAndText.gradient)
-                        .clipShape(RoundedRectangle(cornerRadius: 20))
-                        .shadow(radius: 1)
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 10)
-
+                Text("Berdasarkan perasaanmu, ayat dan lagu\nini mungkin dapat membantu")
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
+                    .fontDesign(.serif)
+                    .multilineTextAlignment(.center)
             }
-            .padding()
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
+            .padding(.bottom, 28)
+
+            // MARK: Verse card
+            // Shows the verse reference as the large title and the full
+            // verse text as the subtitle below it.
+            ReflectionMaterialCard(
+                title: bibleVerse, subtitle: bibleVerseContent, systemImage: "book.closed.fill"
+            )
+            .padding(.horizontal, 20)
+
+            // MARK: Song card
+            // Shows the song title as the large title and the artist below.
+            ReflectionMaterialCard(
+                title: songTitle, subtitle: songArtist, systemImage: "music.note"
+            )
+            .padding(.horizontal, 20)
+            .padding(.top, 16)
+
+            Spacer()
+
+            // MARK: Start button
+            // Pushes ReflectionFlowView, passing all context needed to build
+            // and save the JournalItem at the end of the 5-step flow.
+            NavigationLink {
+                ReflectionFlowView(
+                    selectedEmoji: selectedEmoji,
+                    verse: bibleVerse,
+                    song: songTitle
+                )
+            } label: {
+                Text("Mulai Refleksi")
+                    .font(.headline.bold())
+                    .foregroundColor(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 16)
+                    .background(Color.primaryButtonAndText.gradient)
+                    .clipShape(Capsule())
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 16)
         }
+        // Hide the default navigation title; the custom "Bahan Refleksi"
+        // heading inside the body takes its place.
+        .navigationTitle("")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+// MARK: - ReflectionMaterialCard
+
+/// A bordered card with a large primary title and a small secondary subtitle.
+///
+/// Used on ``ThirdScreen`` for both the verse card (reference + content)
+/// and the song card (title + artist). The card uses the system background
+/// colour so it adapts correctly to light and dark mode.
+private struct ReflectionMaterialCard: View {
+
+    /// The large primary text — verse reference or song title.
+    let title: String
+
+    /// The smaller secondary text — verse content or artist name.
+    let subtitle: String
+
+    /// The SF Symbol name shown to the left of the title.
+    /// Use `"book.closed.fill"` for the verse card and `"music.note"` for the song card.
+    let systemImage: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: systemImage)
+                    .foregroundColor(.primaryButtonAndText)
+                Text(title)
+                    .font(.title.bold())
+                    .foregroundColor(.primary)
+                    .fontDesign(.serif)
+            }
+
+            Text(subtitle)
+                .font(.subheadline)
+                .foregroundColor(.primary)
+                .fixedSize(horizontal: false, vertical: true)
+                .italic()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(20)
+        .background(
+            RoundedRectangle(cornerRadius: 16)
+                .fill(Color(.systemBackground))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(Color.gray.opacity(0.25), lineWidth: 1)
+        )
     }
 }
 
 #Preview {
-    ThirdScreen(selectedEmoji: nil)
-        .environment(JournalStore())
+    NavigationStack {
+        ThirdScreen(selectedEmoji: EmojiItem.allEmojis.first)
+            .environment(JournalStore())
+    }
 }

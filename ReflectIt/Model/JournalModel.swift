@@ -20,7 +20,7 @@ import Observation
 /// - The Bible verse and worship song suggested on ``ThirdScreen``
 /// - Their four written reflection answers
 ///
-/// Once created, a `JournalItem` is never mutated. It is appended to
+/// The four reflection text fields are mutable so the user can edit a saved entry from the history screen. It is appended to
 /// ``JournalStore/journals`` and displayed as a history card on ``FirstScreen``.
 struct JournalItem: Identifiable {
 
@@ -48,19 +48,23 @@ struct JournalItem: Identifiable {
 
     /// The user's answer to the gratitude prompt:
     /// *"I want to thank You because today You have …"*
-    let thankfulText: String
+    /// Editable after creation.
+    var thankfulText: String
 
     /// The user's answer to the emotion-reason prompt:
     /// *"Today I feel [emotion] because …"*
-    let reasonText: String
+    /// Editable after creation.
+    var reasonText: String
 
     /// The user's answer to the verse-reminder prompt:
     /// *"Through [verse], I am reminded to …"*
-    let reminderText: String
+    /// Editable after creation.
+    var reminderText: String
 
     /// The user's answer to the action prompt:
     /// *"I will keep my heart steadfast by doing …"*
-    let actionText: String
+    /// Editable after creation.
+    var actionText: String
 }
 
 // MARK: - JournalStore
@@ -89,4 +93,13 @@ class JournalStore {
     /// New entries are appended to the end; ``FirstScreen`` displays
     /// them in reverse order (newest first) using `.reversed()`.
     var journals: [JournalItem] = []
+
+    /// A signal flag that ``FirstScreen`` observes to pop the entire
+    /// navigation stack back to the root view.
+    ///
+    /// Set to `true` by ``ReflectionFlowView`` when the user taps "Selesai"
+    /// on Step 5 after saving a new ``JournalItem``.
+    /// ``FirstScreen`` resets it back to `false` after resetting its
+    /// `NavigationPath`, so the flag is ready for the next reflection session.
+    var popToRoot = false
 }

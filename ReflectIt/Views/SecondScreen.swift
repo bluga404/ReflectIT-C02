@@ -8,102 +8,127 @@
 import SwiftUI
 
 // MARK: - SecondScreen
-
-/// The emotion-selection screen — the second step in the reflection flow.
-///
-/// `SecondScreen` presents a vertically scrollable list of emotion cards
-/// via ``ExpandingCardListView``. The user taps a card to expand it and
-/// reveal its emoji and description; tapping it again collapses it.
-/// Only one card can be expanded (and therefore selected) at a time.
-///
-/// ## Selection → data flow
-/// `selectedCardIndex` stores the index of the tapped card within
-/// ``EmojiItem/allEmojis``. An `.onChange` observer converts that index
-/// into a full ``EmojiItem`` value stored in `selectedEmoji`.
-/// `selectedEmoji` is then forwarded to ``ThirdScreen`` when the user
-/// taps "Selanjutnya".
-///
-/// ## Navigation
-/// `SecondScreen` does **not** own a `NavigationStack`. It inherits the
-/// one from ``FirstScreen``, so the back button and title bar are managed
-/// by the parent stack. This also means ``ThirdScreen``'s `dismissToRoot`
-/// action can pop all the way back to ``FirstScreen`` in one step.
 struct SecondScreen: View {
 
     // MARK: - State
-
-    /// The index (within ``EmojiItem/allEmojis``) of the currently selected
-    /// emotion card, or `nil` if nothing has been selected yet.
-    ///
-    /// Passed as a `@Binding` to ``ExpandingCardListView`` so the child
-    /// component can both read the current selection and update it on tap.
-    /// The "Selanjutnya" button remains disabled while this is `nil`.
-    @State private var selectedCardIndex: Int? = nil
-
-    /// The full ``EmojiItem`` resolved from `selectedCardIndex`.
-    ///
-    /// Updated automatically by the `.onChange` modifier whenever
-    /// `selectedCardIndex` changes. Passed to ``ThirdScreen`` so it can
-    /// display the emotion name in the journaling prompt and save it
-    /// inside ``JournalItem``.
     @State private var selectedEmoji: EmojiItem? = nil
+
+    // MARK: - Data
+    private let emojis = EmojiItem.allEmojis
+
+    // MARK: - Computed helpers
+    private var emojiPairs: [(EmojiItem, EmojiItem)] {
+        var pairs: [(EmojiItem, EmojiItem)] = []
+        var i = 0
+        while i + 1 < emojis.count {
+            pairs.append((emojis[i], emojis[i + 1]))
+            i += 2
+        }
+        return pairs
+    }
+    
+    private var lastEmojiIfOdd: EmojiItem? {
+        emojis.count % 2 == 1 ? emojis.last : nil
+    }
 
     // MARK: - Body
 
     var body: some View {
+        VStack(spacing: 0) {
 
-        ScrollView {
-            VStack(alignment: .center, spacing: 20) {
+            // MARK: Header
+            VStack(spacing: 8) {
+                Text("Gimana Perasaanmu?")
+                    .font(.largeTitle)
+                    .fontWeight(.bold)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity, alignment: .center)
 
-                // MARK: Emotion Card List
-                // Renders all available emotion cards. The binding allows
-                // ExpandingCardListView to update selectedCardIndex when
-                // the user taps a card.
-                VStack {
-                    ExpandingCardListView(selectedCardIndex: $selectedCardIndex)
-                }
+                Text("Pilih emoji yang sesuai dengan kondisimu")
+                    .font(.subheadline)
+                    .fontDesign(.serif)
+                    .foregroundColor(.secondary)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity, alignment: .center)
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
+            .padding(.bottom, 24)
 
-                // MARK: Next Button
-                // Navigates to ThirdScreen, passing the resolved EmojiItem.
-                // Disabled and shown in gray until the user selects an emotion.
-                HStack {
-                    NavigationLink {
-                        ThirdScreen(selectedEmoji: selectedEmoji)
-                    } label: {
-                        Text("Selanjutnya")
-                            .foregroundColor(.white)
-                            .font(.title2.bold())
-                            .frame(width: 300, height: 40)
-                            .background(
-                                // Gray when nothing is selected, brand blue otherwise.
-                                selectedCardIndex == nil
-                                    ? Color.gray : Color.primaryButtonAndText
-                            )
-                            .clipShape(RoundedRectangle(cornerRadius: 30))
-                            .shadow(radius: 1)
+            // MARK: Emoji Grid
+            VStack(spacing: 16) {
+
+                // Full two-card rows.
+                ForEach(0..<emojiPairs.count, id: \.self) { i in
+                    HStack(spacing: 16) {
+                        EmojiGridCard(
+                            item: emojiPairs[i].0,
+                            isSelected: selectedEmoji?.id == emojiPairs[i].0.id
+                        ) {
+                            selectedEmoji = emojiPairs[i].0
+                        }
+                        .frame(maxWidth: .infinity)
+
+                        EmojiGridCard(
+                            item: emojiPairs[i].1,
+                            isSelected: selectedEmoji?.id == emojiPairs[i].1.id
+                        ) {
+                            selectedEmoji = emojiPairs[i].1
+                        }
+                        .frame(maxWidth: .infinity)
                     }
-                    .disabled(selectedCardIndex == nil)
+                }
+
+                if let last = lastEmojiIfOdd {
+                    EmojiGridCard(
+                        item: last,
+                        isSelected: selectedEmoji?.id == last.id
+                    ) {
+                        selectedEmoji = last
+                    }
+                    .containerRelativeFrame(.horizontal) { width, _ in
+                        (width - 56) / 2
+                    }
                 }
             }
-            .padding()
-        }
-        .navigationTitle("Halo,")
-        .navigationSubtitle("Bagaimana perasaanmu saat ini?")
-        .navigationBarTitleDisplayMode(.large)
-        // MARK: Selection observer
-        // Whenever selectedCardIndex changes, resolve it to the matching
-        // EmojiItem from the shared allEmojis array. If the user deselects
-        // (tapping the same card again), selectedEmoji is cleared to nil.
-        .onChange(of: selectedCardIndex) { _, newIndex in
-            if let index = newIndex {
-                selectedEmoji = EmojiItem.allEmojis[index]
-            } else {
-                selectedEmoji = nil
+            .padding(.horizontal, 20)
+            .padding(.bottom, 12)
+
+            // MARK: Save Button
+            // Full-width capsule button. Disabled (gray) until a card is selected.
+            NavigationLink {
+                ThirdScreen(selectedEmoji: selectedEmoji)
+            } label: {
+                Text("Selanjutnya")
+                    .font(.headline)
+                    .fontWeight(.bold)
+                    .foregroundColor(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 16)
+                    .background(
+                        // Visually disabled when no emotion has been chosen.
+                        selectedEmoji == nil
+                        ? Color.gray.opacity(0.4).gradient
+                        : Color.primaryButtonAndText.gradient
+                    )
+                    .clipShape(Capsule())
             }
+            .disabled(selectedEmoji == nil)
+            .padding(.horizontal, 20)
+            .padding(.top, 12)
+            .padding(.bottom, 16)
         }
+        // Hide the default navigation title bar; the custom header above
+        // takes its place.
+        .navigationTitle("")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
+// MARK: - Preview
+
 #Preview {
-    SecondScreen()
+    NavigationStack {
+        SecondScreen()
+    }
 }

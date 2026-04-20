@@ -9,94 +9,122 @@ import SwiftUI
 
 // MARK: - JournalHistoryCardView
 
-/// A compact, tappable card that summarises a single past reflection entry.
-///
-/// Displayed in the scrollable list on ``FirstScreen``, one card per
-/// ``JournalItem`` in ``JournalStore/journals`` (newest first).
+/// A tappable history card displayed in the list on ``FirstScreen``.
 ///
 /// ## Layout
-/// The card uses a horizontal layout:
-/// - A narrow **blue accent bar** on the left communicates the app's brand.
-/// - A **vertical stack** in the centre shows the date, emotion name,
-///   and verse reference (truncated to one line if too long).
-/// - A **chevron** on the right signals that the card is tappable.
+/// ```
+/// ┌──────────────────────────────────────────┐
+/// │  Minggu, 19 April 2026             😊    │
+/// │  Mazmur 118:18                            │
+/// │  Engkau memberiku kesehatan hari ini...   │
+/// └──────────────────────────────────────────┘
+/// ```
+/// - **Date** — large bold title, formatted with full day-of-week in Indonesian.
+/// - **Verse reference** — shown in the brand blue colour beneath the date.
+/// - **Sneak peek** — the first non-empty reflection text, capped at 2 lines.
+/// - **Emotion emoji** — resolved from ``EmojiItem/allEmojis`` by matching the
+///   stored emotion name; positioned in the top-trailing corner.
 ///
 /// ## Tap behaviour
-/// Tapping anywhere on the card sets `showSummary` to `true`, which
-/// presents ``JournalSummaryModalView`` as a sheet. The modal is
-/// read-only — the user can review their reflection but cannot edit it.
+/// Opens ``JournalSummaryModalView`` as a sheet, where the user can read
+/// and edit the full reflection.
 struct JournalHistoryCardView: View {
 
     // MARK: - Input
 
-    /// The journal entry to display on this card.
+    /// The journal entry to display.
     let item: JournalItem
 
     // MARK: - State
 
-    /// Controls whether the read-only summary sheet is presented.
-    @State private var showSummary = false
+    /// Controls presentation of the editable detail sheet.
+    @State private var showDetail = false
 
-    // MARK: - Helpers
+    // MARK: - Computed helpers
 
-    /// The entry date formatted for Indonesian locale at medium length
-    /// (e.g. "19 Apr 2026").
+    /// Date formatted as "Minggu, 19 April 2026" using the Indonesian locale.
     private var formattedDate: String {
         let f = DateFormatter()
         f.locale = Locale(identifier: "id_ID")
-        f.dateStyle = .medium
+        f.dateFormat = "EEEE, d MMMM yyyy"
         return f.string(from: item.date)
+    }
+
+    /// The emoji glyph that matches the stored emotion name.
+    ///
+    /// Looks up ``EmojiItem/allEmojis`` by `emojiName`. Falls back to "😶"
+    /// if the emotion name no longer exists in the list.
+    private var emotionEmoji: String {
+        EmojiItem.allEmojis.first { $0.emojiName == item.emotion }?.emoji ?? "😶"
+    }
+
+    /// The first non-empty reflection text from the four journal fields.
+    ///
+    /// Shown as a 2-line preview beneath the verse reference so the user
+    /// can identify the entry at a glance without opening it.
+    private var sneakPeek: String {
+        [item.thankfulText, item.reasonText, item.reminderText, item.actionText]
+            .first { !$0.isEmpty } ?? ""
     }
 
     // MARK: - Body
 
     var body: some View {
         Button {
-            showSummary = true
+            showDetail = true
         } label: {
-            HStack(spacing: 16) {
+            HStack(alignment: .top, spacing: 12) {
 
-                // Left brand accent bar.
-                RoundedRectangle(cornerRadius: 3)
-                    .fill(Color.primaryButtonAndText)
-                    .frame(width: 4)
+                // Left column: date, verse, sneak peek.
+                VStack(alignment: .leading, spacing: 6) {
 
-                // Card content: date → emotion → verse.
-                VStack(alignment: .leading, spacing: 4) {
+                    // Date — large bold title.
                     Text(formattedDate)
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-
-                    Text(item.emotion)
-                        .font(.headline)
+                        .font(.title2.bold())
                         .foregroundColor(.primary)
+                        .fixedSize(horizontal: false, vertical: true)
 
+                    // Verse reference in brand colour.
                     Text(item.verse)
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                        .lineLimit(1)  // Prevents long verse titles from wrapping.
+                        .font(.subheadline.weight(.medium))
+                        .foregroundColor(.primaryButtonAndText)
+
+                    // Sneak peek: first non-empty reflection text.
+                    if !sneakPeek.isEmpty {
+                        Text(sneakPeek)
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                            .lineLimit(2)
+                            .padding(.top, 2)
+                    }
                 }
 
-                Spacer()
+                Spacer(minLength: 8)
 
-                // Disclosure indicator.
-                Image(systemName: "chevron.right")
-                    .font(.caption.weight(.semibold))
-                    .foregroundColor(.secondary)
+                // Trailing emoji — visually identifies the emotion at a glance.
+                Text(emotionEmoji)
+                    .font(.system(size: 44))
             }
             .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(
-                RoundedRectangle(cornerRadius: 14)
-                    .fill(Color(.secondarySystemBackground))  // Adapts to light/dark mode.
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(Color(.systemBackground))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 16)
+                    .stroke(Color.gray.opacity(0.2), lineWidth: 1)
             )
         }
-        .buttonStyle(.plain)  // Prevents the default blue tint on tap.
-        // Present the full read-only summary when the card is tapped.
-        .sheet(isPresented: $showSummary) {
+        .buttonStyle(.plain)
+        // Opens the editable detail sheet.
+        .sheet(isPresented: $showDetail) {
             JournalSummaryModalView(item: item)
         }
     }
 }
+
+// MARK: - Preview
 
 #Preview {
     JournalHistoryCardView(
@@ -111,4 +139,5 @@ struct JournalHistoryCardView: View {
         )
     )
     .padding()
+    .environment(JournalStore())
 }
