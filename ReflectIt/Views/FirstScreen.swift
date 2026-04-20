@@ -37,7 +37,13 @@ struct FirstScreen: View {
     /// Because `JournalStore` is `@Observable`, SwiftUI automatically
     /// re-renders this view whenever a new entry is appended.
     @Environment(JournalStore.self) private var journalStore
-    @Environment(\.colorScheme) var colorScheme
+
+    /// The current color scheme (light or dark) provided by the system.
+    ///
+    /// Used to adapt the "ReflecIT" title color so it remains legible
+    /// against any background:
+    /// - **Light mode** → `.black`
+    /// - **Dark mode** → `.white`
 
     // MARK: - Navigation state
 
@@ -66,10 +72,10 @@ struct FirstScreen: View {
 
                 // MARK: Title
                 VStack(alignment: .leading) {
-                    Text("Reflections")
+                    Text("ReflecIT")
                         .font(.system(.largeTitle, design: .rounded))
                         .fontWeight(.bold)
-                        .foregroundStyle(colorScheme == .dark ? .white : .black)
+                        .foregroundStyle(.primary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
