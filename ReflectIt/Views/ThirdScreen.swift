@@ -2,166 +2,143 @@
 //  ThirdScreen.swift
 //  ReflectIt
 //
-//  Created by Walker Valentinus Simanjuntak on 11/04/26.
+//  Created by Walker Valentinus Simanjuntak on 21/04/26.
 //
 
 import SwiftUI
 
-// MARK: - ThirdScreen
-
-/// The "Bahan Refleksi" screen — the third step in the reflection flow.
-///
-/// Shows a centered header, a Bible verse card, and a worship song card,
-/// then offers a "Mulai Refleksi" button that pushes ``ReflectionFlowView``
-/// to begin the 5-step guided journal.
-///
-/// All content constants (verse, song, artist) live here and are forwarded
-/// to ``ReflectionFlowView`` so they can be stored inside ``JournalItem``
-/// when the user finishes the reflection.
 struct ThirdScreen: View {
-
-    // MARK: - Input
-
-    /// The emotion selected on ``SecondScreen``. Forwarded to
-    /// ``ReflectionFlowView`` so it is saved in ``JournalItem``.
-    var selectedEmoji: EmojiItem?
-
-    // MARK: - Content constants
-
-    /// Bible verse reference displayed on the verse card and embedded
-    /// in the Step 3 reflection prompt.
-    let bibleVerse = "Mazmur 118:18"
-
-    /// Full text of the verse, shown as the card subtitle.
-    let bibleVerseContent =
-        "Lebih baik berlindung pada TUHAN dari pada percaya kepada manusia."
-
-    /// Title of the recommended worship song.
+    
+    // MARK: - Sample Data
+    let verseText = "Lebih Baik Berlindung pada Tuhan, daripada percaya kepada manusia."
+    let verseReference = "Mazmur 118:18"
     let songTitle = "Pelangi Kasihmu"
-
-    /// Artist / vocalist of the recommended worship song.
-    let songArtist = "Nikita"
-
-    // MARK: - Body
-
+    let artistName = "Penyanyi"
+    let callToActionText = "Luangkan waktumu sejenak untuk melakukan refleksi dari perasaanmu hari ini"
+    
+    @Binding var path: NavigationPath
+    
     var body: some View {
-        VStack(spacing: 0) {
-
-            // MARK: Header
-            VStack(spacing: 8) {
+        VStack {
+            // MARK: Title
+            VStack(alignment: .leading) {
                 Text("Bahan Refleksi")
-                    .font(.largeTitle.bold())
-                    .multilineTextAlignment(.center)
-
-                Text("Berdasarkan perasaanmu, ayat dan lagu\nini mungkin dapat membantu")
-                    .font(.subheadline)
-                    .foregroundColor(.secondary)
-                    .fontDesign(.serif)
-                    .multilineTextAlignment(.center)
+                    .font(.system(.largeTitle, design: .serif))
+                    .fontWeight(.regular)
+                    .foregroundStyle(Color.secondaryTextColor)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                
+                Text("Untukmu")
+                    .font(.system(.largeTitle, design: .serif))
+                    .italic()
+                    .foregroundStyle(Color.primaryTextColor)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.horizontal, 20)
-            .padding(.top, 8)
-            .padding(.bottom, 28)
-
-            // MARK: Verse card
-            // Shows the verse reference as the large title and the full
-            // verse text as the subtitle below it.
-            ReflectionMaterialCard(
-                title: bibleVerse, subtitle: bibleVerseContent, systemImage: "book.closed.fill"
-            )
-            .padding(.horizontal, 20)
-
-            // MARK: Song card
-            // Shows the song title as the large title and the artist below.
-            ReflectionMaterialCard(
-                title: songTitle, subtitle: songArtist, systemImage: "music.note"
-            )
-            .padding(.horizontal, 20)
-            .padding(.top, 16)
-
-            Spacer()
-
-            // MARK: Start button
-            // Pushes ReflectionFlowView, passing all context needed to build
-            // and save the JournalItem at the end of the 5-step flow.
-            NavigationLink {
-                ReflectionFlowView(
-                    selectedEmoji: selectedEmoji,
-                    verse: bibleVerse,
-                    song: songTitle
-                )
-            } label: {
-                Text("Mulai Refleksi")
-                    .font(.headline.bold())
-                    .foregroundColor(.white)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
-                    .background(Color.primaryButtonAndText.gradient)
-                    .clipShape(Capsule())
+            
+            // MARK: Verse and Song Card
+            
+            VStack(spacing: 24) {
+                // MARK: Verse
+                VStack(spacing: 0) {
+                    VStack(spacing: 4) {
+                        Text(verseText)
+                            .font(.system(.title3, weight: .regular))
+                            .foregroundColor(Color.secondaryTextColor)
+                            .lineSpacing(4)
+                            .multilineTextAlignment(.center)
+                        
+                        Text(verseReference)
+                            .font(.subheadline)
+                            .bold()
+                            .foregroundColor(Color.verseTextColor)
+                    }
+                    .padding(20)
+                    .frame(width: 278, height: 200)
+                    .background(.white)
+                    .cornerRadius(12)
+                    .shadow(color: Color.primaryTextColor.opacity(0.1), radius: 10, x: 0, y: 10)
+                    .overlay(alignment: .topTrailing) {
+                        Text("“")
+                            .font(.system(size: 150, weight: .bold, design: .serif))
+                            .foregroundColor(Color.primaryTextColor)
+                            .opacity(0.1)
+                            .offset(x: 1, y: -30)
+                    }
+                }
+                
+                
+                // MARK: Song
+                VStack(spacing: 12) {
+                    
+                    HStack {
+                        Text("Rekomendasi Lagu")
+                            .font(.system(.caption, weight: .bold))
+                            .foregroundColor(Color.secondaryTextColor)
+                            .opacity(0.5)
+                        Spacer()
+                        Image(systemName: "music.note")
+                            .foregroundColor(Color.secondaryTextColor)
+                        
+                            .opacity(0.5)
+                    }
+                    
+                    VStack (alignment: .leading, spacing: 10) {
+                        Text(songTitle)
+                            .font(.system(.title3, weight: .regular))
+                            .foregroundColor(Color.secondaryTextColor)
+                        
+                        Text(artistName)
+                            .font(.system(.body, weight: .regular))
+                            .foregroundColor(Color.secondaryTextColor)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .padding(20)
+                .frame(width: 278, height: 124)
+                .background(Color.tertiaryTextColor)
+                .cornerRadius(12)
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 16)
+            
+
+            // MARK: Start Reflection Button
+            VStack {
+                Button {
+                    path.append("third screen 1")
+                } label: {
+                    VStack (spacing: 30){
+                        Text("Luangkan waktumu sejenak untuk melakukan refleksi dari perasaanmu hari ini")
+                            .font(.system(.headline, design: .serif))
+                            .fontWeight(.regular)
+                            .foregroundColor(Color.tertiaryTextColor)
+                            .multilineTextAlignment(.center)
+                            .lineSpacing(4)
+                        
+                    HStack {
+                            Text("Mulai Refleksi")
+                                .fontWeight(.semibold)
+                            Image(systemName: "arrow.right")
+                        }
+                        .font(.headline)
+                        .foregroundColor(Color.primaryTextColor)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 40)
+                        .background(Color.white)
+                        .cornerRadius(30)
+                    }
+                    .padding(30)
+                    .frame(width: 278, height: 230)
+                    .background(Color.primaryTextColor.gradient)
+                    .cornerRadius(30)
+                }
+                Spacer()
+            }
+            .padding(20)
         }
-        // Hide the default navigation title; the custom "Bahan Refleksi"
-        // heading inside the body takes its place.
-        .navigationTitle("")
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
-// MARK: - ReflectionMaterialCard
-
-/// A bordered card with a large primary title and a small secondary subtitle.
-///
-/// Used on ``ThirdScreen`` for both the verse card (reference + content)
-/// and the song card (title + artist). The card uses the system background
-/// colour so it adapts correctly to light and dark mode.
-private struct ReflectionMaterialCard: View {
-
-    /// The large primary text — verse reference or song title.
-    let title: String
-
-    /// The smaller secondary text — verse content or artist name.
-    let subtitle: String
-
-    /// The SF Symbol name shown to the left of the title.
-    /// Use `"book.closed.fill"` for the verse card and `"music.note"` for the song card.
-    let systemImage: String
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
-                Image(systemName: systemImage)
-                    .foregroundColor(.primaryButtonAndText)
-                Text(title)
-                    .font(.title.bold())
-                    .foregroundColor(.primary)
-                    .fontDesign(.serif)
-            }
-
-            Text(subtitle)
-                .font(.subheadline)
-                .foregroundColor(.primary)
-                .fixedSize(horizontal: false, vertical: true)
-                .italic()
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(20)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(Color(.systemBackground))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 16)
-                .stroke(Color.gray.opacity(0.25), lineWidth: 1)
-        )
+        .padding(.horizontal)
+        .background(Color.backgroundColor)
     }
 }
 
 #Preview {
-    NavigationStack {
-        ThirdScreen(selectedEmoji: EmojiItem.allEmojis.first)
-            .environment(JournalStore())
-    }
+    ThirdScreen(path: .constant(NavigationPath()))
 }

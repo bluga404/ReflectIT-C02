@@ -10,33 +10,9 @@
 		335E51C12F87F58900CDCBCD /* ReflectIt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ReflectIt.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		332F539D2F8D41A8007B144A /* Exceptions for "ReflectIt" folder in "ReflectIt" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Views/dummy.text,
-			);
-			target = 335E51C02F87F58900CDCBCD /* ReflectIt */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
-/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
-		332F539E2F8D41A8007B144A /* Exceptions for "ReflectIt" folder in "Compile Sources" phase from "ReflectIt" target */ = {
-			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
-			buildPhase = 335E51BD2F87F58900CDCBCD /* Sources */;
-			membershipExceptions = (
-				Views/dummy.text,
-			);
-		};
-/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
-
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		335E51C32F87F58900CDCBCD /* ReflectIt */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				332F539D2F8D41A8007B144A /* Exceptions for "ReflectIt" folder in "ReflectIt" target */,
-				332F539E2F8D41A8007B144A /* Exceptions for "ReflectIt" folder in "Compile Sources" phase from "ReflectIt" target */,
-			);
 			path = ReflectIt;
 			sourceTree = "<group>";
 		};

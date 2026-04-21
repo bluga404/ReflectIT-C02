@@ -10,17 +10,14 @@ import SwiftUI
 // MARK: - FirstScreen
 
 struct FirstScreen: View {
-
-    // MARK: - Environment
-    @Environment(JournalStore.self) private var journalStore
-    @State private var navigationPath = NavigationPath()
+    
+    @State private var path = NavigationPath()
 
     // MARK: - Body
-
     var body: some View {
 
         // MARK: Navigation Stack
-        NavigationStack(path: $navigationPath) {
+        NavigationStack(path: $path) {
             VStack {
 
                 // Top spacing to clear the status bar area.
@@ -30,71 +27,75 @@ struct FirstScreen: View {
                 // MARK: Title
                 VStack(alignment: .leading) {
                     Text("ReflectIT")
-                        .font(.system(.largeTitle, design: .rounded))
+                        .font(.system(.largeTitle, design: .serif))
                         .fontWeight(.bold)
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(Color.primaryTextColor)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-
-                // MARK: Reflection History
-                if journalStore.journals.isEmpty {
-
-                    // Empty state — no reflections saved yet.
-                    VStack {
-                        Spacer()
-                        Text("Belum ada refleksi")
-                            .font(.body)
-                            .italic()
-                            .foregroundColor(Color.gray)
-                            .multilineTextAlignment(.center)
-                        Spacer()
-                    }
-
-                } else {
-                    ScrollView {
-                        LazyVStack(spacing: 12) {
-                            ForEach(journalStore.journals.reversed()) { item in
-                                JournalHistoryCardView(item: item)
-                            }
-                        }
-                        .padding(.vertical, 8)
-                    }
-                }
+                
+                // MARK: History
+                Spacer()
+                Text("Belum ada refleksi, mari bicara pada-Nya")
+                    .font(.body)
+                    .italic()
+                    .foregroundStyle(Color.secondaryTextColor)
+                    .frame(maxWidth: 164, alignment: .center)
+                    .multilineTextAlignment(.center)
+                Spacer()
+                
 
                 // MARK: Add Reflection Button
                 HStack {
                     Spacer()
-                    NavigationLink {
-                        SecondScreen()
+                    Button {
+                        path.append("second screen")
                     } label: {
-                        Image(systemName: "plus")
-                            .foregroundColor(.white)
-                            .font(.title2.bold())
-                            .frame(width: 56, height: 56)
-                            .background(Color.primaryButtonAndText.gradient)
-                            .clipShape(Circle())
-                            .shadow(
-                                color: Color.primaryButtonAndText.opacity(0.4), radius: 8, x: 0,
-                                y: 4)
+                        HStack {
+                            // Plus
+                            Image(systemName: "plus")
+                                .foregroundColor(.white)
+                                .font(.body.bold())
+                            // Text
+                            Text("Tambah refleksi")
+                                .font(.body.bold())
+                                .foregroundColor(.white)
+                        }
+                        .frame(width: 242, height: 56)
+                        .background(Color.primaryTextColor.gradient)
+                        .cornerRadius(30)
                     }
+                    Spacer()
                 }
-                .padding(.trailing, 24)
-                .padding(.bottom, 8)
+                .padding(.bottom, 5)
 
             }
             .padding(.horizontal)
-        }
-        .environment(\.dismissToRoot) { navigationPath = NavigationPath() }
-        .onChange(of: journalStore.popToRoot) { _, shouldPop in
-            if shouldPop {
-                navigationPath = NavigationPath()
-                journalStore.popToRoot = false
-            }
+            .background(Color.backgroundColor)
+            
+            .navigationDestination(for: String.self) { value in
+                    switch value {
+                    case "second screen":
+                        SecondScreen(path: $path)
+                    case "third screen":
+                        ThirdScreen(path: $path)
+                    case "third screen 1":
+                        ThirdScreen1(path: $path)
+                    case "third screen 2":
+                        ThirdScreen2(path: $path)
+                    case "third screen 3":
+                        ThirdScreen3(path: $path)
+                    case "third screen 4":
+                        ThirdScreen4(path: $path)
+                    case "third screen 5":
+                        ThirdScreen5(path: $path)
+                    default:
+                        EmptyView()
+                    }
+                }
         }
     }
 }
 
 #Preview {
     FirstScreen()
-        .environment(JournalStore())
 }

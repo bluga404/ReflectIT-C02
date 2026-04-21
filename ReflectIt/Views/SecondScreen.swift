@@ -2,133 +2,111 @@
 //  SecondScreen.swift
 //  ReflectIt
 //
-//  Created by Walker Valentinus Simanjuntak on 12/04/26.
+//  Created by Walker Valentinus Simanjuntak on 21/04/26.
 //
 
 import SwiftUI
 
-// MARK: - SecondScreen
 struct SecondScreen: View {
-
-    // MARK: - State
-    @State private var selectedEmoji: EmojiItem? = nil
-
-    // MARK: - Data
-    private let emojis = EmojiItem.allEmojis
-
-    // MARK: - Computed helpers
-    private var emojiPairs: [(EmojiItem, EmojiItem)] {
-        var pairs: [(EmojiItem, EmojiItem)] = []
-        var i = 0
-        while i + 1 < emojis.count {
-            pairs.append((emojis[i], emojis[i + 1]))
-            i += 2
-        }
-        return pairs
+    
+    struct Emotion: Identifiable {
+        let id = UUID()
+        let emoji: String
+        let name: String
     }
     
-    private var lastEmojiIfOdd: EmojiItem? {
-        emojis.count % 2 == 1 ? emojis.last : nil
-    }
-
-    // MARK: - Body
-
+    let emotions: [Emotion] = [
+            Emotion(emoji: "😊", name: "Senang"),
+            Emotion(emoji: "😲", name: "Terkejut"),
+            Emotion(emoji: "😤", name: "Marah"),
+            Emotion(emoji: "🥴", name: "Muak"),
+            Emotion(emoji: "😢", name: "Sedih"),
+            Emotion(emoji: "😰", name: "Takut"),
+            Emotion(emoji: "🤮", name: "Jijik"),
+        ]
+    
+    @State private var currentIndex: Int = 0
+    @Binding var path: NavigationPath
+    
     var body: some View {
-        VStack(spacing: 0) {
-
-            // MARK: Header
-            VStack(spacing: 8) {
-                Text("Gimana Perasaanmu?")
-                    .font(.largeTitle)
-                    .fontWeight(.bold)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity, alignment: .center)
-
-                Text("Pilih emoji yang sesuai dengan kondisimu")
-                    .font(.subheadline)
-                    .fontDesign(.serif)
-                    .foregroundColor(.secondary)
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity, alignment: .center)
+        VStack {
+            // MARK: Title
+            VStack(alignment: .leading) {
+                Text("Apa yang kamu")
+                    .font(.system(.largeTitle, design: .serif))
+                    .fontWeight(.regular)
+                    .foregroundStyle(Color.secondaryTextColor)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                
+                Text("Rasakan?")
+                    .font(.system(.largeTitle, design: .serif))
+                    .italic()
+                    .foregroundStyle(Color.primaryTextColor)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 8)
-            .padding(.bottom, 24)
-
-            // MARK: Emoji Grid
+            
+            // MARK: Emotion Carousel
+            Spacer()
+            
             VStack(spacing: 16) {
-
-                // Full two-card rows.
-                ForEach(0..<emojiPairs.count, id: \.self) { i in
+                let rowCount = Int(ceil(Double(emotions.count) / 2.0)) // Menghitung butuh berapa baris
+                
+                ForEach(0..<rowCount, id: \.self) { rowIndex in
                     HStack(spacing: 16) {
-                        EmojiGridCard(
-                            item: emojiPairs[i].0,
-                            isSelected: selectedEmoji?.id == emojiPairs[i].0.id
-                        ) {
-                            selectedEmoji = emojiPairs[i].0
+                        let start = rowIndex * 2
+                        let end = min(start + 2, emotions.count)
+                        
+                        ForEach(start..<end, id: \.self) { index in
+                            let emotion = emotions[index]
+                            
+                            VStack {
+                                Text(emotion.emoji)
+                                    .font(.system(size: 50))
+                                
+                                Text(emotion.name)
+                                    .font(.body)
+                                    .fontWeight(.medium)
+                                    .foregroundStyle(Color.secondaryTextColor)
+                            }
+                            .padding(24)
+                            .frame(width: 140, height: 124)
+                            .background(Color.tertiaryTextColor)
+                            .cornerRadius(12)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 12)
+                                    .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                            )
                         }
-                        .frame(maxWidth: .infinity)
-
-                        EmojiGridCard(
-                            item: emojiPairs[i].1,
-                            isSelected: selectedEmoji?.id == emojiPairs[i].1.id
-                        ) {
-                            selectedEmoji = emojiPairs[i].1
-                        }
-                        .frame(maxWidth: .infinity)
                     }
-                }
-
-                if let last = lastEmojiIfOdd {
-                    EmojiGridCard(
-                        item: last,
-                        isSelected: selectedEmoji?.id == last.id
-                    ) {
-                        selectedEmoji = last
-                    }
-                    .containerRelativeFrame(.horizontal) { width, _ in
-                        (width - 56) / 2
-                    }
-                }
-            }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 12)
-
-            // MARK: Save Button
-            // Full-width capsule button. Disabled (gray) until a card is selected.
-            NavigationLink {
-                ThirdScreen(selectedEmoji: selectedEmoji)
-            } label: {
-                Text("Selanjutnya")
-                    .font(.headline)
-                    .fontWeight(.bold)
-                    .foregroundColor(.white)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
-                    .background(
-                        // Visually disabled when no emotion has been chosen.
-                        selectedEmoji == nil
-                        ? Color.gray.opacity(0.4).gradient
-                        : Color.primaryButtonAndText.gradient
-                    )
-                    .clipShape(Capsule())
+                }
             }
-            .disabled(selectedEmoji == nil)
-            .padding(.horizontal, 20)
-            .padding(.top, 12)
-            .padding(.bottom, 16)
+            Spacer()
+            
+
+            // MARK: Add Reflection Button
+            HStack {
+                Spacer()
+                Button {
+                    path.append("third screen")
+                } label: {
+                    Text("Selanjutnya")
+                        .font(.body.bold())
+                        .foregroundColor(.white)
+                        .frame(width: 242, height: 56)
+                        .background(Color.primaryTextColor.gradient)
+                        .cornerRadius(30)
+                }
+                Spacer()
+            }
+            .padding(.bottom, 5)
+
         }
-        // Hide the default navigation title bar; the custom header above
-        // takes its place.
-        .navigationTitle("")
-        .navigationBarTitleDisplayMode(.inline)
+        .padding(.horizontal)
+        .background(Color.backgroundColor)
     }
 }
 
-// MARK: - Preview
-
 #Preview {
-    NavigationStack {
-        SecondScreen()
-    }
+    SecondScreen(path: .constant(NavigationPath()))
 }

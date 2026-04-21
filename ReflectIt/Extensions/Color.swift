@@ -9,21 +9,40 @@ import SwiftUI
 
 // MARK: - App Color Palette
 extension Color {
-    static let primaryButtonAndText = Color(
-        red: 0 / 255,
-        green: 92 / 255,
-        blue: 255 / 255
+    
+    static let primaryTextColor = Color(
+        red: 64 / 255,
+        green: 97 / 255,
+        blue: 129 / 255
     )
     
-    static let secondaryButtonAndText = Color(
-        red: 51 / 255,
-        green: 124 / 255,
-        blue: 255 / 255
+    static let secondaryTextColor = Color(
+        red: 26 / 255,
+        green: 33 / 255,
+        blue: 40 / 255
     )
-
-    static let tertiaryButtonAndText = Color(
-        red: 152 / 255,
-        green: 189 / 255,
-        blue: 255 / 255
+    
+    static let backgroundColor = Color(
+        red: 242 / 255,
+        green: 240 / 255,
+        blue: 236 / 255
+    )
+    
+    static let tertiaryTextColor = Color(
+        red: 253 / 255,
+        green: 251 / 255,
+        blue: 247 / 255
+    )
+    
+    static let verseTextColor = Color(
+        red: 191 / 255,
+        green: 161 / 255,
+        blue: 99 / 255
+    )
+    
+    static let songTextColor = Color(
+        red: 76 / 255,
+        green: 75 / 255,
+        blue: 74 / 255
     )
 }
