@@ -20,6 +20,10 @@ struct SecondScreen: View {
         ]
     
     @State private var currentIndex: Int = 0
+    
+    // BE-1 No 3: Save selected emoji index
+    @State private var selectedEmojiIndex: Int? = nil
+    
     @Binding var path: NavigationPath
     
     let vstack = VStackTitleData.vstackTitleCollection[0]
@@ -72,8 +76,13 @@ struct SecondScreen: View {
                             .cornerRadius(12)
                             .overlay(
                                 RoundedRectangle(cornerRadius: 12)
-                                    .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                                // BE-1 No 2: Border color changed when clicked
+                                    .stroke(selectedEmojiIndex == index ? Color.primaryTextColor : Color.gray.opacity(0.3), lineWidth: 1)
                             )
+                            // BE-1 No 2: action
+                            .onTapGesture {
+                                selectedEmojiIndex = index
+                            }
                         }
                     }
                     .frame(maxWidth: .infinity)
@@ -92,9 +101,11 @@ struct SecondScreen: View {
                         .font(.body.bold())
                         .foregroundColor(.white)
                         .frame(width: 330, height: 56)
-                        .background(Color.primaryTextColor.gradient)
+                        .background((selectedEmojiIndex == nil ? Color.gray : Color.primaryTextColor).gradient)
                         .cornerRadius(30)
                 }
+                // BE-1 No 1: Button enabled if selectedEmojiIndex != nil
+                .disabled(selectedEmojiIndex == nil)
                 Spacer()
             }
             .padding(.bottom, 5)
