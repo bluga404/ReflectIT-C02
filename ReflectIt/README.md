@@ -6,8 +6,8 @@
 3. Data Binding: The application must store the index of the selected emoji in a state variable. ✅
 
 ### BE-2 Verses and Songs
-1. Data Seeding: Populate SongData and VerseData with Bible verses and song recommendations tailored to each universal emotion.
-2. Dynamic Content: Ensure that ThirdScreen displays a unique verse and song corresponding specifically to the emotion selected in the previous step.
+1. Data Seeding: Populate SongData and VerseData with Bible verses and song recommendations tailored to each universal emotion. ✅
+2. Dynamic Content: Ensure that ThirdScreen displays a unique verse and song corresponding specifically to the emotion selected in the previous step. ✅
 
 ### BE-3 Reflection Step
 1. Input Persistence: Capture and store user input from each step into the following variables: gratitudeText, reflectionText, selfCorrectionText, and hopeText.

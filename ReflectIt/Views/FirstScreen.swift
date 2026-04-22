@@ -12,6 +12,7 @@ import SwiftUI
 struct FirstScreen: View {
     
     @State private var path = NavigationPath()
+    @State private var selectedEmotion: EmotionCategory = .senang
 
     // MARK: - Body
     var body: some View {
@@ -75,9 +76,9 @@ struct FirstScreen: View {
             .navigationDestination(for: String.self) { value in
                     switch value {
                     case "second screen":
-                        SecondScreen(path: $path)
+                        SecondScreen(path: $path, selectedCategory: $selectedEmotion)
                     case "third screen":
-                        ThirdScreen(path: $path)
+                        ThirdScreen(path: $path, selectedEmotion: selectedEmotion)
                     case "third screen 1":
                         ThirdScreen1(path: $path)
                     case "third screen 2":

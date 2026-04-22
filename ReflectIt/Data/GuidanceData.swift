@@ -21,7 +21,7 @@ struct GuidanceData {
         ),
         Guidance(
             title: "Refleksi Diri",
-            desc: "Kejadian apa yang kamu alami hari ini? dan apa menurutmu makna Mazmur 118:18 pada kejadian tersebut?",
+            desc: "Kejadian apa yang kamu alami hari ini? dan apa menurutmu makna ayat yang kamu baca pada kejadian tersebut?",
             step: "3/5"
         ),
         Guidance(

@@ -10,13 +10,13 @@ import SwiftUI
 struct SecondScreen: View {
     
     let emotions: [Emotion] = [
-            Emotion(emoji: "😊", name: "Senang"),
-            Emotion(emoji: "😲", name: "Terkejut"),
-            Emotion(emoji: "😤", name: "Marah"),
-            Emotion(emoji: "🥴", name: "Muak"),
-            Emotion(emoji: "😢", name: "Sedih"),
-            Emotion(emoji: "😰", name: "Takut"),
-            Emotion(emoji: "🤮", name: "Jijik"),
+        Emotion(emoji: "😊", emojiName: "Senang", category: .senang),
+            Emotion(emoji: "😲", emojiName: "Terkejut", category: .terkejut),
+            Emotion(emoji: "😤", emojiName: "Marah", category: .marah),
+            Emotion(emoji: "🥴", emojiName: "Muak", category: .muak),
+            Emotion(emoji: "😢", emojiName: "Sedih", category: .sedih),
+            Emotion(emoji: "😰", emojiName: "Takut", category: .takut),
+            Emotion(emoji: "🤮", emojiName: "Jijik", category: .jijik),
         ]
     
     @State private var currentIndex: Int = 0
@@ -25,6 +25,7 @@ struct SecondScreen: View {
     @State private var selectedEmojiIndex: Int? = nil
     
     @Binding var path: NavigationPath
+    @Binding var selectedCategory: EmotionCategory
     
     let vstack = VStackTitleData.vstackTitleCollection[0]
     
@@ -59,30 +60,12 @@ struct SecondScreen: View {
                         let end = min(start + 2, emotions.count)
                         
                         ForEach(start..<end, id: \.self) { index in
-                            let emotion = emotions[index]
-                            
-                            VStack {
-                                Text(emotion.emoji)
-                                    .font(.system(size: 50))
-                                
-                                Text(emotion.name)
-                                    .font(.body)
-                                    .fontWeight(.medium)
-                                    .foregroundStyle(Color.secondaryTextColor)
-                            }
-                            .padding(24)
-                            .frame(width: 160, height: 124)
-                            .background(Color.tertiaryTextColor)
-                            .cornerRadius(12)
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 12)
-                                // BE-1 No 2: Border color changed when clicked
-                                    .stroke(selectedEmojiIndex == index ? Color.primaryTextColor : Color.gray.opacity(0.3), lineWidth: 1)
+                            EmotionCard(
+                                emotion: emotions[index],
+                                index: index,
+                                selectedIndex: $selectedEmojiIndex,
+                                selectedCategory: $selectedCategory
                             )
-                            // BE-1 No 2: action
-                            .onTapGesture {
-                                selectedEmojiIndex = index
-                            }
                         }
                     }
                     .frame(maxWidth: .infinity)
@@ -117,5 +100,5 @@ struct SecondScreen: View {
 }
 
 #Preview {
-    SecondScreen(path: .constant(NavigationPath()))
+    SecondScreen(path: .constant(NavigationPath()), selectedCategory: .constant(.senang))
 }

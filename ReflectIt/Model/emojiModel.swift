@@ -10,5 +10,9 @@ import SwiftUI
 struct Emotion: Identifiable {
     let id = UUID()
     let emoji: String
-    let name: String
+    let emojiName: String
+    
+    // BE-2 No 1
+    let category: EmotionCategory
+    var name: String { category.rawValue }
 }

@@ -10,21 +10,22 @@ import SwiftUI
 struct ThirdScreen: View {
     
     // MARK: - Sample Data
-    let verse = VerseData.verseCollection[0]
-    let song = SongData.songCollection[0]
+    @State private var verse: Verse?
+    @State private var song: Song?
     
     let callToActionText = "Luangkan waktumu sejenak untuk melakukan refleksi dari perasaanmu hari ini"
     
     let vstack = VStackTitleData.vstackTitleCollection[1]
     
     @Binding var path: NavigationPath
+    let selectedEmotion: EmotionCategory
     
     var body: some View {
         VStack {
             // MARK: Title
             VStack(alignment: .leading) {
                 Spacer()
-                    .frame(height: 20)
+                    .frame(height: 40)
                 Text(vstack.title)
                     .font(.system(.title, design: .serif))
                     .fontWeight(.regular)
@@ -40,60 +41,65 @@ struct ThirdScreen: View {
             
             // MARK: Verse and Song Card
             
-            VStack(spacing: 24) {
-                // MARK: Verse
-                VStack(spacing: 0) {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text(verse.verseDescription)
-                            .font(.system(.title3, weight: .bold))
-                            .foregroundColor(Color.secondaryTextColor)
-                            .multilineTextAlignment(.leading)
-                        
-                        Text(verse.verseChapter)
-                            .font(.subheadline)
-                            .bold()
-                            .foregroundColor(Color.verseTextColor)
-                        
-                        Divider()
-                            .padding(.horizontal, 0)
-                            .opacity(0.9)
-                        
+            if let currentVerse = verse, let currentSong = song {
+                VStack(spacing: 24) {
+                    VStack(spacing: 0) {
                         VStack(alignment: .leading, spacing: 12) {
-                            Text("Lagu Rekomendasi")
-                                .font(.system(.body, weight: .regular))
-                                .foregroundColor(Color.secondaryTextColor)
-                            
-                            Text(song.songTitle)
+                            Text(currentVerse.verseDescription) // Gunakan currentVerse
                                 .font(.system(.title3, weight: .bold))
                                 .foregroundColor(Color.secondaryTextColor)
+                                .multilineTextAlignment(.leading)
+                                .fixedSize(horizontal: false, vertical: true)
                             
-                            Text(song.songArtist)
-                                .font(.system(.body, weight: .regular))
-                                .foregroundColor(Color.secondaryTextColor)
+                            Text(currentVerse.verseChapter) // Gunakan currentVerse
+                                .font(.subheadline).bold()
+                                .foregroundColor(Color.verseTextColor)
+                            
+                            Divider().opacity(0.9)
+                            
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text("Lagu Rekomendasi")
+                                    .font(.system(.body, weight: .regular))
+                                    .foregroundColor(Color.secondaryTextColor)
+                                
+                                Text(currentSong.songTitle) // Gunakan currentSong
+                                    .font(.system(.title3, weight: .bold))
+                                    .foregroundColor(Color.secondaryTextColor)
+                                
+                                Text(currentSong.songNumber) // Gunakan currentSong
+                                    .font(.system(.body, weight: .regular))
+                                    .foregroundColor(Color.secondaryTextColor)
+                            }
+                            
+                        }
+                        .frame(width: 330)
+                        .padding(.vertical, 40)
+                        .frame(minHeight: 400)
+                        .background(Color.backgroundColor)
+                        .cornerRadius(12)
+                        .overlay(alignment: .topLeading) {
+                            Image(systemName: "quote.opening")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 60, height: 60)
+                                .foregroundColor(Color.primaryTextColor)
+                                .opacity(0.1)
+                                .offset(x: -10, y: -10)
+                        }
+                        .overlay(alignment: .bottomTrailing) {
+                            Image(systemName: "quote.closing")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 60, height: 60)
+                                .foregroundColor(Color.primaryTextColor)
+                                .opacity(0.1)
+                                .offset(x: -10, y: -70)
                         }
                     }
-                    .frame(width: 330, height: 350)
-                    .background(Color.backgroundColor)
-                    .cornerRadius(12)
-                    .overlay(alignment: .topLeading) {
-                        Image(systemName: "quote.opening")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 60, height: 60)
-                            .foregroundColor(Color.primaryTextColor)
-                            .opacity(0.1)
-                            .offset(x: -10, y: 20)
-                    }
-                    .overlay(alignment: .bottomTrailing) {
-                        Image(systemName: "quote.closing")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 60, height: 60)
-                            .foregroundColor(Color.primaryTextColor)
-                            .opacity(0.1)
-                            .offset(x: -10, y: -70)
-                    }
                 }
+            } else {
+                ProgressView()
+                    .frame(height: 350)
             }
             
 
@@ -129,13 +135,23 @@ struct ThirdScreen: View {
                 }
                 Spacer()
             }
-            .padding(20)
         }
         .padding(.horizontal)
         .background(Color.backgroundColor)
+        .onAppear {
+            // Filter ayat berdasarkan emosi yang dikirim, lalu ambil 1 acak
+            self.verse = VerseData.verseCollection
+                .filter { $0.category == selectedEmotion }
+                .randomElement()
+            
+            // Filter lagu berdasarkan emosi yang dikirim, lalu ambil 1 acak
+            self.song = SongData.songCollection
+                .filter { $0.category == selectedEmotion }
+                .randomElement()
+        }
     }
 }
 
 #Preview {
-    ThirdScreen(path: .constant(NavigationPath()))
+    ThirdScreen(path: .constant(NavigationPath()), selectedEmotion: .senang)
 }
