@@ -9,8 +9,8 @@ import SwiftUI
 
 struct ThirdScreen4: View {
     
-    @State private var selfCorrectionText: String = ""
     @Binding var path: NavigationPath
+    @Binding var text: String
     
     let guidance = GuidanceData.guidanceCollection[3]
     let vstack = VStackTitleData.vstackTitleCollection[5]
@@ -65,7 +65,7 @@ struct ThirdScreen4: View {
                     // MARK: Input Section
                     VStack(alignment: .leading, spacing: 8) {
                         ZStack(alignment: .topLeading) {
-                            if selfCorrectionText.isEmpty {
+                            if text.isEmpty {
                                 Text("Aku merasa terlalu cepat puas/senang/sedih.. Harusnya aku…")
                                     .font(.system(.body, weight: .thin))
                                     .foregroundColor(Color.secondaryTextColor.opacity(0.6))
@@ -75,7 +75,7 @@ struct ThirdScreen4: View {
                                     .allowsHitTesting(false)
                             }
                             
-                            TextEditor(text: $selfCorrectionText)
+                            TextEditor(text: $text)
                                 .frame(height: 300)
                                 .padding(12)
                                 .scrollContentBackground(.hidden)
@@ -121,5 +121,5 @@ struct ThirdScreen4: View {
 }
 
 #Preview {
-    ThirdScreen4(path: .constant(NavigationPath()))
+    ThirdScreen4(path: .constant(NavigationPath()), text: .constant(""))
 }

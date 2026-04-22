@@ -20,6 +20,10 @@ struct ThirdScreen: View {
     @Binding var path: NavigationPath
     let selectedEmotion: EmotionCategory
     
+    @Binding var savedVerseDescription: String
+    @Binding var savedVerseChapter: String
+    @Binding var savedSongTitle: String
+    
     var body: some View {
         VStack {
             // MARK: Title
@@ -138,20 +142,30 @@ struct ThirdScreen: View {
         }
         .padding(.horizontal)
         .background(Color.backgroundColor)
-        .onAppear {
-            // Filter ayat berdasarkan emosi yang dikirim, lalu ambil 1 acak
-            self.verse = VerseData.verseCollection
-                .filter { $0.category == selectedEmotion }
+        .task {
+            let v = VerseData.verseCollection
+                .filter({ $0.category == selectedEmotion })
                 .randomElement()
-            
-            // Filter lagu berdasarkan emosi yang dikirim, lalu ambil 1 acak
-            self.song = SongData.songCollection
-                .filter { $0.category == selectedEmotion }
+
+            let s = SongData.songCollection
+                .filter({ $0.category == selectedEmotion })
                 .randomElement()
+
+            self.verse = v
+            self.song = s
+
+            if let selectedVerse = v {
+                savedVerseDescription = selectedVerse.verseDescription
+                savedVerseChapter = selectedVerse.verseChapter
+            }
+
+            if let selectedSong = s {
+                savedSongTitle = selectedSong.songTitle
+            }
         }
     }
 }
 
 #Preview {
-    ThirdScreen(path: .constant(NavigationPath()), selectedEmotion: .senang)
+    ThirdScreen(path: .constant(NavigationPath()), selectedEmotion: .senang, savedVerseDescription: .constant(""), savedVerseChapter: .constant(""), savedSongTitle: .constant(""))
 }

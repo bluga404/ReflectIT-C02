@@ -9,8 +9,8 @@ import SwiftUI
 
 struct ThirdScreen2: View {
     
-    @State private var gratitudeText: String = ""
     @Binding var path: NavigationPath
+    @Binding var text: String
     
     let guidance = GuidanceData.guidanceCollection[1]
     let vstack = VStackTitleData.vstackTitleCollection[3]
@@ -64,7 +64,7 @@ struct ThirdScreen2: View {
                     // MARK: Input Section
                     VStack(alignment: .leading, spacing: 8) {
                         ZStack(alignment: .topLeading) {
-                            if gratitudeText.isEmpty {
+                            if text.isEmpty {
                                 Text("Aku ingin berterima kasih kepada-Mu karena hari ini Engkau telah..")
                                     .font(.system(.body, weight: .thin))
                                     .foregroundColor(Color.secondaryTextColor.opacity(0.6))
@@ -74,7 +74,7 @@ struct ThirdScreen2: View {
                                     .allowsHitTesting(false)
                             }
                             
-                            TextEditor(text: $gratitudeText)
+                            TextEditor(text: $text)
                                 .frame(height: 300)
                                 .padding(12)
                                 .scrollContentBackground(.hidden)
@@ -119,5 +119,5 @@ struct ThirdScreen2: View {
 }
 
 #Preview {
-    ThirdScreen2(path: .constant(NavigationPath()))
+    ThirdScreen2(path: .constant(NavigationPath()), text: .constant(""))
 }

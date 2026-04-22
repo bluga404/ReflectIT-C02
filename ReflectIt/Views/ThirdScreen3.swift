@@ -9,11 +9,10 @@ import SwiftUI
 
 struct ThirdScreen3: View {
     
-    @State private var reflectionText: String = ""
-    
-    let verse = VerseData.verseCollection[0]
-    let song = SongData.songCollection[0]
+    @Binding var savedVerseDescription: String
+    @Binding var savedVerseChapter: String
     @Binding var path: NavigationPath
+    @Binding var text: String
     
     let guidance = GuidanceData.guidanceCollection[2]
     let vstack = VStackTitleData.vstackTitleCollection[4]
@@ -45,17 +44,17 @@ struct ThirdScreen3: View {
                     
                     // MARK: - Kartu Ayat (Card 1)
                     VStack(alignment: .leading, spacing: 12) {
-                        Text(verse.verseDescription)
+                        Text(savedVerseDescription.isEmpty ? "(Ayat tidak ditemukan)" : savedVerseDescription)
                             .font(.system(.title3, weight: .bold))
                             .foregroundColor(Color.secondaryTextColor)
                             .multilineTextAlignment(.leading)
                         
-                        Text(verse.verseChapter)
+                        Text(savedVerseChapter.isEmpty ? "(Referensi tidak ditemukan)" : savedVerseChapter)
                             .font(.subheadline)
                             .bold()
                             .foregroundColor(Color.verseTextColor)
                     }
-                    .frame(width: 330, height: 100)
+                    .frame(width: 330)
                     .background(Color.backgroundColor)
                     .cornerRadius(12)
                     .padding()
@@ -84,9 +83,9 @@ struct ThirdScreen3: View {
                     // MARK: - Input TextEditor
                     VStack(alignment: .leading, spacing: 8) {
                         ZStack(alignment: .topLeading) {
-                            if reflectionText.isEmpty {
+                            if text.isEmpty {
                                 // Tips: bibleVerse di placeholder bisa diganti dengan variabel verseReference
-                                Text("Hari ini aku merasa… Melalui \(verse.verseChapter), aku diingatkan untuk...")
+                                Text("Hari ini aku merasa… Melalui ayat tersebut, aku diingatkan untuk...")
                                     .font(.system(.body, weight: .thin))
                                     .foregroundColor(Color.secondaryTextColor.opacity(0.6))
                                     .italic()
@@ -95,7 +94,7 @@ struct ThirdScreen3: View {
                                     .allowsHitTesting(false)
                             }
                             
-                            TextEditor(text: $reflectionText)
+                            TextEditor(text: $text)
                                 .frame(height: 150)
                                 .padding(12)
                                 .scrollContentBackground(.hidden)
@@ -141,5 +140,5 @@ struct ThirdScreen3: View {
 }
 
 #Preview {
-    ThirdScreen3(path: .constant(NavigationPath()))
+    ThirdScreen3(savedVerseDescription: .constant(""), savedVerseChapter: .constant(""), path: .constant(NavigationPath()), text: .constant(""))
 }

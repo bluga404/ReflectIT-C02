@@ -9,8 +9,11 @@ import SwiftUI
 
 struct ThirdScreen5: View {
     
-    @State private var hopeText: String = ""
     @Binding var path: NavigationPath
+    @Binding var text: String
+    
+    let journal: journalModel
+    @Binding var history: [journalModel]
     
     let guidance = GuidanceData.guidanceCollection[4]
     let vstack = VStackTitleData.vstackTitleCollection[6]
@@ -65,7 +68,7 @@ struct ThirdScreen5: View {
                     // MARK: Input Section
                     VStack(alignment: .leading, spacing: 8) {
                         ZStack(alignment: .topLeading) {
-                            if hopeText.isEmpty {
+                            if text.isEmpty {
                                 Text("Aku menyerahkan rasa cemas ini dan percaya Tuhan akan…")
                                     .font(.system(.body, weight: .thin))
                                     .foregroundColor(Color.secondaryTextColor.opacity(0.6))
@@ -75,7 +78,7 @@ struct ThirdScreen5: View {
                                     .allowsHitTesting(false)
                             }
                             
-                            TextEditor(text: $hopeText)
+                            TextEditor(text: $text)
                                 .frame(height: 300)
                                 .padding(12)
                                 .scrollContentBackground(.hidden)
@@ -100,7 +103,10 @@ struct ThirdScreen5: View {
             HStack {
                 Spacer()
                 Button {
-                    // Kembali ke layar awal (FirstScreen)
+                    // save history
+                    history.append(journal)
+                    print(history)
+                    // back to first screen
                     path.removeLast(path.count)
                 } label: {
                     Text("Selesai")
@@ -122,5 +128,17 @@ struct ThirdScreen5: View {
 }
 
 #Preview {
-    ThirdScreen5(path: .constant(NavigationPath()))
+    ThirdScreen5(path: .constant(NavigationPath()), text: .constant(""),
+         journal: journalModel(
+                     date: Date(),
+                     emotion: .senang,
+                     gratitudeText: "Hari ini saya bersyukur...",
+                     reflectionText: "Saya belajar bahwa...",
+                     selfCorrectionText: "Besok saya akan...",
+                     hopeText: "Semoga...",
+                     verseChapter: "Filipi 4:4",
+                     songTitle: "Haleluya, Pujilah"
+                 ),
+                 history: .constant([])
+    )
 }

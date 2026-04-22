@@ -13,6 +13,19 @@ struct FirstScreen: View {
     
     @State private var path = NavigationPath()
     @State private var selectedEmotion: EmotionCategory = .senang
+    
+    // State for user input
+    @State private var gratitudeText: String = ""
+    @State private var reflectionText: String = ""
+    @State private var selfCorrectionText: String = ""
+    @State private var hopeText: String = ""
+    
+    // State for verse and song
+    @State private var savedVerseChapter: String = ""
+    @State private var savedVerseDescription: String = ""
+    @State private var savedSongTitle: String = ""
+    
+    @State private var journalHistory: [journalModel] = []
 
     // MARK: - Body
     var body: some View {
@@ -36,12 +49,28 @@ struct FirstScreen: View {
                 
                 // MARK: History
                 Spacer()
-                Text("Belum ada refleksi, mari bicara pada-Nya")
-                    .font(.body)
-                    .italic()
-                    .foregroundStyle(Color.secondaryTextColor)
-                    .frame(maxWidth: 164, alignment: .center)
-                    .multilineTextAlignment(.center)
+                if journalHistory.isEmpty {
+                    Spacer()
+                    Text("Belum ada refleksi, mari bicara pada-Nya")
+                        .font(.body).italic()
+                        .foregroundStyle(Color.secondaryTextColor)
+                        .frame(maxWidth: 164)
+                        .multilineTextAlignment(.center)
+                    Spacer()
+                } else {
+                    // Tampilkan List History
+                    ScrollView {
+                        VStack(spacing: 16) {
+                            ForEach(journalHistory) { journal in
+                                NavigationLink(value: journal) {
+                                    historyCard(journal: journal)
+                                }
+                                .buttonStyle(PlainButtonStyle())
+                            }
+                        }
+                        .padding()
+                    }
+                }
                 Spacer()
                 
 
@@ -78,21 +107,36 @@ struct FirstScreen: View {
                     case "second screen":
                         SecondScreen(path: $path, selectedCategory: $selectedEmotion)
                     case "third screen":
-                        ThirdScreen(path: $path, selectedEmotion: selectedEmotion)
+                        ThirdScreen(path: $path, selectedEmotion: selectedEmotion, savedVerseDescription: $savedVerseDescription, savedVerseChapter: $savedVerseChapter, savedSongTitle: $savedSongTitle)
                     case "third screen 1":
                         ThirdScreen1(path: $path)
                     case "third screen 2":
-                        ThirdScreen2(path: $path)
+                        ThirdScreen2(path: $path, text: $gratitudeText)
                     case "third screen 3":
-                        ThirdScreen3(path: $path)
+                        ThirdScreen3(savedVerseDescription: $savedVerseDescription, savedVerseChapter: $savedVerseChapter,
+                            path: $path, text: $reflectionText)
                     case "third screen 4":
-                        ThirdScreen4(path: $path)
+                        ThirdScreen4(path: $path, text: $selfCorrectionText)
                     case "third screen 5":
-                        ThirdScreen5(path: $path)
+                        ThirdScreen5(path: $path, text: $hopeText,
+                         journal: journalModel(
+                             date: Date(),
+                             emotion: selectedEmotion,
+                             gratitudeText: gratitudeText,
+                             reflectionText: reflectionText,
+                             selfCorrectionText: selfCorrectionText,
+                             hopeText: hopeText,
+                             verseChapter: savedVerseChapter,
+                             songTitle: savedSongTitle
+                         ), history: $journalHistory
+                        )
                     default:
                         EmptyView()
                     }
                 }
+            .navigationDestination(for: journalModel.self) { journal in
+                journalHistoryDetail(journal: journal)
+            }
         }
     }
 }

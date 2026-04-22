@@ -11,4 +11,4 @@
 
 ### BE-3 Reflection Step
 1. Input Persistence: Capture and store user input from each step into the following variables: gratitudeText, reflectionText, selfCorrectionText, and hopeText.
-2. Journal Object Model: Create a Journal data object to serve as the source for history cards. The model should include the following properties: id: A unique identifier (e.g., UUID), date: The timestamp of the entry, and content: The four text variables mentioned above (Gratitude, Reflection, Self-Correction, and Hope).
+2. Journal Object Model: Create a Journal data object to serve as the source for history cards. The model should include the following properties: id: A unique identifier (e.g., UUID), date: The timestamp of the entry, verse, song, and content: The four text variables mentioned above (Gratitude, Reflection, Self-Correction, and Hope).
