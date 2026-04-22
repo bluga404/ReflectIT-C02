@@ -12,18 +12,23 @@ struct ThirdScreen2: View {
     @State private var gratitudeText: String = ""
     @Binding var path: NavigationPath
     
+    let guidance = GuidanceData.guidanceCollection[1]
+    let vstack = VStackTitleData.vstackTitleCollection[3]
+    
     var body: some View {
         VStack(spacing: 0) {
             // MARK: Title (Statis di atas)
             VStack(alignment: .leading) {
-                Text("Give thanks")
-                    .font(.system(.largeTitle, design: .serif))
+                Spacer()
+                    .frame(height: 20)
+                Text(vstack.title)
+                    .font(.system(.title, design: .serif))
                     .fontWeight(.regular)
                     .foregroundStyle(Color.secondaryTextColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 
-                Text("to God")
-                    .font(.system(.largeTitle, design: .serif))
+                Text(vstack.title2)
+                    .font(.system(.title, design: .serif))
                     .italic()
                     .foregroundStyle(Color.primaryTextColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -36,19 +41,24 @@ struct ThirdScreen2: View {
                 VStack(spacing: 24) {
                     // MARK: Ucapan Syukur Card
                     VStack {
-                        Text("'Ucapan Syukur'")
+                        Text(guidance.title)
                             .font(.system(.largeTitle, design: .serif))
                             .italic()
                             .foregroundColor(Color.secondaryTextColor)
                         
-                        Text("Hal baik apa yang terjadi hari ini dan apa yang ingin kamu syukuri dari hal tersebut?")
+                        Text(guidance.desc)
                             .font(.system(.body, weight: .regular))
                             .foregroundColor(Color.secondaryTextColor)
                             .multilineTextAlignment(.center)
-                            .padding()
+                            .padding(.top, 3)
                     }
-                    .frame(maxWidth: 286, minHeight: 200) // Gunakan minHeight agar fleksibel
-                    .background(Color.tertiaryTextColor)
+                    .padding()
+                    .frame(maxWidth: 330, maxHeight: 267)
+                    .background(Color.backgroundColor)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                    )
                     .cornerRadius(12)
                     
                     // MARK: Input Section
@@ -68,11 +78,15 @@ struct ThirdScreen2: View {
                                 .frame(height: 300)
                                 .padding(12)
                                 .scrollContentBackground(.hidden)
-                                .background(Color.gray.opacity(0.3))
+                                .background(Color.gray.opacity(0.1))
                                 .cornerRadius(12)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                                )
                         }
                     }
-                    .frame(maxWidth: 286)
+                    .frame(maxWidth: 330)
                 }
                 .padding(.vertical)
                 .frame(maxWidth: .infinity)
@@ -90,7 +104,7 @@ struct ThirdScreen2: View {
                     Text("Selanjutnya")
                         .font(.body.bold())
                         .foregroundColor(.white)
-                        .frame(width: 242, height: 56)
+                        .frame(width: 330, height: 56)
                         .background(Color.primaryTextColor.gradient)
                         .cornerRadius(30)
                 }
@@ -100,7 +114,7 @@ struct ThirdScreen2: View {
             .padding(.bottom, 5)
         }
         .background(Color.backgroundColor)
-        .navigationTitle(Text("langkah 2 dari 5"))
+        .navigationTitle(Text(guidance.step))
     }
 }
 

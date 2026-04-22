@@ -11,41 +11,49 @@ struct ThirdScreen1: View {
     
     @Binding var path: NavigationPath
     
+    // static tinggal panggil tipe data GuidanceData
+    // kalau tidak pakai static, kita harus panggil objecnya dulu pakai GuidanceData()
+    let guidance = GuidanceData.guidanceCollection[0]
+    let vstack = VStackTitleData.vstackTitleCollection[2]
+    
     var body: some View {
         VStack {
             // MARK: Title
             VStack(alignment: .leading) {
-                Text("Put self in")
-                    .font(.system(.largeTitle, design: .serif))
+                Spacer()
+                    .frame(height: 20)
+                Text(vstack.title)
+                    .font(.system(.title, design: .serif))
                     .fontWeight(.regular)
                     .foregroundStyle(Color.secondaryTextColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 
-                Text("God's presence")
-                    .font(.system(.largeTitle, design: .serif))
+                Text(vstack.title2)
+                    .font(.system(.title, design: .serif))
                     .italic()
                     .foregroundStyle(Color.primaryTextColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             
             // MARK: Saat Teduh
-            
-            Spacer()
-            
             VStack () {
-                Text("'Saat Teduh'")
+                Text(guidance.title)
                     .font(.system(.largeTitle, design: .serif))
                     .italic()
                     .foregroundColor(Color.secondaryTextColor)
                 
-                Text("Ambil waktu sejenak untuk memejamkan mata dan berdoa, serta hadir di hadapan Tuhan, bernafas dengan perlahan dan tenangkan pikiran.")
+                Text(guidance.desc)
                     .font(.system(.body, weight: .regular))
                     .foregroundColor(Color.secondaryTextColor)
                     .multilineTextAlignment(.center)
                     .padding()
             }
-            .frame(maxWidth: 286, maxHeight: 267)
-            .background(Color.tertiaryTextColor)
+            .frame(maxWidth: 330, maxHeight: 267)
+            .background(Color.backgroundColor)
+            .overlay(
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+            )
             .cornerRadius(12)
             
             Spacer()
@@ -60,7 +68,7 @@ struct ThirdScreen1: View {
                     Text("Selanjutnya")
                         .font(.body.bold())
                         .foregroundColor(.white)
-                        .frame(width: 242, height: 56)
+                        .frame(width: 330, height: 56)
                         .background(Color.primaryTextColor.gradient)
                         .cornerRadius(30)
                 }
@@ -71,7 +79,7 @@ struct ThirdScreen1: View {
         }
         .padding(.horizontal)
         .background(Color.backgroundColor)
-        .navigationTitle(Text("langkah 1 dari 5"))
+        .navigationTitle(Text(guidance.step))
     }
 }
 

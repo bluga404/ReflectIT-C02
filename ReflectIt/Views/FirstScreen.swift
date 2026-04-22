@@ -30,7 +30,7 @@ struct FirstScreen: View {
                         .font(.system(.largeTitle, design: .serif))
                         .fontWeight(.bold)
                         .foregroundStyle(Color.primaryTextColor)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .frame(maxWidth: .infinity, alignment: .center)
                 }
                 
                 // MARK: History
@@ -60,7 +60,7 @@ struct FirstScreen: View {
                                 .font(.body.bold())
                                 .foregroundColor(.white)
                         }
-                        .frame(width: 242, height: 56)
+                        .frame(width: 330, height: 56)
                         .background(Color.primaryTextColor.gradient)
                         .cornerRadius(30)
                     }

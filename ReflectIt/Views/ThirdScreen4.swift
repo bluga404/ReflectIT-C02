@@ -12,19 +12,24 @@ struct ThirdScreen4: View {
     @State private var selfCorrectionText: String = ""
     @Binding var path: NavigationPath
     
+    let guidance = GuidanceData.guidanceCollection[3]
+    let vstack = VStackTitleData.vstackTitleCollection[5]
+    
     var body: some View {
         VStack(spacing: 0) { // Container utama statis
             
             // MARK: Title (Statis di atas)
             VStack(alignment: .leading) {
-                Text("Attend to")
-                    .font(.system(.largeTitle, design: .serif))
+                Spacer()
+                    .frame(height: 20)
+                Text(vstack.title)
+                    .font(.system(.title, design: .serif))
                     .fontWeight(.regular)
                     .foregroundStyle(Color.secondaryTextColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 
-                Text("daily shortcomings")
-                    .font(.system(.largeTitle, design: .serif))
+                Text(vstack.title2)
+                    .font(.system(.title, design: .serif))
                     .italic()
                     .foregroundStyle(Color.primaryTextColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -38,20 +43,24 @@ struct ThirdScreen4: View {
                     
                     // MARK: Pengakuan Diri Card
                     VStack {
-                        Text("'Pengakuan Diri'")
+                        Text(guidance.title)
                             .font(.system(.largeTitle, design: .serif))
                             .italic()
                             .foregroundColor(Color.secondaryTextColor)
                         
-                        Text("Apa kekurangan atau kesalahan dari hari ini yang ingin kamu perbaiki atau atasi di hari esok?")
+                        Text(guidance.desc)
                             .font(.system(.body, weight: .regular))
                             .foregroundColor(Color.secondaryTextColor)
                             .multilineTextAlignment(.center)
-                            .padding()
+                            .padding(.top, 3)
                     }
-                    .frame(maxWidth: 286, minHeight: 200) // minHeight agar fleksibel jika teks panjang
-                    .background(Color.tertiaryTextColor)
-                    .cornerRadius(12)
+                    .padding()
+                    .frame(maxWidth: 330, minHeight: 200)
+                    .background(Color.backgroundColor)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                    )
                     
                     // MARK: Input Section
                     VStack(alignment: .leading, spacing: 8) {
@@ -70,11 +79,15 @@ struct ThirdScreen4: View {
                                 .frame(height: 300)
                                 .padding(12)
                                 .scrollContentBackground(.hidden)
-                                .background(Color.gray.opacity(0.3))
+                                .background(Color.gray.opacity(0.1))
                                 .cornerRadius(12)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                                )
                         }
                     }
-                    .frame(maxWidth: 286)
+                    .frame(maxWidth: 330)
                 }
                 .padding(.vertical)
                 .frame(maxWidth: .infinity)
@@ -92,7 +105,7 @@ struct ThirdScreen4: View {
                     Text("Selanjutnya")
                         .font(.body.bold())
                         .foregroundColor(.white)
-                        .frame(width: 242, height: 56)
+                        .frame(width: 330, height: 56)
                         .background(Color.primaryTextColor.gradient)
                         .cornerRadius(30)
                 }
@@ -103,7 +116,7 @@ struct ThirdScreen4: View {
         }
         .padding(.horizontal)
         .background(Color.backgroundColor)
-        .navigationTitle(Text("langkah 4 dari 5"))
+        .navigationTitle(Text(guidance.step))
     }
 }
 

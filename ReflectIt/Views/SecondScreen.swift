@@ -9,12 +9,6 @@ import SwiftUI
 
 struct SecondScreen: View {
     
-    struct Emotion: Identifiable {
-        let id = UUID()
-        let emoji: String
-        let name: String
-    }
-    
     let emotions: [Emotion] = [
             Emotion(emoji: "😊", name: "Senang"),
             Emotion(emoji: "😲", name: "Terkejut"),
@@ -28,18 +22,22 @@ struct SecondScreen: View {
     @State private var currentIndex: Int = 0
     @Binding var path: NavigationPath
     
+    let vstack = VStackTitleData.vstackTitleCollection[0]
+    
     var body: some View {
         VStack {
             // MARK: Title
             VStack(alignment: .leading) {
-                Text("Apa yang kamu")
-                    .font(.system(.largeTitle, design: .serif))
+                Spacer()
+                    .frame(height: 20)
+                Text(vstack.title)
+                    .font(.system(.title, design: .serif))
                     .fontWeight(.regular)
                     .foregroundStyle(Color.secondaryTextColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 
-                Text("Rasakan?")
-                    .font(.system(.largeTitle, design: .serif))
+                Text(vstack.title2)
+                    .font(.system(.title, design: .serif))
                     .italic()
                     .foregroundStyle(Color.primaryTextColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -69,7 +67,7 @@ struct SecondScreen: View {
                                     .foregroundStyle(Color.secondaryTextColor)
                             }
                             .padding(24)
-                            .frame(width: 140, height: 124)
+                            .frame(width: 160, height: 124)
                             .background(Color.tertiaryTextColor)
                             .cornerRadius(12)
                             .overlay(
@@ -93,7 +91,7 @@ struct SecondScreen: View {
                     Text("Selanjutnya")
                         .font(.body.bold())
                         .foregroundColor(.white)
-                        .frame(width: 242, height: 56)
+                        .frame(width: 330, height: 56)
                         .background(Color.primaryTextColor.gradient)
                         .cornerRadius(30)
                 }

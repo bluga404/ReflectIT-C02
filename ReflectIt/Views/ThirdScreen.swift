@@ -10,11 +10,12 @@ import SwiftUI
 struct ThirdScreen: View {
     
     // MARK: - Sample Data
-    let verseText = "Lebih Baik Berlindung pada Tuhan, daripada percaya kepada manusia."
-    let verseReference = "Mazmur 118:18"
-    let songTitle = "Pelangi Kasihmu"
-    let artistName = "Penyanyi"
+    let verse = VerseData.verseCollection[0]
+    let song = SongData.songCollection[0]
+    
     let callToActionText = "Luangkan waktumu sejenak untuk melakukan refleksi dari perasaanmu hari ini"
+    
+    let vstack = VStackTitleData.vstackTitleCollection[1]
     
     @Binding var path: NavigationPath
     
@@ -22,14 +23,16 @@ struct ThirdScreen: View {
         VStack {
             // MARK: Title
             VStack(alignment: .leading) {
-                Text("Bahan Refleksi")
-                    .font(.system(.largeTitle, design: .serif))
+                Spacer()
+                    .frame(height: 20)
+                Text(vstack.title)
+                    .font(.system(.title, design: .serif))
                     .fontWeight(.regular)
                     .foregroundStyle(Color.secondaryTextColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 
-                Text("Untukmu")
-                    .font(.system(.largeTitle, design: .serif))
+                Text(vstack.title2)
+                    .font(.system(.title, design: .serif))
                     .italic()
                     .foregroundStyle(Color.primaryTextColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -40,63 +43,57 @@ struct ThirdScreen: View {
             VStack(spacing: 24) {
                 // MARK: Verse
                 VStack(spacing: 0) {
-                    VStack(spacing: 4) {
-                        Text(verseText)
-                            .font(.system(.title3, weight: .regular))
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(verse.verseDescription)
+                            .font(.system(.title3, weight: .bold))
                             .foregroundColor(Color.secondaryTextColor)
-                            .lineSpacing(4)
-                            .multilineTextAlignment(.center)
+                            .multilineTextAlignment(.leading)
                         
-                        Text(verseReference)
+                        Text(verse.verseChapter)
                             .font(.subheadline)
                             .bold()
                             .foregroundColor(Color.verseTextColor)
+                        
+                        Divider()
+                            .padding(.horizontal, 0)
+                            .opacity(0.9)
+                        
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Lagu Rekomendasi")
+                                .font(.system(.body, weight: .regular))
+                                .foregroundColor(Color.secondaryTextColor)
+                            
+                            Text(song.songTitle)
+                                .font(.system(.title3, weight: .bold))
+                                .foregroundColor(Color.secondaryTextColor)
+                            
+                            Text(song.songArtist)
+                                .font(.system(.body, weight: .regular))
+                                .foregroundColor(Color.secondaryTextColor)
+                        }
                     }
-                    .padding(20)
-                    .frame(width: 278, height: 200)
-                    .background(.white)
+                    .frame(width: 330, height: 350)
+                    .background(Color.backgroundColor)
                     .cornerRadius(12)
-                    .shadow(color: Color.primaryTextColor.opacity(0.1), radius: 10, x: 0, y: 10)
-                    .overlay(alignment: .topTrailing) {
-                        Text("“")
-                            .font(.system(size: 150, weight: .bold, design: .serif))
+                    .overlay(alignment: .topLeading) {
+                        Image(systemName: "quote.opening")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 60, height: 60)
                             .foregroundColor(Color.primaryTextColor)
                             .opacity(0.1)
-                            .offset(x: 1, y: -30)
+                            .offset(x: -10, y: 20)
+                    }
+                    .overlay(alignment: .bottomTrailing) {
+                        Image(systemName: "quote.closing")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 60, height: 60)
+                            .foregroundColor(Color.primaryTextColor)
+                            .opacity(0.1)
+                            .offset(x: -10, y: -70)
                     }
                 }
-                
-                
-                // MARK: Song
-                VStack(spacing: 12) {
-                    
-                    HStack {
-                        Text("Rekomendasi Lagu")
-                            .font(.system(.caption, weight: .bold))
-                            .foregroundColor(Color.secondaryTextColor)
-                            .opacity(0.5)
-                        Spacer()
-                        Image(systemName: "music.note")
-                            .foregroundColor(Color.secondaryTextColor)
-                        
-                            .opacity(0.5)
-                    }
-                    
-                    VStack (alignment: .leading, spacing: 10) {
-                        Text(songTitle)
-                            .font(.system(.title3, weight: .regular))
-                            .foregroundColor(Color.secondaryTextColor)
-                        
-                        Text(artistName)
-                            .font(.system(.body, weight: .regular))
-                            .foregroundColor(Color.secondaryTextColor)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .padding(20)
-                .frame(width: 278, height: 124)
-                .background(Color.tertiaryTextColor)
-                .cornerRadius(12)
             }
             
 
@@ -126,7 +123,7 @@ struct ThirdScreen: View {
                         .cornerRadius(30)
                     }
                     .padding(30)
-                    .frame(width: 278, height: 230)
+                    .frame(width: 330, height: 200)
                     .background(Color.primaryTextColor.gradient)
                     .cornerRadius(30)
                 }

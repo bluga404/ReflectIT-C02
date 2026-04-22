@@ -10,85 +10,83 @@ import SwiftUI
 struct ThirdScreen3: View {
     
     @State private var reflectionText: String = ""
-    let verseText = "Lebih Baik Berlindung pada Tuhan, daripada percaya kepada manusia."
-    let verseReference = "Mazmur 118:18"
+    
+    let verse = VerseData.verseCollection[0]
+    let song = SongData.songCollection[0]
     @Binding var path: NavigationPath
+    
+    let guidance = GuidanceData.guidanceCollection[2]
+    let vstack = VStackTitleData.vstackTitleCollection[4]
     
     var body: some View {
         VStack(spacing: 0) { // Container utama statis
             
             // MARK: Title (Statis di atas)
             VStack(alignment: .leading) {
-                Text("Review the day")
-                    .font(.system(.largeTitle, design: .serif))
+                Spacer()
+                    .frame(height: 20)
+                Text(vstack.title)
+                    .font(.system(.title, design: .serif))
                     .fontWeight(.regular)
                     .foregroundStyle(Color.secondaryTextColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 
-                Text("attending to God")
-                    .font(.system(.largeTitle, design: .serif))
+                Text(vstack.title2)
+                    .font(.system(.title, design: .serif))
                     .italic()
                     .foregroundStyle(Color.primaryTextColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(.horizontal)
-            .padding(.bottom, 10)
             
             // MARK: Scrollable Content
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 20) {
                     
                     // MARK: - Kartu Ayat (Card 1)
-                    VStack(spacing: 0) {
-                        VStack(spacing: 4) {
-                            Text(verseText)
-                                .font(.system(.body, weight: .regular))
-                                .foregroundColor(Color.secondaryTextColor)
-                                .lineSpacing(4)
-                                .multilineTextAlignment(.center)
-                            
-                            Text(verseReference)
-                                .font(.caption)
-                                .bold()
-                                .foregroundColor(Color.verseTextColor)
-                        }
-                        .padding(20)
-                        .frame(width: 286, height: 140)
-                        .background(.white)
-                        .cornerRadius(12)
-                        .shadow(color: Color.primaryTextColor.opacity(0.1), radius: 10, x: 0, y: 10)
-                        .overlay(alignment: .topTrailing) {
-                            Text("“")
-                                .font(.system(size: 150, weight: .bold, design: .serif))
-                                .foregroundColor(Color.primaryTextColor)
-                                .opacity(0.1)
-                                .offset(x: 1, y: -30)
-                        }
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(verse.verseDescription)
+                            .font(.system(.title3, weight: .bold))
+                            .foregroundColor(Color.secondaryTextColor)
+                            .multilineTextAlignment(.leading)
+                        
+                        Text(verse.verseChapter)
+                            .font(.subheadline)
+                            .bold()
+                            .foregroundColor(Color.verseTextColor)
                     }
+                    .frame(width: 330, height: 100)
+                    .background(Color.backgroundColor)
+                    .cornerRadius(12)
+                    .padding()
 
                     // MARK: - Kartu Refleksi Diri (Card 2)
                     VStack {
-                        Text("'Refleksi Diri'")
+                        Text(guidance.title)
                             .font(.system(.largeTitle, design: .serif))
                             .italic()
                             .foregroundColor(Color.secondaryTextColor)
                         
-                        Text("Kejadian apa yang kamu alami hari ini? dan apa menurutmu makna Mazmur 118:18 pada kejadian tersebut?")
+                        Text(guidance.desc)
                             .font(.system(.body, weight: .regular))
                             .foregroundColor(Color.secondaryTextColor)
                             .multilineTextAlignment(.center)
-                            .padding()
+                            .padding(.top, 3)
                     }
-                    .frame(maxWidth: 286, minHeight: 200)
-                    .background(Color.tertiaryTextColor)
-                    .cornerRadius(12)
+                    .padding()
+                    .frame(maxWidth: 330, maxHeight: 267)
+                    .background(Color.backgroundColor)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                    )
 
                     // MARK: - Input TextEditor
                     VStack(alignment: .leading, spacing: 8) {
                         ZStack(alignment: .topLeading) {
                             if reflectionText.isEmpty {
                                 // Tips: bibleVerse di placeholder bisa diganti dengan variabel verseReference
-                                Text("Hari ini aku merasa… Melalui \(verseReference), aku diingatkan untuk...")
+                                Text("Hari ini aku merasa… Melalui \(verse.verseChapter), aku diingatkan untuk...")
                                     .font(.system(.body, weight: .thin))
                                     .foregroundColor(Color.secondaryTextColor.opacity(0.6))
                                     .italic()
@@ -101,11 +99,15 @@ struct ThirdScreen3: View {
                                 .frame(height: 150)
                                 .padding(12)
                                 .scrollContentBackground(.hidden)
-                                .background(Color.gray.opacity(0.3))
+                                .background(Color.gray.opacity(0.1))
                                 .cornerRadius(12)
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                                )
                         }
                     }
-                    .frame(maxWidth: 286)
+                    .frame(maxWidth: 330)
                 }
                 .padding(.vertical)
                 .frame(maxWidth: .infinity)
@@ -123,19 +125,18 @@ struct ThirdScreen3: View {
                     Text("Selanjutnya")
                         .font(.body.bold())
                         .foregroundColor(.white)
-                        .frame(width: 242, height: 56)
+                        .frame(width: 330, height: 56)
                         .background(Color.primaryTextColor.gradient)
                         .cornerRadius(30)
                 }
                 Spacer()
             }
             .padding(.top, 10)
-            .padding(.bottom, 5)
 
         }
         .padding(.horizontal)
         .background(Color.backgroundColor)
-        .navigationTitle(Text("langkah 3 dari 5"))
+        .navigationTitle(Text(guidance.step))
     }
 }
 
