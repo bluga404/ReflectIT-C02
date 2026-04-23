@@ -29,7 +29,7 @@ struct ThirdScreen: View {
             // MARK: Title
             VStack(alignment: .leading) {
                 Spacer()
-                    .frame(height: 40)
+                    .frame(height: 20)
                 Text(vstack.title)
                     .font(.system(.title, design: .serif))
                     .fontWeight(.regular)
@@ -42,6 +42,8 @@ struct ThirdScreen: View {
                     .foregroundStyle(Color.primaryTextColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .padding(.horizontal)
+            .padding(.bottom, 10)
             
             // MARK: Verse and Song Card
             
@@ -76,11 +78,11 @@ struct ThirdScreen: View {
                             }
                             
                         }
-                        .frame(width: 330)
+                        .frame(width: 370)
                         .padding(.vertical, 40)
                         .frame(minHeight: 400)
                         .background(Color.backgroundColor)
-                        .cornerRadius(12)
+                        .cornerRadius(80)
                         .overlay(alignment: .topLeading) {
                             Image(systemName: "quote.opening")
                                 .resizable()
@@ -88,7 +90,7 @@ struct ThirdScreen: View {
                                 .frame(width: 60, height: 60)
                                 .foregroundColor(Color.primaryTextColor)
                                 .opacity(0.1)
-                                .offset(x: -10, y: -10)
+                                .offset(x: 0, y: -10)
                         }
                         .overlay(alignment: .bottomTrailing) {
                             Image(systemName: "quote.closing")
@@ -97,7 +99,7 @@ struct ThirdScreen: View {
                                 .frame(width: 60, height: 60)
                                 .foregroundColor(Color.primaryTextColor)
                                 .opacity(0.1)
-                                .offset(x: -10, y: -70)
+                                .offset(x: 0, y: -20)
                         }
                     }
                 }
@@ -112,35 +114,16 @@ struct ThirdScreen: View {
                 Button {
                     path.append("third screen 1")
                 } label: {
-                    VStack (spacing: 30){
-                        Text("Luangkan waktumu sejenak untuk melakukan refleksi dari perasaanmu hari ini")
-                            .font(.system(.headline, design: .serif))
-                            .fontWeight(.regular)
-                            .foregroundColor(Color.tertiaryTextColor)
-                            .multilineTextAlignment(.center)
-                            .lineSpacing(4)
-                        
-                    HStack {
-                            Text("Mulai Refleksi")
-                                .fontWeight(.semibold)
-                            Image(systemName: "arrow.right")
-                        }
-                        .font(.headline)
-                        .foregroundColor(Color.primaryTextColor)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 40)
-                        .background(Color.white)
+                    Text("Mulai Refleksi")
+                        .font(.body.bold())
+                        .foregroundColor(.white)
+                        .frame(width: 370, height: 56)
+                        .background((Color.primaryTextColor).gradient)
                         .cornerRadius(30)
-                    }
-                    .padding(30)
-                    .frame(width: 330, height: 200)
-                    .background(Color.primaryTextColor.gradient)
-                    .cornerRadius(30)
                 }
                 Spacer()
             }
         }
-        .padding(.horizontal)
         .background(Color.backgroundColor)
         .task {
             let v = VerseData.verseCollection

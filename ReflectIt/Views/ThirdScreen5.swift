@@ -12,7 +12,13 @@ struct ThirdScreen5: View {
     @Binding var path: NavigationPath
     @Binding var text: String
     
-    let journal: journalModel
+    @Binding var selectedEmotion: EmotionCategory
+    @Binding var gratitudeText: String
+    @Binding var reflectionText: String
+    @Binding var selfCorrectionText: String
+    @Binding var savedVerseChapter: String
+    @Binding var savedVerseDescription: String
+    @Binding var savedSongTitle: String
     @Binding var history: [journalModel]
     
     let guidance = GuidanceData.guidanceCollection[4]
@@ -48,7 +54,6 @@ struct ThirdScreen5: View {
                     VStack {
                         Text(guidance.title)
                             .font(.system(.largeTitle, design: .serif))
-                            .italic()
                             .foregroundColor(Color.secondaryTextColor)
                         
                         Text(guidance.desc)
@@ -58,7 +63,7 @@ struct ThirdScreen5: View {
                             .padding(.top, 3)
                     }
                     .padding()
-                    .frame(maxWidth: 330, minHeight: 200)
+                    .frame(maxWidth: 370, minHeight: 200)
                     .background(Color.backgroundColor)
                     .overlay(
                         RoundedRectangle(cornerRadius: 12)
@@ -90,7 +95,7 @@ struct ThirdScreen5: View {
                                 )
                         }
                     }
-                    .frame(maxWidth: 330)
+                    .frame(maxWidth: 370)
                 }
                 .padding(.vertical)
                 .frame(maxWidth: .infinity)
@@ -104,7 +109,24 @@ struct ThirdScreen5: View {
                 Spacer()
                 Button {
                     // save history
+                    let journal = journalModel(
+                        date: Date(),
+                        emotion: selectedEmotion,
+                        gratitudeText: gratitudeText,
+                        reflectionText: reflectionText,
+                        selfCorrectionText: selfCorrectionText,
+                        hopeText: text, // Menggunakan text terbaru dari TextEditor
+                        verseChapter: savedVerseChapter,
+                        verseDescription: savedVerseDescription,
+                        songTitle: savedSongTitle
+                    )
                     history.append(journal)
+                    
+                    gratitudeText = ""
+                    reflectionText = ""
+                    selfCorrectionText = ""
+                    text = ""
+                    
                     print(history)
                     // back to first screen
                     path.removeLast(path.count)
@@ -112,7 +134,7 @@ struct ThirdScreen5: View {
                     Text("Selesai")
                         .font(.body.bold())
                         .foregroundColor(.white)
-                        .frame(width: 330, height: 56)
+                        .frame(width: 370, height: 56)
                         .background(Color.primaryTextColor.gradient)
                         .cornerRadius(30)
                 }
@@ -121,24 +143,12 @@ struct ThirdScreen5: View {
             .padding(.top, 10)
             .padding(.bottom, 5)
         }
-        .padding(.horizontal)
         .background(Color.backgroundColor)
         .navigationTitle(Text(guidance.step))
     }
 }
 
 #Preview {
-    ThirdScreen5(path: .constant(NavigationPath()), text: .constant(""),
-         journal: journalModel(
-                     date: Date(),
-                     emotion: .senang,
-                     gratitudeText: "Hari ini saya bersyukur...",
-                     reflectionText: "Saya belajar bahwa...",
-                     selfCorrectionText: "Besok saya akan...",
-                     hopeText: "Semoga...",
-                     verseChapter: "Filipi 4:4",
-                     songTitle: "Haleluya, Pujilah"
-                 ),
-                 history: .constant([])
+    ThirdScreen5(path: .constant(NavigationPath()), text: .constant(""),selectedEmotion: .constant(.senang), gratitudeText: .constant(""), reflectionText: .constant(""), selfCorrectionText: .constant(""), savedVerseChapter: .constant(""), savedVerseDescription: .constant(""), savedSongTitle: .constant(""), history: .constant([])
     )
 }

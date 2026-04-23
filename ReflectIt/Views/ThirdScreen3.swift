@@ -37,6 +37,7 @@ struct ThirdScreen3: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(.horizontal)
+            .padding(.bottom, 10)
             
             // MARK: Scrollable Content
             ScrollView(.vertical, showsIndicators: false) {
@@ -54,16 +55,14 @@ struct ThirdScreen3: View {
                             .bold()
                             .foregroundColor(Color.verseTextColor)
                     }
-                    .frame(width: 330)
+                    .frame(width: 370)
                     .background(Color.backgroundColor)
-                    .cornerRadius(12)
                     .padding()
 
                     // MARK: - Kartu Refleksi Diri (Card 2)
                     VStack {
                         Text(guidance.title)
                             .font(.system(.largeTitle, design: .serif))
-                            .italic()
                             .foregroundColor(Color.secondaryTextColor)
                         
                         Text(guidance.desc)
@@ -73,7 +72,7 @@ struct ThirdScreen3: View {
                             .padding(.top, 3)
                     }
                     .padding()
-                    .frame(maxWidth: 330, maxHeight: 267)
+                    .frame(maxWidth: 370, maxHeight: 267)
                     .background(Color.backgroundColor)
                     .overlay(
                         RoundedRectangle(cornerRadius: 12)
@@ -106,7 +105,7 @@ struct ThirdScreen3: View {
                                 )
                         }
                     }
-                    .frame(maxWidth: 330)
+                    .frame(maxWidth: 370)
                 }
                 .padding(.vertical)
                 .frame(maxWidth: .infinity)
@@ -124,7 +123,7 @@ struct ThirdScreen3: View {
                     Text("Selanjutnya")
                         .font(.body.bold())
                         .foregroundColor(.white)
-                        .frame(width: 330, height: 56)
+                        .frame(width: 370, height: 56)
                         .background(Color.primaryTextColor.gradient)
                         .cornerRadius(30)
                 }
@@ -133,7 +132,6 @@ struct ThirdScreen3: View {
             .padding(.top, 10)
 
         }
-        .padding(.horizontal)
         .background(Color.backgroundColor)
         .navigationTitle(Text(guidance.step))
     }

@@ -16,33 +16,24 @@ struct historyCard: View {
             // Bagian Atas: Tanggal dan Emosi
             HStack {
                 Text(journal.date, style: .date)
-                    .font(.caption)
-                    .foregroundColor(Color.secondaryTextColor)
+                    .font(.title)
+                    .fontWeight(.bold)
+                    .foregroundColor(Color.primaryTextColor)
                 
                 Spacer()
-                
-                // Indikator Emosi
-                Text(journal.emotion.rawValue.capitalized)
-                    .font(.caption2)
-                    .fontWeight(.bold)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Color.primaryTextColor.opacity(0.1))
-                    .foregroundColor(Color.primaryTextColor)
-                    .cornerRadius(8)
             }
             
             // Bagian Tengah: Cuplikan Refleksi
             VStack(alignment: .leading, spacing: 4) {
-                Text("Refleksi Hari Ini")
-                    .font(.caption2)
+                Text("Kamu merasa \(journal.emotion.rawValue)")
+                    .font(.caption)
                     .fontWeight(.semibold)
                     .foregroundColor(.gray)
                 
-                Text(journal.reflectionText.isEmpty ? "Tidak ada teks refleksi..." : journal.reflectionText)
+                Text(journal.reflectionText.isEmpty ? "Tidak ada refleksi..." : journal.reflectionText)
                     .font(.subheadline)
-                    .lineLimit(2) // Agar tidak kepanjangan di daftar
-                    .foregroundColor(.primaryTextColor)
+                    .lineLimit(2)
+                    .foregroundColor(.secondaryTextColor)
             }
             
             Divider()
@@ -51,9 +42,10 @@ struct historyCard: View {
             HStack(spacing: 5) {
                 Image(systemName: "book.fill")
                     .font(.caption2)
+                    .foregroundStyle(Color.verseTextColor)
                 Text(journal.verseChapter)
                     .font(.caption)
-                    .italic()
+                    .foregroundStyle(Color.verseTextColor)
             }
             .foregroundColor(Color.primaryTextColor)
         }
@@ -74,6 +66,7 @@ struct historyCard: View {
         selfCorrectionText: "Koreksi",
         hopeText: "Harapan",
         verseChapter: "Mazmur 23:1",
+        verseDescription: "Mazmur 23:1",
         songTitle: "Lagu"
     ))
     .padding()

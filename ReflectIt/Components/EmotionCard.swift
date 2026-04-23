@@ -28,7 +28,7 @@ struct EmotionCard: View {
                 .foregroundStyle(Color.secondaryTextColor)
         }
         .padding(24)
-        .frame(width: 160, height: 124)
+        .frame(width: 180, height: 124)
         .background(Color.tertiaryTextColor)
         .cornerRadius(12)
         .overlay(

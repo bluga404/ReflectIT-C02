@@ -9,7 +9,23 @@ import SwiftUI
 
 struct journalHistoryDetail: View {
     // 1. Terima data jurnal yang diklik
-    let journal: journalModel
+    @Binding var journal: journalModel
+    @Environment(\.dismiss) var dismiss
+    
+    @State private var draftJournal: journalModel
+    @State private var showExitAlert = false
+    
+    init(journal: Binding<journalModel>) {
+        self._journal = journal
+        self._draftJournal = State(initialValue: journal.wrappedValue)
+    }
+    
+    var isChanged: Bool {
+        draftJournal.gratitudeText != journal.gratitudeText ||
+        draftJournal.reflectionText != journal.reflectionText ||
+        draftJournal.selfCorrectionText != journal.selfCorrectionText ||
+        draftJournal.hopeText != journal.hopeText
+    }
     
     var body: some View {
         ScrollView {
@@ -17,39 +33,66 @@ struct journalHistoryDetail: View {
                 
                 // HEADER: Tanggal & Emosi
                 HStack {
-                    VStack(alignment: .leading) {
+                    VStack(alignment: .leading, spacing: 10) {
                         Text(journal.date.formatted(date: .long, time: .omitted))
-                            .font(.system(.headline, design: .serif))
+                            .font(.system(.headline))
+                        Text("Hari ini kamu merasa \(journal.emotion.rawValue)")
                     }
                 }
-                .padding()
-                .cornerRadius(15)
+                .padding(.leading)
 
                 // BAGIAN 1: Ayat & Lagu (Context)
                 VStack(alignment: .leading, spacing: 12) {
-                    Label("Pegangan Hari Ini", systemImage: "book.fill")
-                        .font(.caption.bold())
-                        .foregroundColor(Color.primaryTextColor)
+                    Label("Ayat Pegangan", systemImage: "book.fill")
+                        .font(.body.bold())
+                        .foregroundColor(Color.verseTextColor)
                     
                     Text(journal.verseChapter)
                         .font(.system(.body, design: .rounded))
                         .fontWeight(.bold)
                         .padding(.leading, 4)
                     
+                    Text(journal.verseDescription)
+                        .font(.system(.body, design: .rounded))
+                        .padding(.leading, 4)
+                    
                     Label(journal.songTitle, systemImage: "music.note")
-                        .font(.caption.bold())
-                        .foregroundColor(Color.primaryTextColor)
+                        .font(.body.bold())
+                        .foregroundColor(Color.verseTextColor)
                 }
                 .padding(.horizontal)
 
                 Divider()
 
                 // BAGIAN 2: Isi Refleksi (BE-3 Data)
-                Group {
-                    DetailSection(title: "Ucapan Syukur", content: journal.gratitudeText)
-                    DetailSection(title: "Refleksi Diri", content: journal.reflectionText)
-                    DetailSection(title: "Koreksi Diri", content: journal.selfCorrectionText)
-                    DetailSection(title: "Harapan & Doa", content: journal.hopeText)
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("UCAPAN SYUKUR").font(.caption).bold().foregroundColor(.gray)
+                        TextEditor(text: $draftJournal.gratitudeText)
+                            .frame(minHeight: 80)
+                            .cornerRadius(10)
+                    }
+                    
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("REFLEKSI DIRI").font(.caption).bold().foregroundColor(.gray)
+                        TextEditor(text: $draftJournal.reflectionText)
+                            .frame(minHeight: 80)
+                            .cornerRadius(10)
+                    }
+                    
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("KOREKSI DIRI").font(.caption).bold().foregroundColor(.gray)
+                        TextEditor(text: $draftJournal.selfCorrectionText)
+                            .frame(minHeight: 80)
+                            .cornerRadius(10)
+                    }
+                    
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("HARAPAN & DOA").font(.caption).bold().foregroundColor(.gray)
+                        TextEditor(text: $draftJournal.hopeText)
+                            .frame(minHeight: 80)
+                            .cornerRadius(10)
+                    }
                 }
                 .padding(.horizontal)
                 
@@ -57,9 +100,45 @@ struct journalHistoryDetail: View {
             }
             .padding(.top)
         }
+        .scrollContentBackground(.hidden)
         .navigationTitle("Detail Refleksi")
         .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(true)
         .background(Color.backgroundColor)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button {
+                    if isChanged {
+                        showExitAlert = true
+                    } else {
+                        dismiss()
+                    }
+                } label: {
+                    Image(systemName: "xmark")
+                        .foregroundColor(.red)
+                }
+            }
+            
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button {
+                    journal = draftJournal
+                    dismiss()
+                } label: {
+                    Image(systemName: "checkmark")
+                        .fontWeight(.bold)
+                        .foregroundColor(isChanged ? Color.primaryTextColor : .gray)
+                }
+                .disabled(!isChanged)
+            }
+        }
+        
+        // MARK: Alert
+        .alert("Batalkan Perubahan?", isPresented: $showExitAlert) {
+            Button("Buang", role: .destructive) { dismiss() }
+            Button("Lanjutkan Edit", role: .cancel) { }
+        } message: {
+            Text("Kamu telah mengubah teks. Perubahan akan hilang jika kamu keluar sekarang.")
+        }
     }
 }
 
@@ -85,10 +164,9 @@ struct DetailSection: View {
     }
 }
 
-// 2. Perbaiki Preview
 #Preview {
     NavigationStack {
-        journalHistoryDetail(journal: journalModel(
+        journalHistoryDetail(journal: .constant(journalModel(
             date: Date(),
             emotion: .senang,
             gratitudeText: "Bersyukur atas cuaca hari ini yang cerah.",
@@ -96,7 +174,8 @@ struct DetailSection: View {
             selfCorrectionText: "Harus lebih sabar lagi menghadapi antrean.",
             hopeText: "Semoga besok bisa lebih produktif.",
             verseChapter: "Filipi 4:4",
+            verseDescription: "Filipi 4:4",
             songTitle: "Haleluya, Pujilah"
-        ))
+        )))
     }
 }

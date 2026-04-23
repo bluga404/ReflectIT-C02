@@ -10,5 +10,5 @@
 2. Dynamic Content: Ensure that ThirdScreen displays a unique verse and song corresponding specifically to the emotion selected in the previous step. ✅
 
 ### BE-3 Reflection Step
-1. Input Persistence: Capture and store user input from each step into the following variables: gratitudeText, reflectionText, selfCorrectionText, and hopeText.
-2. Journal Object Model: Create a Journal data object to serve as the source for history cards. The model should include the following properties: id: A unique identifier (e.g., UUID), date: The timestamp of the entry, verse, song, and content: The four text variables mentioned above (Gratitude, Reflection, Self-Correction, and Hope).
+1. Input Persistence: Capture and store user input from each step into the following variables: gratitudeText, reflectionText, selfCorrectionText, and hopeText. ✅
+2. Journal Object Model: Create a Journal data object to serve as the source for history cards. The model should include the following properties: id: A unique identifier (e.g., UUID), date: The timestamp of the entry, verse, song, and content: The four text variables mentioned above (Gratitude, Reflection, Self-Correction, and Hope). ✅

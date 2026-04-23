@@ -43,7 +43,6 @@ struct ThirdScreen2: View {
                     VStack {
                         Text(guidance.title)
                             .font(.system(.largeTitle, design: .serif))
-                            .italic()
                             .foregroundColor(Color.secondaryTextColor)
                         
                         Text(guidance.desc)
@@ -53,7 +52,7 @@ struct ThirdScreen2: View {
                             .padding(.top, 3)
                     }
                     .padding()
-                    .frame(maxWidth: 330, maxHeight: 267)
+                    .frame(maxWidth: 370, maxHeight: 267)
                     .background(Color.backgroundColor)
                     .overlay(
                         RoundedRectangle(cornerRadius: 12)
@@ -86,7 +85,7 @@ struct ThirdScreen2: View {
                                 )
                         }
                     }
-                    .frame(maxWidth: 330)
+                    .frame(maxWidth: 370)
                 }
                 .padding(.vertical)
                 .frame(maxWidth: .infinity)
@@ -104,7 +103,7 @@ struct ThirdScreen2: View {
                     Text("Selanjutnya")
                         .font(.body.bold())
                         .foregroundColor(.white)
-                        .frame(width: 330, height: 56)
+                        .frame(width: 370, height: 56)
                         .background(Color.primaryTextColor.gradient)
                         .cornerRadius(30)
                 }

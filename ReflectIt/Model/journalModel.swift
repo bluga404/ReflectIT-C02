@@ -13,12 +13,13 @@ struct journalModel: Identifiable, Hashable {
     let emotion: EmotionCategory
     
     // input from reflection step
-    let gratitudeText: String
-    let reflectionText: String
-    let selfCorrectionText: String
-    let hopeText: String
+    var gratitudeText: String
+    var reflectionText: String
+    var selfCorrectionText: String
+    var hopeText: String
     
     // verse and songtitle from thirdscreen
     let verseChapter: String
+    let verseDescription: String
     let songTitle: String
 }

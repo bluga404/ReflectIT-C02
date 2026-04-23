@@ -119,23 +119,22 @@ struct FirstScreen: View {
                         ThirdScreen4(path: $path, text: $selfCorrectionText)
                     case "third screen 5":
                         ThirdScreen5(path: $path, text: $hopeText,
-                         journal: journalModel(
-                             date: Date(),
-                             emotion: selectedEmotion,
-                             gratitudeText: gratitudeText,
-                             reflectionText: reflectionText,
-                             selfCorrectionText: selfCorrectionText,
-                             hopeText: hopeText,
-                             verseChapter: savedVerseChapter,
-                             songTitle: savedSongTitle
-                         ), history: $journalHistory
+                             selectedEmotion: $selectedEmotion,
+                             gratitudeText: $gratitudeText,
+                             reflectionText: $reflectionText,
+                             selfCorrectionText: $selfCorrectionText,
+                             savedVerseChapter: $savedVerseChapter,
+                             savedVerseDescription: $savedVerseDescription,
+                             savedSongTitle: $savedSongTitle, history: $journalHistory
                         )
                     default:
                         EmptyView()
                     }
                 }
-            .navigationDestination(for: journalModel.self) { journal in
-                journalHistoryDetail(journal: journal)
+            .navigationDestination(for: journalModel.self) { selectedJournal in
+                if let index = journalHistory.firstIndex(where: { $0.id == selectedJournal.id }) {
+                    journalHistoryDetail(journal: $journalHistory[index])
+                }
             }
         }
     }

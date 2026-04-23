@@ -10,11 +10,11 @@ struct VStackTitleData {
     static let vstackTitleCollection: [VstackTitle] = [
         VstackTitle(title: "Apa yang kamu", title2: "Rasakan?"),
         VstackTitle(title: "Bahan Refleksi", title2: "Untukmu"),
-        VstackTitle(title: "Put self in", title2: "God's presence"),
-        VstackTitle(title: "Give thanks", title2: "to God"),
-        VstackTitle(title: "Review the day", title2: "attending to God"),
-        VstackTitle(title: "Attend to", title2: "daily shortcomings"),
-        VstackTitle(title: "Invite God to be", title2: "with you tomorrow"),
+        VstackTitle(title: "Posisikan dirimu di", title2: "Hadirat Tuhan"),
+        VstackTitle(title: "Berikan syukur", title2: "kepada Tuhan"),
+        VstackTitle(title: "Tinjau harimu", title2: "bersama Tuhan"),
+        VstackTitle(title: "Sadari setiap", title2: "kekurangan diri"),
+        VstackTitle(title: "Undang Tuhan untuk", title2: "membimbingmu"),
     ]
     
 }

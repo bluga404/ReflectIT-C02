@@ -17,8 +17,8 @@ struct ThirdScreen1: View {
     let vstack = VStackTitleData.vstackTitleCollection[2]
     
     var body: some View {
-        VStack {
-            // MARK: Title
+        VStack(spacing: 0) {
+            // MARK: Title (Statis di atas)
             VStack(alignment: .leading) {
                 Spacer()
                     .frame(height: 20)
@@ -34,32 +34,41 @@ struct ThirdScreen1: View {
                     .foregroundStyle(Color.primaryTextColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
-            
-            // MARK: Saat Teduh
-            VStack () {
-                Text(guidance.title)
-                    .font(.system(.largeTitle, design: .serif))
-                    .italic()
-                    .foregroundColor(Color.secondaryTextColor)
-                
-                Text(guidance.desc)
-                    .font(.system(.body, weight: .regular))
-                    .foregroundColor(Color.secondaryTextColor)
-                    .multilineTextAlignment(.center)
-                    .padding()
-            }
-            .frame(maxWidth: 330, maxHeight: 267)
-            .background(Color.backgroundColor)
-            .overlay(
-                RoundedRectangle(cornerRadius: 12)
-                    .stroke(Color.gray.opacity(0.3), lineWidth: 1)
-            )
-            .cornerRadius(12)
-            
-            Spacer()
-            
+            .padding(.horizontal)
+            .padding(.bottom, 10)
 
-            // MARK: Next Button
+            // MARK: Scrollable Content
+            ScrollView(.vertical, showsIndicators: false) {
+                VStack(spacing: 24) {
+                    // MARK: Ucapan Syukur Card
+                    VStack {
+                        Text(guidance.title)
+                            .font(.system(.largeTitle, design: .serif))
+                            .foregroundColor(Color.secondaryTextColor)
+                        
+                        Text(guidance.desc)
+                            .font(.system(.body, weight: .regular))
+                            .foregroundColor(Color.secondaryTextColor)
+                            .multilineTextAlignment(.center)
+                            .padding(.top, 3)
+                    }
+                    .padding()
+                    .frame(maxWidth: 370, maxHeight: 267)
+                    .background(Color.backgroundColor)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(Color.gray.opacity(0.3), lineWidth: 1)
+                    )
+                    .cornerRadius(12)
+                }
+                .padding(.vertical)
+                .frame(maxWidth: .infinity)
+            }
+            .onTapGesture {
+                hideKeyboard()
+            }
+
+            // MARK: Next Button (Statis di bawah)
             HStack {
                 Spacer()
                 Button {
@@ -68,16 +77,15 @@ struct ThirdScreen1: View {
                     Text("Selanjutnya")
                         .font(.body.bold())
                         .foregroundColor(.white)
-                        .frame(width: 330, height: 56)
+                        .frame(width: 370, height: 56)
                         .background(Color.primaryTextColor.gradient)
                         .cornerRadius(30)
                 }
                 Spacer()
             }
+            .padding(.top, 10)
             .padding(.bottom, 5)
-
         }
-        .padding(.horizontal)
         .background(Color.backgroundColor)
         .navigationTitle(Text(guidance.step))
     }

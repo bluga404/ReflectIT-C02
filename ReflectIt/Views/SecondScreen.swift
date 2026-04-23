@@ -47,6 +47,7 @@ struct SecondScreen: View {
                     .foregroundStyle(Color.primaryTextColor)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .padding(.horizontal)
             
             // MARK: Emotion Carousel
             Spacer()
@@ -68,7 +69,7 @@ struct SecondScreen: View {
                             )
                         }
                     }
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: 370)
                 }
             }
             Spacer()
@@ -83,7 +84,7 @@ struct SecondScreen: View {
                     Text("Selanjutnya")
                         .font(.body.bold())
                         .foregroundColor(.white)
-                        .frame(width: 330, height: 56)
+                        .frame(width: 370, height: 56)
                         .background((selectedEmojiIndex == nil ? Color.gray : Color.primaryTextColor).gradient)
                         .cornerRadius(30)
                 }
@@ -94,7 +95,6 @@ struct SecondScreen: View {
             .padding(.bottom, 5)
 
         }
-        .padding(.horizontal)
         .background(Color.backgroundColor)
     }
 }
