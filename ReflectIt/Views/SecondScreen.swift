@@ -19,15 +19,13 @@ struct SecondScreen: View {
             Emotion(emoji: "🤮", emojiName: "Jijik", category: .jijik),
         ]
     
-    @State private var currentIndex: Int = 0
-    
-    // BE-1 No 3: Save selected emoji index
     @State private var selectedEmojiIndex: Int? = nil
-    
     @Binding var path: NavigationPath
     @Binding var selectedCategory: EmotionCategory
     
     let vstack = VStackTitleData.vstackTitleCollection[0]
+    
+    @State private var currentIndex: Int = 0
     
     var body: some View {
         ZStack {

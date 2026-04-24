@@ -10,15 +10,7 @@ import SwiftUI
 struct ThirdScreen5: View {
     
     @Binding var path: NavigationPath
-    @Binding var text: String
-    
-    @Binding var selectedEmotion: EmotionCategory
-    @Binding var gratitudeText: String
-    @Binding var reflectionText: String
-    @Binding var selfCorrectionText: String
-    @Binding var savedVerseChapter: String
-    @Binding var savedVerseDescription: String
-    @Binding var savedSongTitle: String
+    @Binding var draft: JournalDraft
     @Binding var history: [journalModel]
     
     let guidance = GuidanceData.guidanceCollection[4]
@@ -76,7 +68,7 @@ struct ThirdScreen5: View {
                         // MARK: Input Section
                         VStack(alignment: .leading, spacing: 8) {
                             ZStack(alignment: .topLeading) {
-                                if text.isEmpty {
+                                if draft.hopeText.isEmpty {
                                     Text("Aku menyerahkan rasa cemas ini dan percaya Tuhan akan…")
                                         .font(.system(.body, weight: .thin))
                                         .foregroundColor(Color.secondaryTextColor.opacity(0.6))
@@ -86,7 +78,7 @@ struct ThirdScreen5: View {
                                         .allowsHitTesting(false)
                                 }
                                 
-                                TextEditor(text: $text)
+                                TextEditor(text: $draft.hopeText)
                                     .frame(height: 300)
                                     .padding(12)
                                     .scrollContentBackground(.hidden)
@@ -112,28 +104,18 @@ struct ThirdScreen5: View {
             HStack {
                 Spacer()
                 Button {
-                    // save history
-                    let journal = journalModel(
-                        date: Date(),
-                        emotion: selectedEmotion,
-                        gratitudeText: gratitudeText,
-                        reflectionText: reflectionText,
-                        selfCorrectionText: selfCorrectionText,
-                        hopeText: text, // Menggunakan text terbaru dari TextEditor
-                        verseChapter: savedVerseChapter,
-                        verseDescription: savedVerseDescription,
-                        songTitle: savedSongTitle
-                    )
-                    history.append(journal)
+                    // 1. Ambil data dari draft (logika sudah di model)
+                    let newJournal = draft.toJournalModel()
                     
-                    gratitudeText = ""
-                    reflectionText = ""
-                    selfCorrectionText = ""
-                    text = ""
+                    // 2. Simpan ke history
+                    history.append(newJournal)
                     
-                    print(history)
-                    // back to first screen
+                    // 3. Reset draft pusat (logika sudah di model)
+                    draft.reset()
+                    
+                    // 4. Kembali ke layar utama
                     path.removeLast(path.count)
+                    
                 } label: {
                     Text("Selesai")
                         .font(.body.bold())
@@ -152,6 +134,6 @@ struct ThirdScreen5: View {
 }
 
 #Preview {
-    ThirdScreen5(path: .constant(NavigationPath()), text: .constant(""),selectedEmotion: .constant(.senang), gratitudeText: .constant(""), reflectionText: .constant(""), selfCorrectionText: .constant(""), savedVerseChapter: .constant(""), savedVerseDescription: .constant(""), savedSongTitle: .constant(""), history: .constant([])
+    ThirdScreen5(path: .constant(NavigationPath()), draft: .constant(JournalDraft()), history: .constant([])
     )
 }

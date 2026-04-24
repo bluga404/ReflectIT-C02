@@ -9,10 +9,8 @@ import SwiftUI
 
 struct ThirdScreen3: View {
     
-    @Binding var savedVerseDescription: String
-    @Binding var savedVerseChapter: String
     @Binding var path: NavigationPath
-    @Binding var text: String
+    @Binding var draft: JournalDraft
     
     let guidance = GuidanceData.guidanceCollection[2]
     let vstack = VStackTitleData.vstackTitleCollection[4]
@@ -48,12 +46,12 @@ struct ThirdScreen3: View {
                         
                         // MARK: - Kartu Ayat (Card 1)
                         VStack(alignment: .leading, spacing: 12) {
-                            Text(savedVerseDescription.isEmpty ? "(Ayat tidak ditemukan)" : savedVerseDescription)
+                            Text(draft.verseDescription.isEmpty ? "(Ayat tidak ditemukan)" : draft.verseDescription)
                                 .font(.system(.title3, weight: .bold))
                                 .foregroundColor(Color.secondaryTextColor)
                                 .multilineTextAlignment(.leading)
                             
-                            Text(savedVerseChapter.isEmpty ? "(Referensi tidak ditemukan)" : savedVerseChapter)
+                            Text(draft.verseChapter.isEmpty ? "(Referensi tidak ditemukan)" : draft.verseChapter)
                                 .font(.subheadline)
                                 .bold()
                                 .foregroundColor(Color.verseTextColor)
@@ -85,7 +83,7 @@ struct ThirdScreen3: View {
                         // MARK: - Input TextEditor
                         VStack(alignment: .leading, spacing: 8) {
                             ZStack(alignment: .topLeading) {
-                                if text.isEmpty {
+                                if draft.reflectionText.isEmpty {
                                     // Tips: bibleVerse di placeholder bisa diganti dengan variabel verseReference
                                     Text("Hari ini aku merasa… Melalui ayat tersebut, aku diingatkan untuk...")
                                         .font(.system(.body, weight: .thin))
@@ -96,7 +94,7 @@ struct ThirdScreen3: View {
                                         .allowsHitTesting(false)
                                 }
                                 
-                                TextEditor(text: $text)
+                                TextEditor(text: $draft.reflectionText)
                                     .frame(height: 150)
                                     .padding(12)
                                     .scrollContentBackground(.hidden)
@@ -141,5 +139,5 @@ struct ThirdScreen3: View {
 }
 
 #Preview {
-    ThirdScreen3(savedVerseDescription: .constant(""), savedVerseChapter: .constant(""), path: .constant(NavigationPath()), text: .constant(""))
+    ThirdScreen3(path: .constant(NavigationPath()), draft: .constant(JournalDraft()))
 }

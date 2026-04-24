@@ -12,17 +12,14 @@ struct ThirdScreen: View {
     // MARK: - Sample Data
     @State private var verse: Verse?
     @State private var song: Song?
+    let vstack = VStackTitleData.vstackTitleCollection[1]
     
     let callToActionText = "Luangkan waktumu sejenak untuk melakukan refleksi dari perasaanmu hari ini"
     
-    let vstack = VStackTitleData.vstackTitleCollection[1]
+    
     
     @Binding var path: NavigationPath
-    let selectedEmotion: EmotionCategory
-    
-    @Binding var savedVerseDescription: String
-    @Binding var savedVerseChapter: String
-    @Binding var savedSongTitle: String
+    @Binding var draft: JournalDraft
     
     var body: some View {
         ZStack {
@@ -128,24 +125,26 @@ struct ThirdScreen: View {
                 }
             }
             .task {
+                // Ambil data random berdasarkan emosi di draft
                 let v = VerseData.verseCollection
-                    .filter({ $0.category == selectedEmotion })
+                    .filter({ $0.category == draft.selectedEmotion })
                     .randomElement()
                 
                 let s = SongData.songCollection
-                    .filter({ $0.category == selectedEmotion })
+                    .filter({ $0.category == draft.selectedEmotion })
                     .randomElement()
                 
                 self.verse = v
                 self.song = s
                 
+                // Simpan hasil ke draft pusat
                 if let selectedVerse = v {
-                    savedVerseDescription = selectedVerse.verseDescription
-                    savedVerseChapter = selectedVerse.verseChapter
+                    draft.verseDescription = selectedVerse.verseDescription
+                    draft.verseChapter = selectedVerse.verseChapter
                 }
                 
                 if let selectedSong = s {
-                    savedSongTitle = selectedSong.songTitle
+                    draft.songTitle = selectedSong.songTitle
                 }
             }
         }
@@ -153,5 +152,5 @@ struct ThirdScreen: View {
 }
 
 #Preview {
-    ThirdScreen(path: .constant(NavigationPath()), selectedEmotion: .senang, savedVerseDescription: .constant(""), savedVerseChapter: .constant(""), savedSongTitle: .constant(""))
+    ThirdScreen(path: .constant(NavigationPath()), draft: .constant(JournalDraft()))
 }
