@@ -28,117 +28,129 @@ struct journalHistoryDetail: View {
     }
     
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                
-                // HEADER: Tanggal & Emosi
-                HStack {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text(journal.date.formatted(date: .long, time: .omitted))
-                            .font(.system(.headline))
-                        Text("Hari ini kamu merasa \(journal.emotion.rawValue)")
+        ZStack {
+            Color.backgroundColor
+                .ignoresSafeArea()
+            
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    
+                    // HEADER: Tanggal & Emosi
+                    HStack {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text(journal.date.formatted(date: .long, time: .omitted))
+                                .font(.system(.headline))
+                            Text("Hari ini kamu merasa \(journal.emotion.rawValue)")
+                        }
                     }
-                }
-                .padding(.leading)
+                    .padding(.leading)
 
-                // BAGIAN 1: Ayat & Lagu (Context)
-                VStack(alignment: .leading, spacing: 12) {
-                    Label("Ayat Pegangan", systemImage: "book.fill")
-                        .font(.body.bold())
-                        .foregroundColor(Color.verseTextColor)
-                    
-                    Text(journal.verseChapter)
-                        .font(.system(.body, design: .rounded))
-                        .fontWeight(.bold)
-                        .padding(.leading, 4)
-                    
-                    Text(journal.verseDescription)
-                        .font(.system(.body, design: .rounded))
-                        .padding(.leading, 4)
-                    
-                    Label(journal.songTitle, systemImage: "music.note")
-                        .font(.body.bold())
-                        .foregroundColor(Color.verseTextColor)
-                }
-                .padding(.horizontal)
+                    // BAGIAN 1: Ayat & Lagu (Context)
+                    VStack(alignment: .leading, spacing: 12) {
+                        Label("Ayat Pegangan", systemImage: "book.fill")
+                            .font(.body.bold())
+                            .foregroundColor(Color.verseTextColor)
+                        
+                        Text(journal.verseChapter)
+                            .font(.system(.body, design: .rounded))
+                            .fontWeight(.bold)
+                            .padding(.leading, 4)
+                        
+                        Text(journal.verseDescription)
+                            .font(.system(.body, design: .rounded))
+                            .padding(.leading, 4)
+                        
+                        Label(journal.songTitle, systemImage: "music.note")
+                            .font(.body.bold())
+                            .foregroundColor(Color.verseTextColor)
+                    }
+                    .padding(.horizontal)
 
-                Divider()
+                    Divider()
 
-                // BAGIAN 2: Isi Refleksi (BE-3 Data)
-                VStack(alignment: .leading, spacing: 20) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("UCAPAN SYUKUR").font(.caption).bold().foregroundColor(.gray)
-                        TextEditor(text: $draftJournal.gratitudeText)
-                            .frame(minHeight: 80)
-                            .cornerRadius(10)
+                    // BAGIAN 2: Isi Refleksi (BE-3 Data)
+                    VStack(alignment: .leading, spacing: 20) {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("UCAPAN SYUKUR").font(.caption).bold().foregroundColor(.gray)
+                            TextEditor(text: $draftJournal.gratitudeText)
+                                .tint(Color.primaryTextColor)
+                                .frame(minHeight: 80)
+                                .cornerRadius(10)
+                        }
+                        
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("REFLEKSI DIRI").font(.caption).bold().foregroundColor(.gray)
+                            TextEditor(text: $draftJournal.reflectionText)
+                                .tint(Color.primaryTextColor)
+                                .frame(minHeight: 80)
+                                .cornerRadius(10)
+                        }
+                        
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("KOREKSI DIRI").font(.caption).bold().foregroundColor(.gray)
+                            TextEditor(text: $draftJournal.selfCorrectionText)
+                                .tint(Color.primaryTextColor)
+                                .frame(minHeight: 80)
+                                .cornerRadius(10)
+                        }
+                        
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("HARAPAN & DOA").font(.caption).bold().foregroundColor(.gray)
+                            TextEditor(text: $draftJournal.hopeText)
+                                .tint(Color.primaryTextColor)
+                                .frame(minHeight: 80)
+                                .cornerRadius(10)
+                        }
                     }
+                    .padding(.horizontal)
                     
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("REFLEKSI DIRI").font(.caption).bold().foregroundColor(.gray)
-                        TextEditor(text: $draftJournal.reflectionText)
-                            .frame(minHeight: 80)
-                            .cornerRadius(10)
-                    }
-                    
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("KOREKSI DIRI").font(.caption).bold().foregroundColor(.gray)
-                        TextEditor(text: $draftJournal.selfCorrectionText)
-                            .frame(minHeight: 80)
-                            .cornerRadius(10)
-                    }
-                    
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("HARAPAN & DOA").font(.caption).bold().foregroundColor(.gray)
-                        TextEditor(text: $draftJournal.hopeText)
-                            .frame(minHeight: 80)
-                            .cornerRadius(10)
-                    }
+                    Spacer()
                 }
-                .padding(.horizontal)
-                
-                Spacer()
             }
-            .padding(.top)
-        }
-        .scrollContentBackground(.hidden)
-        .navigationTitle("Detail Refleksi")
-        .navigationBarTitleDisplayMode(.inline)
-        .navigationBarBackButtonHidden(true)
-        .background(Color.backgroundColor)
-        .toolbar {
-            ToolbarItem(placement: .navigationBarLeading) {
-                Button {
-                    if isChanged {
-                        showExitAlert = true
-                    } else {
-                        dismiss()
+            .scrollContentBackground(.hidden)
+            .navigationTitle("Detail Refleksi")
+            .navigationBarTitleDisplayMode(.inline)
+            .navigationBarBackButtonHidden(true)
+            .background(Color.backgroundColor)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button {
+                        if isChanged {
+                            showExitAlert = true
+                        } else {
+                            dismiss()
+                        }
+                    } label: {
+                        Image(systemName: "xmark")
+                            .foregroundColor(.red)
                     }
-                } label: {
-                    Image(systemName: "xmark")
-                        .foregroundColor(.red)
                 }
+                
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        journal = draftJournal
+                        dismiss()
+                    } label: {
+                        Image(systemName: "checkmark")
+                            .fontWeight(.bold)
+                            .foregroundColor(isChanged ? Color.primaryTextColor : .gray)
+                    }
+                    .disabled(!isChanged)
+                }
+            }
+            .onTapGesture {
+                hideKeyboard()
             }
             
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button {
-                    journal = draftJournal
-                    dismiss()
-                } label: {
-                    Image(systemName: "checkmark")
-                        .fontWeight(.bold)
-                        .foregroundColor(isChanged ? Color.primaryTextColor : .gray)
-                }
-                .disabled(!isChanged)
+            // MARK: Alert
+            .alert("Batalkan Perubahan?", isPresented: $showExitAlert) {
+                Button("Buang", role: .destructive) { dismiss() }
+                Button("Lanjutkan Edit", role: .cancel) { }
+            } message: {
+                Text("Kamu telah mengubah teks. Perubahan akan hilang jika kamu keluar sekarang.")
             }
         }
         
-        // MARK: Alert
-        .alert("Batalkan Perubahan?", isPresented: $showExitAlert) {
-            Button("Buang", role: .destructive) { dismiss() }
-            Button("Lanjutkan Edit", role: .cancel) { }
-        } message: {
-            Text("Kamu telah mengubah teks. Perubahan akan hilang jika kamu keluar sekarang.")
-        }
     }
 }
 
