@@ -10,7 +10,7 @@ import SwiftUI
 // MARK: - FirstScreen
 
 struct FirstScreen: View {
-    
+
     @State private var path = NavigationPath()
     @State private var selectedEmotion: EmotionCategory = .senang
     

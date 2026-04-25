@@ -6,11 +6,11 @@
 //
 
 enum EmotionCategory: String, CaseIterable {
-    case senang = "Senang"
-    case terkejut = "Terkejut"
-    case marah = "Marah"
-    case muak = "Muak"
-    case sedih = "Sedih"
-    case takut = "Takut"
-    case jijik = "Jijik"
+    case senang = "senang"
+    case terkejut = "terkejut"
+    case marah = "marah"
+    case muak = "muak"
+    case sedih = "sedih"
+    case takut = "takut"
+    case jijik = "jijik"
 }

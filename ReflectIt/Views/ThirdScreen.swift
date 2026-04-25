@@ -12,6 +12,7 @@ struct ThirdScreen: View {
     // MARK: - Sample Data
     @State private var verse: Verse?
     @State private var song: Song?
+    @State private var showBackAlert = false
     let vstack = VStackTitleData.vstackTitleCollection[1]
     
     let callToActionText = "Luangkan waktumu sejenak untuk melakukan refleksi dari perasaanmu hari ini"
@@ -20,6 +21,27 @@ struct ThirdScreen: View {
     
     @Binding var path: NavigationPath
     @Binding var draft: JournalDraft
+
+    private var hasSavedRecommendation: Bool {
+        !draft.verseDescription.isEmpty &&
+        !draft.verseChapter.isEmpty &&
+        !draft.songTitle.isEmpty &&
+        !draft.songNumber.isEmpty
+    }
+
+    private func resetAndReturnToSecondScreen() {
+        verse = nil
+        song = nil
+        draft.reset()
+
+        if path.count >= 2 {
+            path.removeLast(2)
+        } else {
+            path = NavigationPath()
+        }
+
+        path.append("second screen")
+    }
     
     var body: some View {
         ZStack {
@@ -82,7 +104,6 @@ struct ThirdScreen: View {
                             .padding(.vertical, 40)
                             .frame(minHeight: 400)
                             .background(Color.backgroundColor)
-                            .cornerRadius(80)
                             .overlay(alignment: .topLeading) {
                                 Image(systemName: "quote.opening")
                                     .resizable()
@@ -125,27 +146,59 @@ struct ThirdScreen: View {
                 }
             }
             .task {
-                // Ambil data random berdasarkan emosi di draft
-                let v = VerseData.verseCollection
-                    .filter({ $0.category == draft.selectedEmotion })
-                    .randomElement()
-                
-                let s = SongData.songCollection
-                    .filter({ $0.category == draft.selectedEmotion })
-                    .randomElement()
-                
-                self.verse = v
-                self.song = s
-                
-                // Simpan hasil ke draft pusat
-                if let selectedVerse = v {
-                    draft.verseDescription = selectedVerse.verseDescription
-                    draft.verseChapter = selectedVerse.verseChapter
+                if hasSavedRecommendation {
+                    verse = Verse(
+                        verseChapter: draft.verseChapter,
+                        verseDescription: draft.verseDescription,
+                        label: draft.selectedEmotion.rawValue.lowercased()
+                    )
+                    song = Song(
+                        songTitle: draft.songTitle,
+                        songNumber: draft.songNumber,
+                        category: draft.selectedEmotion
+                    )
+                    return
                 }
-                
-                if let selectedSong = s {
-                    draft.songTitle = selectedSong.songTitle
+
+                let allVerses = DataLoader.loadVerses()
+                let filteredVerses = allVerses.filter { $0.category == draft.selectedEmotion }
+                let selectedV = filteredVerses.randomElement()
+
+                let selectedS = SongData.songCollection
+                    .filter { $0.category == draft.selectedEmotion }
+                    .randomElement()
+
+                verse = selectedV
+                song = selectedS
+
+                if let v = selectedV {
+                    draft.verseDescription = v.verseDescription
+                    draft.verseChapter = v.verseChapter
                 }
+
+                if let s = selectedS {
+                    draft.songTitle = s.songTitle
+                    draft.songNumber = s.songNumber
+                }
+            }
+            .navigationBarBackButtonHidden(true)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        showBackAlert = true
+                    } label: {
+                        Image(systemName: "chevron.left")
+                            .foregroundStyle(Color.primaryTextColor)
+                    }
+                }
+            }
+            .alert("Kembali ke pilihan emosi?", isPresented: $showBackAlert) {
+                Button("Batal", role: .cancel) { }
+                Button("Kembali", role: .destructive) {
+                    resetAndReturnToSecondScreen()
+                }
+            } message: {
+                Text("Ayat dan lagu yang kamu dapat sekarang akan hilang jika kembali ke screen 2.")
             }
         }
     }

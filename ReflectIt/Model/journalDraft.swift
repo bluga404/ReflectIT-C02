@@ -16,6 +16,7 @@ struct JournalDraft {
     var verseChapter: String = ""
     var verseDescription: String = ""
     var songTitle: String = ""
+    var songNumber: String = ""
     
     // Fungsi untuk merubah Draft menjadi JournalModel siap simpan
     func toJournalModel() -> journalModel {

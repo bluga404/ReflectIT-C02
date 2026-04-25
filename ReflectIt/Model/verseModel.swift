@@ -7,12 +7,21 @@
 
 import SwiftUI
 
-struct Verse: Identifiable {
-    let id = UUID()
+struct Verse: Codable, Identifiable {
+    var id: UUID = UUID() 
     let verseChapter: String
     let verseDescription: String
+    let label: String
     
-    // BE-2 No 1
-    let category: EmotionCategory
+    // Properti ini yang bikin error karena tidak ada di JSON
+    // Kita buat dia menjadi computed property saja agar aman
+    var category: EmotionCategory {
+        EmotionCategory.allCases.first { $0.rawValue.lowercased() == label.lowercased() } ?? .senang
+    }
+    
     var name: String { category.rawValue }
+    
+    enum CodingKeys: String, CodingKey {
+        case verseDescription, verseChapter, label
+    }
 }
