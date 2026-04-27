@@ -151,8 +151,7 @@ struct ThirdScreen: View {
                     )
                     song = Song(
                         songTitle: draft.songTitle,
-                        songNumber: draft.songNumber,
-                        category: draft.selectedEmotion
+                        songNumber: draft.songNumber
                     )
                     return
                 }
@@ -162,7 +161,6 @@ struct ThirdScreen: View {
                 let selectedV = filteredVerses.randomElement()
 
                 let selectedS = SongData.songCollection
-                    .filter { $0.category == draft.selectedEmotion }
                     .randomElement()
 
                 verse = selectedV

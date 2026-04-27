@@ -108,36 +108,7 @@ struct journalHistoryDetail: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .navigationTitle("Detail Refleksi")
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationBarBackButtonHidden(true)
             .background(Color.backgroundColor)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button {
-                        if isChanged {
-                            showExitAlert = true
-                        } else {
-                            dismiss()
-                        }
-                    } label: {
-                        Image(systemName: "xmark")
-                            .foregroundColor(.red)
-                    }
-                }
-                
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button {
-                        journal = draftJournal
-                        dismiss()
-                    } label: {
-                        Image(systemName: "checkmark")
-                            .fontWeight(.bold)
-                            .foregroundColor(isChanged ? Color.primaryTextColor : .gray)
-                    }
-                    .disabled(!isChanged)
-                }
-            }
             .onTapGesture {
                 hideKeyboard()
             }
@@ -148,6 +119,34 @@ struct journalHistoryDetail: View {
                 Button("Lanjutkan Edit", role: .cancel) { }
             } message: {
                 Text("Kamu telah mengubah teks. Perubahan akan hilang jika kamu keluar sekarang.")
+            }
+        }
+        .navigationTitle("Detail Refleksi")
+        .navigationBarBackButtonHidden(true)
+        .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button {
+                    if isChanged {
+                        showExitAlert = true
+                    } else {
+                        dismiss()
+                    }
+                } label: {
+                    Image(systemName: "xmark")
+                        .foregroundColor(.red)
+                }
+            }
+            
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    journal = draftJournal
+                    dismiss()
+                } label: {
+                    Image(systemName: "checkmark")
+                        .fontWeight(.bold)
+                        .foregroundColor(isChanged ? Color.primaryTextColor : .gray)
+                }
+                .disabled(!isChanged)
             }
         }
         

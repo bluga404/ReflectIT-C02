@@ -93,8 +93,7 @@ struct SecondScreen: View {
                     .disabled(selectedEmojiIndex == nil)
                     Spacer()
                 }
-                .padding(.bottom, 5)
-                
+                .padding(.bottom, 5)   
             }
         }
     }

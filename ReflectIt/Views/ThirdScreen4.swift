@@ -99,6 +99,17 @@ struct ThirdScreen4: View {
                 .onTapGesture {
                     hideKeyboard()
                 }
+                .navigationBarBackButtonHidden(true)
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button {
+                            path.removeLast()
+                        } label: {
+                            Image(systemName: "chevron.left")
+                                .foregroundStyle(Color.primaryTextColor)
+                        }
+                    }
+                }
             }
             // MARK: Next Button (Statis di bawah)
             HStack {
