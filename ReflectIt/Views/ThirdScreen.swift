@@ -86,17 +86,14 @@ struct ThirdScreen: View {
                                 Divider().opacity(0.9)
                                 
                                 VStack(alignment: .leading, spacing: 12) {
-                                    Text("Lagu Rekomendasi")
-                                        .font(.system(.body, weight: .regular))
-                                        .foregroundColor(Color.secondaryTextColor)
                                     
                                     Text(currentSong.songTitle) // Gunakan currentSong
                                         .font(.system(.title3, weight: .bold))
                                         .foregroundColor(Color.secondaryTextColor)
                                     
                                     Text(currentSong.songNumber) // Gunakan currentSong
-                                        .font(.system(.body, weight: .regular))
-                                        .foregroundColor(Color.secondaryTextColor)
+                                        .font(.system(.subheadline, weight: .bold))
+                                        .foregroundColor(Color.verseTextColor)
                                 }
                                 
                             }
@@ -192,13 +189,13 @@ struct ThirdScreen: View {
                     }
                 }
             }
-            .alert("Kembali ke pilihan emosi?", isPresented: $showBackAlert) {
+            .alert("Kembali ke memilih perasaan?", isPresented: $showBackAlert) {
                 Button("Batal", role: .cancel) { }
                 Button("Kembali", role: .destructive) {
                     resetAndReturnToSecondScreen()
                 }
             } message: {
-                Text("Ayat dan lagu yang kamu dapat sekarang akan hilang jika kembali ke screen 2.")
+                Text("Ayat dan lagu yang kamu dapat sekarang akan hilang jika kembali ke halaman sebelumnya.")
             }
         }
     }
