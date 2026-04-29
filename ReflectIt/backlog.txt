@@ -1,0 +1,11 @@
+--- 29 April 2026 ---
+1. Create Home Screen, Emotion Screen, Verse Screen ✅
+2. Plan and Develop the Data Architecture flow (OOP based) for screen above ✅
+
+--- 30 April 2026 ---
+1. Create Reflection Flow Screen
+2. Plan and Develop the Data Architecture flow (OOP based) for screen above
+
+--- 1 Mei 2026 ---
+1. Finishing UI
+2. Finishing UX
