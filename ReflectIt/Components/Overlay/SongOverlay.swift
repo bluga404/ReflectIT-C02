@@ -22,7 +22,7 @@ struct SongOverlay: View {
                 .multilineTextAlignment(.leading)
             
             HStack(spacing: 6) {
-                Image(systemName: "book.closed.fill")
+                Image(systemName: "music.note")
                     .font(.caption)
                 Text(displaySong.songNumber)
                     .font(.caption)
@@ -39,7 +39,7 @@ struct SongOverlay: View {
                 .fill(Color.tertiaryTextColor)
         )
         .overlay(alignment: .bottomTrailing) {
-            quoteIcon(name: "music.note").offset(x: -10, y: -10)
+            quoteIcon(name: "music.quarternote.3").offset(x: -10, y: -10)
         }
     }
     

@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct journalModel {
+struct JournalModel {
     var id = UUID()
     let date: Date
     let emotion: Emotion

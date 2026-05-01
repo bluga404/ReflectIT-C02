@@ -16,12 +16,12 @@ struct EmojiCarouselView: View {
     }
     
     var body: some View {
-        VStack (spacing: 20) {
-            // Loop pertama: take 'baris' (row) from chunked data
+        VStack (spacing: 15) {
+            // First loop: take 'baris' (row) from chunked data
             // chunkedEmotions contains Array inside an Array, ex: [[Senang, Sedih], [Takut, Marah]]
             ForEach(chunkedEmotions, id: \.self[0].id) { row in
-                HStack (spacing: 40){
-                    // Loop kedua: Take every 'item' emotion inside the chunkedEmotions
+                HStack (spacing: 20){
+                    // Second loop: Take every 'item' emotion inside the chunkedEmotions
                     ForEach(row, id: \.id) { item in
                         EmojiCard(emotion: item)
                     }

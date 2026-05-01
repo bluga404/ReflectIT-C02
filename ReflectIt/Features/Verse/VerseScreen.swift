@@ -18,7 +18,8 @@ struct VerseScreen: View {
             Color.backgroundColor
                 .ignoresSafeArea()
             
-            Text("Emotion\nScreen")
+            Text("Verse\nScreen")
+                .font(.largeTitle)
                 .padding(.top, 20)
                 .padding(.leading, 27)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -30,8 +31,10 @@ struct VerseScreen: View {
                 Spacer()
             }
             
-            PrimaryButton(text: "Selanjutnya") {
-                print("Tombol selanjutnya verse screen jalan!")
+            StartReflectionOverlay()
+            
+            PrimaryButton(text: "Mulai Refleksi", image: "arrow.forward", width: 300) {
+                print("Tombol mulai refleksi jalan!")
             }
             .frame(maxWidth: 350)
             .frame(minHeight: 80)

@@ -9,7 +9,7 @@ import SwiftUI
 
 struct HomeScreen: View {
     
-    @State private var journalHistory: [journalModel] = []
+    @State private var journalHistory: [JournalModel] = []
     
     var body: some View {
         // MARK: Navigation Stack

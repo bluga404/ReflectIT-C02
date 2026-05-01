@@ -11,6 +11,7 @@ struct PrimaryButton: View {
     var text: String
     var image: String? = nil
     var height: CGFloat = 30
+    var width: CGFloat = 350
     var action: () -> Void
     
     var body: some View {
@@ -21,7 +22,7 @@ struct PrimaryButton: View {
                 }
                 Text(text)
             }
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: width)
             .frame(height: height)
         }
         .buttonStyle(.borderedProminent)

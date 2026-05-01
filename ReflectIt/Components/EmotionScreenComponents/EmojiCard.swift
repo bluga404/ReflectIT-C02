@@ -15,7 +15,7 @@ struct EmojiCard: View {
         ZStack {
             RoundedRectangle(cornerRadius: 25)
                 .fill(Color.white)
-                .shadow(radius: 10)
+                .shadow(radius: 3)
             
             VStack (spacing: 10) {
                 Text(emotion.emoji)

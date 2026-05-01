@@ -15,7 +15,8 @@ struct EmotionScreen: View {
                 .ignoresSafeArea()
             
             Text("Emotion\nScreen")
-                .padding(.top, 20)
+                .font(.largeTitle)
+                .padding(.top, 10)
                 .padding(.leading, 27)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             
