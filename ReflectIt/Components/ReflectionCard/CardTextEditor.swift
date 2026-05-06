@@ -9,10 +9,19 @@ import SwiftUI
 
 struct CardTextEditor: View {
     
-    @Binding var journal: JournalModel
     let config: ReflectionCardConfig
+    @Bindable var draft: JournalClass
     
     var body: some View {
+        let textBinding = Binding<String>(
+            get: {
+                draft[keyPath: config.keyPath]
+            },
+            set: { newValue in
+                draft[keyPath: config.keyPath] = newValue
+            }
+        )
+        
         VStack(spacing: 16) {
             
             // HEADER
@@ -33,7 +42,7 @@ struct CardTextEditor: View {
             // INPUT
             ZStack(alignment: .topLeading) {
                 
-                if journal[keyPath: config.keyPath].isEmpty {
+                if draft[keyPath: config.keyPath].isEmpty {
                     Text(config.placeholder)
                         .foregroundColor(Color.secondaryTextColor.opacity(0.6))
                         .italic()
@@ -42,12 +51,7 @@ struct CardTextEditor: View {
                         .allowsHitTesting(false)
                 }
                 
-                TextEditor(
-                    text: Binding(
-                        get: { journal[keyPath: config.keyPath] },
-                        set: { journal[keyPath: config.keyPath] = $0 }
-                    )
-                )
+                TextEditor(text: textBinding)
                 .frame(height: 300)
                 .padding(12)
                 .scrollContentBackground(.hidden)

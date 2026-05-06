@@ -8,6 +8,10 @@
 import SwiftUI
 
 struct ReflectionPhase1: View {
+    
+    @Binding var path: NavigationPath
+    var draft: JournalClass
+    
     var body: some View {
         // MARK: Navigation Stack
         ZStack (alignment: .bottom) {
@@ -27,7 +31,8 @@ struct ReflectionPhase1: View {
             }
             
             PrimaryButton(text: "Selanjutnya") {
-                print("Tombol saat teduh jalan!")
+                path.append(AppRoute.ReflectionPhase2)
+                print("Item: \(draft.verseChapter)")
             }
             .frame(maxWidth: 350)
             .frame(minHeight: 80)
@@ -36,5 +41,5 @@ struct ReflectionPhase1: View {
 }
 
 #Preview {
-    ReflectionPhase1()
+    ReflectionPhase1(path: .constant(NavigationPath()), draft: JournalClass())
 }

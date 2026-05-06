@@ -6,14 +6,14 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct ReflectItApp: App {
     var body: some Scene {
         WindowGroup {
-            NavigationStack {
-                HomeScreen()
-            }
+            HomeScreen()
         }
+        .modelContainer(for: JournalModel.self)
     }
 }

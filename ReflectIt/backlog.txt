@@ -9,3 +9,35 @@
 --- 1 Mei 2026 ---
 1. Finishing UI
 2. Finishing UX
+
+--- 6 Mei 2026 ---
+1. Fixed emotion draft flow so the same `JournalClass` instance is reused from Emotion Screen to Verse Screen
+2. Updated Verse Overlay to safely handle missing verse data instead of crashing on optional nil
+3. Verified the verse lookup path and confirmed the issue was caused by passing a fresh draft into each screen
+
+--- 6 Mei 2026 (Reflection flow binding fix) ---
+1. Fixed `CardTextEditor` so `TextEditor` now receives a real `Binding<String>` built from the selected `WritableKeyPath`, resolving the compile error when editing reflection text fields
+2. Updated `HomeScreen` navigation so Reflection Phase 1 to Phase 5 all receive the same shared `JournalClass` draft instead of separate fresh instances
+3. Corrected Reflection Phase 3, Phase 4, and Phase 5 to pass `draft` into `CardTextEditor` with the proper `ReflectionCardConfig` value, so gratitude, reflection, confession, and hope text stay bound to the same journal draft
+4. Set Reflection Phase 5 to use the `.hope` card configuration, matching the final reflection prompt and keeping the flow consistent
+
+--- 6 Mei 2026 (History append fix) ---
+1. Added a finalization callback to Reflection Phase 5 so the finished `JournalClass` draft is converted into a `JournalModel` and appended to `journalHistory` from `HomeScreen`
+2. Mapped the shared draft fields into the history entry, including emotion, gratitude, reflection, self-correction, hope, verse chapter, verse description, and song title
+3. Kept the final save action on the last reflection screen, then reset navigation back to Home after the history entry is created
+
+--- 6 Mei 2026 (History card UI) ---
+1. Created a reusable `HistoryCard` component in `Components/HistoryCard/HistoryCard.swift` to display the saved journal date, emotion, reflection preview, and verse reference
+2. Made `JournalModel` conform to `Identifiable` so history entries can be rendered safely in a `ForEach`
+3. Updated `HomeScreen` to show a scrollable history list using the new card component whenever `journalHistory` is not empty
+
+--- 6 Mei 2026 (History detail view) ---
+1. Added `JournalHistoryDetail` in `Components/HistoryCard/JournalHistoryDetail.swift` to show the full saved journal, including date, emotion, verse chapter, verse description, song title, and all reflection text fields
+2. Made each history card on `HomeScreen` open the matching detail view through a `NavigationLink` so tapping a saved entry reveals its full information
+3. Kept the detail screen binding-backed so the reflection text can be edited and saved back into the selected journal entry if needed later
+
+--- 6 Mei 2026 (SwiftData persistence migration) ---
+1. Converted `JournalModel` into a SwiftData `@Model` so journals are stored on disk instead of only living in `@State`
+2. Added `modelContainer(for: JournalModel.self)` in the app entry point and switched `HomeScreen` history loading to `@Query`
+3. Updated the save flow in `HomeScreen` so the finished reflection draft is inserted into SwiftData with `modelContext.insert(...)` and saved immediately
+4. Adapted the history card and detail screen to the persisted model fields, including emotion name and emoji stored as plain strings

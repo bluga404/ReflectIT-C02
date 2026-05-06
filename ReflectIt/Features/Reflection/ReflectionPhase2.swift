@@ -9,17 +9,8 @@ import SwiftUI
 
 struct ReflectionPhase2: View {
     
-    @State private var journalDraft = JournalModel(
-        date: Date(),
-        emotion: Emotion(emoji: "😊", type: .senang),
-        gratitudeText: "",
-        reflectionText: "",
-        selfCorrectionText: "",
-        hopeText: "",
-        verseChapter: "Efesus 5:20",
-        verseDescription: "Ucaplah syukur senantiasa...",
-        songTitle: "Kunyanyi Haleluya"
-    )
+    @Binding var path: NavigationPath
+    var draft: JournalClass
     
     var body: some View {
         // MARK: Navigation Stack
@@ -38,15 +29,15 @@ struct ReflectionPhase2: View {
                 VStack {
                     Spacer()
                     CardTextEditor(
-                        journal: $journalDraft,
-                        config: .gratitude
+                        config: .gratitude,
+                        draft: draft
                     )
                     Spacer()
                 }
             }
             
             PrimaryButton(text: "Selanjutnya") {
-                print("Tombol saat teduh jalan!")
+                path.append(AppRoute.ReflectionPhase3)
             }
             .frame(maxWidth: 350)
             .frame(minHeight: 80)
@@ -55,5 +46,5 @@ struct ReflectionPhase2: View {
 }
 
 #Preview {
-    ReflectionPhase2()
+    ReflectionPhase2(path: .constant(NavigationPath()), draft: JournalClass())
 }

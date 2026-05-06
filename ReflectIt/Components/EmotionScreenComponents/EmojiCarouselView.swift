@@ -8,7 +8,10 @@
 import SwiftUI
 
 struct EmojiCarouselView: View {
+    
+    let draft: JournalClass
     let emotions = Emotion.emotionList
+    
     var chunkedEmotions: [[Emotion]] {
         stride(from: 0, to: emotions.count, by: 2).map {
             Array(emotions[$0..<min($0+2, emotions.count)])
@@ -16,14 +19,14 @@ struct EmojiCarouselView: View {
     }
     
     var body: some View {
-        VStack (spacing: 15) {
+        VStack (spacing: 25) {
             // First loop: take 'baris' (row) from chunked data
             // chunkedEmotions contains Array inside an Array, ex: [[Senang, Sedih], [Takut, Marah]]
             ForEach(chunkedEmotions, id: \.self[0].id) { row in
                 HStack (spacing: 20){
                     // Second loop: Take every 'item' emotion inside the chunkedEmotions
                     ForEach(row, id: \.id) { item in
-                        EmojiCard(emotion: item)
+                        EmojiCard(emotion: item, draft: draft)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -33,5 +36,5 @@ struct EmojiCarouselView: View {
 }
 
 #Preview {
-    EmojiCarouselView()
+    EmojiCarouselView(draft: JournalClass())
 }

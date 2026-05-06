@@ -8,6 +8,11 @@
 import SwiftUI
 
 struct EmotionScreen: View {
+    
+    @Binding var path: NavigationPath
+    var draft: JournalClass
+    let emotions = Emotion.emotionList
+    
     var body: some View {
         // MARK: Navigation Stack
         ZStack (alignment: .bottom) {
@@ -22,12 +27,13 @@ struct EmotionScreen: View {
             
             VStack {
                 Spacer()
-                EmojiCarouselView()
+                EmojiCarouselView(draft: draft)
                 Spacer()
             }
             
             PrimaryButton(text: "Selanjutnya") {
-                print("Tombol selanjutnya emotion screen jalan!")
+                path.append(AppRoute.VerseScreen)
+                print("Emotion: \(draft.emotionName)")
             }
             .padding(.horizontal, 27)
             .padding(.bottom, 10)
@@ -36,5 +42,5 @@ struct EmotionScreen: View {
 }
 
 #Preview {
-    EmotionScreen()
+    EmotionScreen(path: .constant(NavigationPath()), draft: JournalClass())
 }

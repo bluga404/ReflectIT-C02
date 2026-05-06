@@ -9,29 +9,40 @@ import SwiftUI
 
 struct VerseOverlay: View {
     
-    var emotion: Emotion = Emotion.emotionList[0]
+    var emotion: Emotion
+    var draft: JournalClass
     private let verseService = VerseService()
     
     var body: some View {
         
-        let displayVerse = verseService.getRandomVerse(for: emotion) ?? Verse.sampleVerse
+        let displayVerse = verseService.getVerse(for: emotion)
         
-        VStack(alignment: .leading, spacing: 8) {
-            Text(displayVerse.verseContent)
-                .font(.body)
-                .lineSpacing(4)
-                .foregroundColor(.black)
-                .multilineTextAlignment(.leading)
-            
-            HStack(spacing: 6) {
-                Image(systemName: "book.closed.fill")
-                    .font(.caption)
-                Text(displayVerse.verseChapter)
-                    .font(.caption)
-                    .fontWeight(.bold)
+        Group {
+            if let displayVerse {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(displayVerse.verseContent)
+                        .font(.body)
+                        .lineSpacing(4)
+                        .foregroundColor(.black)
+                        .multilineTextAlignment(.leading)
+                    
+                    HStack(spacing: 6) {
+                        Image(systemName: "book.closed.fill")
+                            .font(.caption)
+                        Text(displayVerse.verseChapter)
+                            .font(.caption)
+                            .fontWeight(.bold)
+                    }
+                    .foregroundColor(.primaryTextColor.opacity(0.9))
+                }
+            } else {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Verse not available for this emotion yet.")
+                        .font(.body)
+                        .foregroundColor(.black)
+                        .multilineTextAlignment(.leading)
+                }
             }
-            .foregroundColor(.primaryTextColor.opacity(0.9))
-            
         }
         .padding(.horizontal, 24)
         .padding(.vertical, 20)
@@ -60,5 +71,5 @@ struct VerseOverlay: View {
 }
 
 #Preview {
-    VerseOverlay()
+    VerseOverlay(emotion: .init(emoji: "🫩", type: .muak), draft: JournalClass())
 }

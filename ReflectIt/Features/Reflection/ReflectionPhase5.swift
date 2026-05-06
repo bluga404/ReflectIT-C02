@@ -7,18 +7,10 @@
 import SwiftUI
 
 struct ReflectionPhase5: View {
-    
-    @State private var journalDraft = JournalModel(
-        date: Date(),
-        emotion: Emotion(emoji: "😊", type: .senang),
-        gratitudeText: "",
-        reflectionText: "",
-        selfCorrectionText: "",
-        hopeText: "",
-        verseChapter: "Efesus 5:20",
-        verseDescription: "Ucaplah syukur senantiasa...",
-        songTitle: "Kunyanyi Haleluya"
-    )
+
+    @Binding var path: NavigationPath
+    var draft: JournalClass
+    var onFinish: () -> Void
     
     var body: some View {
         ZStack (alignment: .bottom) {
@@ -36,15 +28,16 @@ struct ReflectionPhase5: View {
                 VStack {
                     Spacer()
                     CardTextEditor(
-                        journal: $journalDraft,
-                        config: .hope
+                        config: .hope,
+                        draft: draft
                     )
                     Spacer()
                 }
             }
             
             PrimaryButton(text: "Selanjutnya") {
-                print("Tombol saat teduh jalan!")
+                onFinish()
+                path = NavigationPath()
             }
             .frame(maxWidth: 350)
             .frame(minHeight: 80)
@@ -53,5 +46,5 @@ struct ReflectionPhase5: View {
 }
 
 #Preview {
-    ReflectionPhase5()
+    ReflectionPhase5(path: .constant(NavigationPath()), draft: JournalClass(), onFinish: {})
 }

@@ -9,7 +9,7 @@ struct ReflectionCardConfig {
     let title: String
     let description: String
     let placeholder: String
-    let keyPath: WritableKeyPath<JournalModel, String>
+    let keyPath: ReferenceWritableKeyPath<JournalClass, String>
 }
 
 extension ReflectionCardConfig {

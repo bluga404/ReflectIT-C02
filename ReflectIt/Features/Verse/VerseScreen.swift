@@ -9,8 +9,13 @@ import SwiftUI
 
 struct VerseScreen: View {
     
-    let staticEmotion = Emotion.emotionList[0]
+    @Binding var path: NavigationPath
+    var selectedEmotion: Emotion {
+        Emotion.emotionList.first { $0.name == draft.emotionName } ?? Emotion.emotionList[0]
+    }
     let verseService = VerseService()
+    var draft: JournalClass
+    
     
     var body: some View {
         // MARK: Navigation Stack
@@ -26,7 +31,7 @@ struct VerseScreen: View {
             
             VStack {
                 Spacer()
-                VerseOverlay()
+                VerseOverlay(emotion: selectedEmotion, draft: draft)
                 SongOverlay()
                 Spacer()
             }
@@ -34,14 +39,22 @@ struct VerseScreen: View {
             StartReflectionOverlay()
             
             PrimaryButton(text: "Mulai Refleksi", image: "arrow.forward", width: 300) {
-                print("Tombol mulai refleksi jalan!")
+                path.append(AppRoute.ReflectionPhase1)
+                print("Emotion: \(draft.emotionName)")
+                print("Verse: \(draft.verseChapter) & \(draft.verseDescription)")
             }
             .frame(maxWidth: 350)
             .frame(minHeight: 80)
+        }
+        .onAppear() {
+            if let foundVerse = verseService.getVerse(for: selectedEmotion) {
+                draft.verseChapter = foundVerse.verseChapter
+                draft.verseDescription = foundVerse.verseContent
+            }
         }
     }
 }
 
 #Preview {
-    VerseScreen()
+    VerseScreen(path: .constant(NavigationPath()), draft: JournalClass())
 }
