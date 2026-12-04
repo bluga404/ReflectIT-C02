@@ -28,16 +28,6 @@ struct StartReflectionOverlay: View {
                 .fill(Color.tertiaryTextColor)
         )
     }
-    
-    @ViewBuilder
-    func quoteIcon(name: String) -> some View {
-        Image(systemName: name)
-            .resizable()
-            .scaledToFit()
-            .frame(width: 30, height: 30)
-            .foregroundColor(.primaryTextColor)
-            .opacity(0.1)
-    }
 }
 
 #Preview {

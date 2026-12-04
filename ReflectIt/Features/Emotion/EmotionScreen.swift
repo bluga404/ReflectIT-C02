@@ -11,15 +11,13 @@ struct EmotionScreen: View {
     
     @Binding var path: NavigationPath
     var draft: JournalClass
-    let emotions = Emotion.emotionList
     
     var body: some View {
-        // MARK: Navigation Stack
         ZStack (alignment: .bottom) {
             Color.backgroundColor
                 .ignoresSafeArea()
             
-            Text("Emotion\nScreen")
+            Text("Apa yang kamu\nrasakan hari ini?")
                 .font(.largeTitle)
                 .padding(.top, 10)
                 .padding(.leading, 27)
@@ -31,10 +29,11 @@ struct EmotionScreen: View {
                 Spacer()
             }
             
+            // Stays disabled until an emotion is picked (BE-1).
             PrimaryButton(text: "Selanjutnya") {
                 path.append(AppRoute.VerseScreen)
-                print("Emotion: \(draft.emotionName)")
             }
+            .disabled(draft.selectedEmotion == nil)
             .padding(.horizontal, 27)
             .padding(.bottom, 10)
         }

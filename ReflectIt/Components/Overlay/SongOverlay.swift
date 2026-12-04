@@ -8,28 +8,34 @@
 import SwiftUI
 
 struct SongOverlay: View {
-    private let songService = SongService()
+    
+    /// The song picked for this journal. Picked once in `VerseScreen`
+    /// so it does not change when the view redraws.
+    let song: Song?
     
     var body: some View {
-        
-        let displaySong = songService.getRandomSong() ?? Song.sampleSong
-        
         VStack(alignment: .leading, spacing: 8) {
-            Text(displaySong.songTitle)
-                .font(.body)
-                .lineSpacing(4)
-                .foregroundColor(.black)
-                .multilineTextAlignment(.leading)
-            
-            HStack(spacing: 6) {
-                Image(systemName: "music.note")
-                    .font(.caption)
-                Text(displaySong.songNumber)
-                    .font(.caption)
-                    .fontWeight(.bold)
+            if let song {
+                Text(song.songTitle)
+                    .font(.body)
+                    .lineSpacing(4)
+                    .foregroundColor(.black)
+                    .multilineTextAlignment(.leading)
+                
+                HStack(spacing: 6) {
+                    Image(systemName: "music.note")
+                        .font(.caption)
+                    Text(song.songNumber)
+                        .font(.caption)
+                        .fontWeight(.bold)
+                }
+                .foregroundColor(.primaryTextColor.opacity(0.9))
+            } else {
+                Text("Lagu untuk perasaan ini belum tersedia.")
+                    .font(.body)
+                    .foregroundColor(.black)
+                    .multilineTextAlignment(.leading)
             }
-            .foregroundColor(.primaryTextColor.opacity(0.9))
-            
         }
         .padding(.horizontal, 24)
         .padding(.vertical, 20)
@@ -39,21 +45,11 @@ struct SongOverlay: View {
                 .fill(Color.tertiaryTextColor)
         )
         .overlay(alignment: .bottomTrailing) {
-            quoteIcon(name: "music.quarternote.3").offset(x: -10, y: -10)
+            QuoteIcon(name: "music.quarternote.3").offset(x: -10, y: -10)
         }
-    }
-    
-    @ViewBuilder
-    func quoteIcon(name: String) -> some View {
-        Image(systemName: name)
-            .resizable()
-            .scaledToFit()
-            .frame(width: 30, height: 30)
-            .foregroundColor(.primaryTextColor)
-            .opacity(0.1)
     }
 }
 
 #Preview {
-    SongOverlay()
+    SongOverlay(song: Song.sampleSong)
 }

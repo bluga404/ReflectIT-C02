@@ -10,12 +10,14 @@ import SwiftUI
 struct VerseScreen: View {
     
     @Binding var path: NavigationPath
-    var selectedEmotion: Emotion {
-        Emotion.emotionList.first { $0.name == draft.emotionName } ?? Emotion.emotionList[0]
-    }
-    let verseService = VerseService()
     var draft: JournalClass
     
+    private let verseService = VerseService()
+    private let songService = SongService()
+    
+    private var selectedEmotion: Emotion {
+        draft.selectedEmotion ?? Emotion.emotionList[0]
+    }
     
     var body: some View {
         ZStack {
@@ -23,7 +25,7 @@ struct VerseScreen: View {
                 .ignoresSafeArea()
 
             VStack(spacing: 0) {
-                Text("Verse\nScreen")
+                Text("Firman untukmu\nhari ini")
                     .font(.largeTitle)
                     .padding(.top, 20)
                     .padding(.leading, 27)
@@ -32,7 +34,7 @@ struct VerseScreen: View {
                 ScrollView {
                     VStack(spacing: 16) {
                         VerseOverlay(verse: draft.selectedVerse)
-                        SongOverlay()
+                        SongOverlay(song: draft.selectedSong)
                         StartReflectionOverlay()
                     }
                     .frame(maxWidth: .infinity)
@@ -42,34 +44,31 @@ struct VerseScreen: View {
 
                 PrimaryButton(text: "Mulai Refleksi", image: "arrow.forward", width: 300) {
                     path.append(AppRoute.ReflectionPhase1)
-                    print("Emotion: \(draft.emotionName)")
-                    print("Verse: \(draft.verseChapter) & \(draft.verseDescription)")
                 }
                 .frame(maxWidth: 350)
                 .frame(minHeight: 80)
             }
         }
         .onAppear {
-            if draft.selectedVerse?.emotion != selectedEmotion.type {
-                selectVerse()
+            // Pick new content only when the emotion changed since last time.
+            if draft.selectedVerse?.emotion != selectedEmotion.type || draft.selectedSong == nil {
+                selectContent()
             }
-        }
-        .onChange(of: selectedEmotion.type) { _, _ in
-            selectVerse()
         }
     }
 
-    private func selectVerse() {
-        draft.selectedVerse = verseService.getRandomVerse(for: selectedEmotion)
-        draft.verseChapter = draft.selectedVerse?.verseChapter ?? ""
-        if let verse = draft.selectedVerse {
-            draft.verseDescription = "\(verse.verseContent)\n\n\(verse.citation)"
-        } else {
-            draft.verseDescription = ""
-        }
+    private func selectContent() {
+        let verse = verseService.getRandomVerse(for: selectedEmotion)
+        draft.selectedVerse = verse
+        draft.verseChapter = verse?.verseChapter ?? ""
+        draft.verseDescription = verse.map { "\($0.verseContent)\n\n\($0.citation)" } ?? ""
+        
+        let song = songService.getRandomSong(for: selectedEmotion.type)
+        draft.selectedSong = song
+        draft.songTitle = song.map { "\($0.songTitle) (\($0.songNumber))" } ?? ""
     }
 }
 
 #Preview {
-    VerseScreen(path: .constant(NavigationPath()), draft: JournalClass())
+    VerseScreen(path: .constant(NavigationPath()), draft: JournalClass(emotionName: "Sedih"))
 }

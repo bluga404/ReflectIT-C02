@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import SwiftData
 
 @Observable
 final class JournalClass {
@@ -22,7 +21,13 @@ final class JournalClass {
     var verseChapter: String
     var verseDescription: String
     var selectedVerse: Verse?
+    var selectedSong: Song?
     var songTitle: String
+
+    /// The emotion the user picked, or nil when nothing is picked yet.
+    var selectedEmotion: Emotion? {
+        Emotion.find(name: emotionName)
+    }
 
     init(
         id: UUID = UUID(),
@@ -46,6 +51,7 @@ final class JournalClass {
         self.verseChapter = verseChapter
         self.verseDescription = verseDescription
         self.selectedVerse = nil
+        self.selectedSong = nil
         self.songTitle = songTitle
     }
 }

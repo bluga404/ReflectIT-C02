@@ -32,7 +32,6 @@ struct ReflectionPhase1: View {
             
             PrimaryButton(text: "Selanjutnya") {
                 path.append(AppRoute.ReflectionPhase2)
-                print("Item: \(draft.verseChapter)")
             }
             .frame(maxWidth: 350)
             .frame(minHeight: 80)

@@ -7,13 +7,17 @@
 
 import SwiftUI
 import SwiftData
+import os
 
 struct HomeScreen: View {
     
     @State private var journalDraft = JournalClass()
     @State private var path = NavigationPath()
+    @State private var journalToDelete: JournalModel?
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \JournalModel.date, order: .reverse) private var journalHistory: [JournalModel]
+    
+    private let logger = Logger(subsystem: "ReflectIt", category: "HomeScreen")
     
     var body: some View {
         // MARK: Navigation Stack
@@ -31,6 +35,7 @@ struct HomeScreen: View {
                     VStack {
                         Spacer()
                         Text("Belum ada refleksi,\nMari bicara pada-Nya")
+                            .multilineTextAlignment(.center)
                         Spacer()
                     }
                 } else {
@@ -39,7 +44,7 @@ struct HomeScreen: View {
                             Text("ReflectiT")
                                 .font(.largeTitle)
                                 .padding(.top, 20)
-                                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                                .frame(maxWidth: .infinity, alignment: .top)
                             
                             ForEach(journalHistory) { journal in
                                 NavigationLink {
@@ -48,10 +53,15 @@ struct HomeScreen: View {
                                     HistoryCard(journal: journal)
                                 }
                                 .buttonStyle(.plain)
+                                .contextMenu {
+                                    Button("Hapus Refleksi", systemImage: "trash", role: .destructive) {
+                                        journalToDelete = journal
+                                    }
+                                }
                             }
                         }
                         .padding(.horizontal, 27)
-                        .padding(.bottom, 24)
+                        .padding(.bottom, 80)
                     }
                 }
                 
@@ -62,8 +72,24 @@ struct HomeScreen: View {
                 .padding(.horizontal, 27)
                 .padding(.bottom, 10)
             }
-            .navigationDestination(for: AppRoute.self){ route in
-                    destinationView(for: route)
+            .navigationDestination(for: AppRoute.self) { route in
+                destinationView(for: route)
+            }
+            .alert(
+                "Hapus Refleksi?",
+                isPresented: Binding(
+                    get: { journalToDelete != nil },
+                    set: { if !$0 { journalToDelete = nil } }
+                )
+            ) {
+                Button("Hapus", role: .destructive) {
+                    if let journal = journalToDelete {
+                        deleteJournal(journal)
+                    }
+                }
+                Button("Batal", role: .cancel) {}
+            } message: {
+                Text("Refleksi ini akan dihapus dan tidak bisa dikembalikan.")
             }
         }
     }
@@ -78,22 +104,27 @@ struct HomeScreen: View {
         case .ReflectionPhase1:
             ReflectionPhase1(path: $path, draft: journalDraft)
         case .ReflectionPhase2:
-            ReflectionPhase2(path: $path, draft: journalDraft)
+            ReflectionWriteScreen(config: .gratitude, draft: journalDraft) {
+                path.append(AppRoute.ReflectionPhase3)
+            }
         case .ReflectionPhase3:
-            ReflectionPhase3(path: $path, draft: journalDraft)
+            ReflectionWriteScreen(config: .reflection, draft: journalDraft) {
+                path.append(AppRoute.ReflectionPhase4)
+            }
         case .ReflectionPhase4:
-            ReflectionPhase4(path: $path, draft: journalDraft)
+            ReflectionWriteScreen(config: .confession, draft: journalDraft) {
+                path.append(AppRoute.ReflectionPhase5)
+            }
         case .ReflectionPhase5:
-            ReflectionPhase5(
-                path: $path,
-                draft: journalDraft,
-                onFinish: appendJournalToHistory
-            )
+            ReflectionWriteScreen(config: .hope, draft: journalDraft) {
+                appendJournalToHistory()
+                path = NavigationPath()
+            }
         }
     }
 
     private func appendJournalToHistory() {
-        let selectedEmotion = Emotion.emotionList.first { $0.name == journalDraft.emotionName } ?? Emotion.emotionList[0]
+        let selectedEmotion = journalDraft.selectedEmotion ?? Emotion.emotionList[0]
 
         let journal = JournalModel(
             date: journalDraft.date,
@@ -109,10 +140,25 @@ struct HomeScreen: View {
         )
 
         modelContext.insert(journal)
-        try? modelContext.save()
+        save()
+    }
+    
+    private func deleteJournal(_ journal: JournalModel) {
+        modelContext.delete(journal)
+        save()
+        journalToDelete = nil
+    }
+    
+    private func save() {
+        do {
+            try modelContext.save()
+        } catch {
+            logger.error("Failed to save journal: \(error.localizedDescription)")
+        }
     }
 }
 
 #Preview {
     HomeScreen()
+        .modelContainer(for: JournalModel.self, inMemory: true)
 }

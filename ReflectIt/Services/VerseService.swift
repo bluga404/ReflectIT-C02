@@ -32,14 +32,27 @@ final class VerseService {
     }()
 
     private static func loadCatalog(named name: String, emotion: EmotionType) -> [Verse] {
-        guard let url = Bundle.main.url(forResource: name, withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let catalog = try? JSONDecoder().decode(CatalogFile.self, from: data),
-              !catalog.sourceURL.isEmpty else {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "json") else {
+            assertionFailure("Missing verse file: \(name).json")
             return []
         }
 
-        return catalog.verses.compactMap { entry in
+        let catalog: CatalogFile
+        do {
+            let data = try Data(contentsOf: url)
+            catalog = try JSONDecoder().decode(CatalogFile.self, from: data)
+        } catch {
+            // Stops a debug build so a broken JSON file is noticed early.
+            assertionFailure("Could not read \(name).json: \(error)")
+            return []
+        }
+
+        guard !catalog.sourceURL.isEmpty else {
+            assertionFailure("\(name).json has no sourceURL")
+            return []
+        }
+
+        let verses: [Verse] = catalog.verses.compactMap { entry in
             guard !entry.verseChapter.isEmpty,
                   !entry.verseContent.isEmpty,
                   entry.citation == citation else {
@@ -53,6 +66,11 @@ final class VerseService {
                 emotion: emotion
             )
         }
+
+        if verses.count < catalog.verses.count {
+            assertionFailure("\(name).json: \(catalog.verses.count - verses.count) verses skipped (empty text or wrong citation)")
+        }
+        return verses
     }
 
     func getRandomVerse(for emotion: Emotion) -> Verse? {

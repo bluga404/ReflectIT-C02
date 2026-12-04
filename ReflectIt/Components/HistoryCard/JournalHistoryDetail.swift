@@ -7,38 +7,37 @@
 
 import SwiftUI
 import SwiftData
+import os
 
 struct JournalHistoryDetail: View {
-    private struct Snapshot {
-        let gratitudeText: String
-        let reflectionText: String
-        let selfCorrectionText: String
-        let hopeText: String
-    }
     
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
-    @Bindable var journal: JournalModel
-    @State private var originalSnapshot: Snapshot
+    let journal: JournalModel
+    
+    // Edits live here until the user taps ✓.
+    // Writing straight into `journal` would let SwiftData auto-save them.
+    @State private var gratitudeText: String
+    @State private var reflectionText: String
+    @State private var selfCorrectionText: String
+    @State private var hopeText: String
     @State private var showExitAlert = false
     
+    private let logger = Logger(subsystem: "ReflectIt", category: "JournalHistoryDetail")
+    
     init(journal: JournalModel) {
-        self._journal = Bindable(wrappedValue: journal)
-        self._originalSnapshot = State(
-            initialValue: Snapshot(
-                gratitudeText: journal.gratitudeText,
-                reflectionText: journal.reflectionText,
-                selfCorrectionText: journal.selfCorrectionText,
-                hopeText: journal.hopeText
-            )
-        )
+        self.journal = journal
+        _gratitudeText = State(initialValue: journal.gratitudeText)
+        _reflectionText = State(initialValue: journal.reflectionText)
+        _selfCorrectionText = State(initialValue: journal.selfCorrectionText)
+        _hopeText = State(initialValue: journal.hopeText)
     }
     
     private var isChanged: Bool {
-        journal.gratitudeText != originalSnapshot.gratitudeText ||
-        journal.reflectionText != originalSnapshot.reflectionText ||
-        journal.selfCorrectionText != originalSnapshot.selfCorrectionText ||
-        journal.hopeText != originalSnapshot.hopeText
+        gratitudeText != journal.gratitudeText ||
+        reflectionText != journal.reflectionText ||
+        selfCorrectionText != journal.selfCorrectionText ||
+        hopeText != journal.hopeText
     }
     
     var body: some View {
@@ -63,7 +62,6 @@ struct JournalHistoryDetail: View {
             }
             .alert("Batalkan Perubahan?", isPresented: $showExitAlert) {
                 Button("Buang", role: .destructive) {
-                    discardChanges()
                     dismiss()
                 }
                 Button("Lanjutkan Edit", role: .cancel) {}
@@ -89,7 +87,7 @@ struct JournalHistoryDetail: View {
             
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
-                    try? modelContext.save()
+                    saveChanges()
                     dismiss()
                 } label: {
                     Image(systemName: "checkmark")
@@ -139,10 +137,10 @@ struct JournalHistoryDetail: View {
     
     private var reflectionSection: some View {
         VStack(alignment: .leading, spacing: 20) {
-            detailSection(title: "UCAPAN SYUKUR", text: $journal.gratitudeText)
-            detailSection(title: "REFLEKSI DIRI", text: $journal.reflectionText)
-            detailSection(title: "KOREKSI DIRI", text: $journal.selfCorrectionText)
-            detailSection(title: "HARAPAN & DOA", text: $journal.hopeText)
+            detailSection(title: "UCAPAN SYUKUR", text: $gratitudeText)
+            detailSection(title: "REFLEKSI DIRI", text: $reflectionText)
+            detailSection(title: "KOREKSI DIRI", text: $selfCorrectionText)
+            detailSection(title: "HARAPAN & DOA", text: $hopeText)
         }
         .padding(.horizontal, 27)
     }
@@ -165,11 +163,16 @@ struct JournalHistoryDetail: View {
         }
     }
     
-    private func discardChanges() {
-        journal.gratitudeText = originalSnapshot.gratitudeText
-        journal.reflectionText = originalSnapshot.reflectionText
-        journal.selfCorrectionText = originalSnapshot.selfCorrectionText
-        journal.hopeText = originalSnapshot.hopeText
+    private func saveChanges() {
+        journal.gratitudeText = gratitudeText
+        journal.reflectionText = reflectionText
+        journal.selfCorrectionText = selfCorrectionText
+        journal.hopeText = hopeText
+        do {
+            try modelContext.save()
+        } catch {
+            logger.error("Failed to save journal edits: \(error.localizedDescription)")
+        }
     }
 }
 

@@ -22,4 +22,8 @@ struct Emotion {
         Emotion(emoji: "😰", type: .takut),
         Emotion(emoji: "😤", type: .marah)
     ]
+
+    static func find(name: String) -> Emotion? {
+        emotionList.first { $0.name == name }
+    }
 }
