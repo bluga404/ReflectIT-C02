@@ -24,6 +24,25 @@ final class JournalClass {
     var selectedSong: Song?
     var songTitle: String
 
+    /// Clears the draft for a new reflection.
+    /// Reuse this one object instead of making a new `JournalClass()`:
+    /// pushed screens keep the object they got, so a new one would
+    /// split the data between two drafts.
+    func reset() {
+        id = UUID()
+        date = .now
+        emotionName = ""
+        gratitudeText = ""
+        reflectionText = ""
+        selfCorrectionText = ""
+        hopeText = ""
+        verseChapter = ""
+        verseDescription = ""
+        selectedVerse = nil
+        selectedSong = nil
+        songTitle = ""
+    }
+
     /// The emotion the user picked, or nil when nothing is picked yet.
     var selectedEmotion: Emotion? {
         Emotion.find(name: emotionName)

@@ -11,6 +11,7 @@ import os
 
 struct HomeScreen: View {
     
+    // One draft for the whole app. Never replace it; call `reset()`.
     @State private var journalDraft = JournalClass()
     @State private var path = NavigationPath()
     @State private var journalToDelete: JournalModel?
@@ -66,7 +67,7 @@ struct HomeScreen: View {
                 }
                 
                 PrimaryButton(text: "Tambah Refleksi", image: "plus") {
-                    journalDraft = JournalClass()
+                    journalDraft.reset()
                     path.append(AppRoute.EmotionScreen)
                 }
                 .padding(.horizontal, 27)
