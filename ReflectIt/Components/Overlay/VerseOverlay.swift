@@ -9,18 +9,14 @@ import SwiftUI
 
 struct VerseOverlay: View {
     
-    var emotion: Emotion
-    var draft: JournalClass
-    private let verseService = VerseService()
+    let verse: Verse?
     
     var body: some View {
         
-        let displayVerse = verseService.getVerse(for: emotion)
-        
         Group {
-            if let displayVerse {
+            if let verse {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(displayVerse.verseContent)
+                    Text(verse.verseContent)
                         .font(.body)
                         .lineSpacing(4)
                         .foregroundColor(.black)
@@ -29,11 +25,15 @@ struct VerseOverlay: View {
                     HStack(spacing: 6) {
                         Image(systemName: "book.closed.fill")
                             .font(.caption)
-                        Text(displayVerse.verseChapter)
+                        Text(verse.verseChapter)
                             .font(.caption)
                             .fontWeight(.bold)
                     }
                     .foregroundColor(.primaryTextColor.opacity(0.9))
+
+                    Text(verse.citation)
+                        .font(.caption2)
+                        .foregroundColor(.primaryTextColor.opacity(0.75))
                 }
             } else {
                 VStack(alignment: .leading, spacing: 8) {
@@ -71,5 +71,5 @@ struct VerseOverlay: View {
 }
 
 #Preview {
-    VerseOverlay(emotion: .init(emoji: "🫩", type: .muak), draft: JournalClass())
+    VerseOverlay(verse: VerseService().getRandomVerse(for: Emotion.emotionList[0]))
 }

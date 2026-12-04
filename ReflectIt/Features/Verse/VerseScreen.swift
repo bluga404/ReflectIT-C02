@@ -18,39 +18,54 @@ struct VerseScreen: View {
     
     
     var body: some View {
-        // MARK: Navigation Stack
-        ZStack (alignment: .bottom) {
+        ZStack {
             Color.backgroundColor
                 .ignoresSafeArea()
-            
-            Text("Verse\nScreen")
-                .font(.largeTitle)
-                .padding(.top, 20)
-                .padding(.leading, 27)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            
-            VStack {
-                Spacer()
-                VerseOverlay(emotion: selectedEmotion, draft: draft)
-                SongOverlay()
-                Spacer()
+
+            VStack(spacing: 0) {
+                Text("Verse\nScreen")
+                    .font(.largeTitle)
+                    .padding(.top, 20)
+                    .padding(.leading, 27)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                ScrollView {
+                    VStack(spacing: 16) {
+                        VerseOverlay(verse: draft.selectedVerse)
+                        SongOverlay()
+                        StartReflectionOverlay()
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, 27)
+                    .padding(.vertical, 20)
+                }
+
+                PrimaryButton(text: "Mulai Refleksi", image: "arrow.forward", width: 300) {
+                    path.append(AppRoute.ReflectionPhase1)
+                    print("Emotion: \(draft.emotionName)")
+                    print("Verse: \(draft.verseChapter) & \(draft.verseDescription)")
+                }
+                .frame(maxWidth: 350)
+                .frame(minHeight: 80)
             }
-            
-            StartReflectionOverlay()
-            
-            PrimaryButton(text: "Mulai Refleksi", image: "arrow.forward", width: 300) {
-                path.append(AppRoute.ReflectionPhase1)
-                print("Emotion: \(draft.emotionName)")
-                print("Verse: \(draft.verseChapter) & \(draft.verseDescription)")
-            }
-            .frame(maxWidth: 350)
-            .frame(minHeight: 80)
         }
-        .onAppear() {
-            if let foundVerse = verseService.getVerse(for: selectedEmotion) {
-                draft.verseChapter = foundVerse.verseChapter
-                draft.verseDescription = foundVerse.verseContent
+        .onAppear {
+            if draft.selectedVerse?.emotion != selectedEmotion.type {
+                selectVerse()
             }
+        }
+        .onChange(of: selectedEmotion.type) { _, _ in
+            selectVerse()
+        }
+    }
+
+    private func selectVerse() {
+        draft.selectedVerse = verseService.getRandomVerse(for: selectedEmotion)
+        draft.verseChapter = draft.selectedVerse?.verseChapter ?? ""
+        if let verse = draft.selectedVerse {
+            draft.verseDescription = "\(verse.verseContent)\n\n\(verse.citation)"
+        } else {
+            draft.verseDescription = ""
         }
     }
 }

@@ -11,5 +11,6 @@ struct Verse {
     let id = UUID()
     let verseChapter: String
     let verseContent: String
+    let citation: String
     let emotion: EmotionType
 }

@@ -18,11 +18,8 @@ struct Emotion {
     
     static let emotionList: [Emotion] = [
         Emotion(emoji: "😊", type: .senang),
-        Emotion(emoji: "😮", type: .terkejut),
         Emotion(emoji: "😢", type: .sedih),
         Emotion(emoji: "😰", type: .takut),
-        Emotion(emoji: "🤮", type: .jijik),
-        Emotion(emoji: "😤", type: .marah),
-        Emotion(emoji: "🫩", type: .muak)
+        Emotion(emoji: "😤", type: .marah)
     ]
 }

@@ -9,10 +9,7 @@ import Foundation
 
 enum EmotionType: String, CaseIterable {
     case senang = "Senang"
-    case terkejut = "Terkejut"
     case sedih = "Sedih"
     case takut = "Takut"
-    case jijik = "Jijik"
     case marah = "Marah"
-    case muak = "Muak"
 }

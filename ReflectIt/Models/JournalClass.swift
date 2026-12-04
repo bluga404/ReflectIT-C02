@@ -21,6 +21,7 @@ final class JournalClass {
     
     var verseChapter: String
     var verseDescription: String
+    var selectedVerse: Verse?
     var songTitle: String
 
     init(
@@ -44,6 +45,7 @@ final class JournalClass {
         self.hopeText = hopeText
         self.verseChapter = verseChapter
         self.verseDescription = verseDescription
+        self.selectedVerse = nil
         self.songTitle = songTitle
     }
 }

@@ -21,7 +21,7 @@ struct StartReflectionOverlay: View {
             
         }
         .padding(.horizontal, 24)
-        .padding(EdgeInsets(top: 20, leading: 0, bottom: 90, trailing: 0))
+        .padding(.vertical, 20)
         .frame(maxWidth: 350, minHeight: 80, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: 16)
