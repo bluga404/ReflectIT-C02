@@ -1,0 +1,41 @@
+//
+//  EmotionStyle.swift
+//  ReflectIT
+//
+//  How each feeling looks: the face color and the face.
+//
+
+import SwiftUI
+
+extension EmotionType {
+    var faceColor: Color {
+        switch self {
+        case .senang: return .faceSenang
+        case .sedih: return .faceSedih
+        case .takut: return .faceTakut
+        case .marah: return .faceMarah
+        }
+    }
+
+    var faceExpression: FaceExpression {
+        switch self {
+        case .senang: return .happy
+        case .sedih: return .sad
+        case .takut: return .scared
+        case .marah: return .mad
+        }
+    }
+
+    /// Pale color for the top of a screen. Always fades to the cream background.
+    var gradientTint: Color { faceColor.opacity(0.45) }
+
+    /// Words under the big face on the feeling screen.
+    var sentence: String {
+        switch self {
+        case .senang: return "Aku merasa senang."
+        case .sedih: return "Aku merasa sedih."
+        case .takut: return "Aku merasa takut."
+        case .marah: return "Aku merasa marah."
+        }
+    }
+}

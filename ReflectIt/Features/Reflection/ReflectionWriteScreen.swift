@@ -22,6 +22,7 @@ struct ReflectionWriteScreen: View {
             title: config.screenTitle,
             buttonTitle: isLastStep ? "Selesai" : "Selanjutnya",
             buttonImage: isLastStep ? "checkmark" : nil,
+            tint: config.tint,
             action: onNext
         ) {
             CardTextEditor(config: config, draft: draft)

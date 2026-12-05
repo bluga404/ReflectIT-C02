@@ -15,6 +15,8 @@ struct FlowScreen<Content: View>: View {
     var buttonTitle: String = "Selanjutnya"
     var buttonImage: String? = nil
     var buttonDisabled: Bool = false
+    /// Color at the top of the screen. It fades into the cream background.
+    var tint: Color = .backgroundColor
     let action: () -> Void
     @ViewBuilder var content: Content
 
@@ -45,7 +47,7 @@ struct FlowScreen<Content: View>: View {
                 Button("Selesai") { hideKeyboard() }
             }
         }
-        .background(Color.backgroundColor.ignoresSafeArea())
+        .background(ScreenBackground(tint: tint))
         .safeAreaInset(edge: .bottom) {
             PrimaryButton(text: buttonTitle, image: buttonImage, action: action)
                 .disabled(buttonDisabled)
