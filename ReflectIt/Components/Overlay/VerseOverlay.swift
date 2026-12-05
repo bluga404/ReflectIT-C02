@@ -37,7 +37,7 @@ struct VerseOverlay: View {
                 }
             } else {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Verse not available for this emotion yet.")
+                    Text("Ayat untuk perasaan ini belum tersedia.")
                         .font(.body)
                         .foregroundColor(.black)
                         .multilineTextAlignment(.leading)
@@ -52,21 +52,11 @@ struct VerseOverlay: View {
                 .fill(Color.tertiaryTextColor)
         )
         .overlay(alignment: .topLeading) {
-            quoteIcon(name: "quote.opening").offset(x: 10, y: 10)
+            QuoteIcon(name: "quote.opening").offset(x: 10, y: 10)
         }
         .overlay(alignment: .bottomTrailing) {
-            quoteIcon(name: "quote.closing").offset(x: -10, y: -10)
+            QuoteIcon(name: "quote.closing").offset(x: -10, y: -10)
         }
-    }
-    
-    @ViewBuilder
-    func quoteIcon(name: String) -> some View {
-        Image(systemName: name)
-            .resizable()
-            .scaledToFit()
-            .frame(width: 30, height: 30)
-            .foregroundColor(.primaryTextColor)
-            .opacity(0.1)
     }
 }
 

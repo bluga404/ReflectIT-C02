@@ -7,8 +7,21 @@
 
 import Foundation
 
-class SongService {
-    private let songs: [Song] = [
+final class SongService {
+
+    // MARK: - Songs per emotion (placeholder)
+    // TODO: Add songs that fit each emotion, for example:
+    // .sedih: [Song(songTitle: "...", songNumber: "KJ. Nomor ...")]
+    // While a list is empty, a random song from `generalSongs` is used.
+    private let songsByEmotion: [EmotionType: [Song]] = [
+        .senang: [],
+        .sedih: [],
+        .takut: [],
+        .marah: []
+    ]
+
+    // MARK: - General songs (fallback)
+    private let generalSongs: [Song] = [
         Song(songTitle: "Haleluya, Pujilah",songNumber: "KJ. Nomor 1"),
         Song(songTitle: "Kami Puji dengan Riang",songNumber: "KJ. Nomor 3"),
         Song(songTitle: "Hai Mari Sembah",songNumber: "KJ. Nomor 4"),
@@ -23,8 +36,6 @@ class SongService {
         Song(songTitle: "Anak-Anak, Mari Nyanyi",songNumber: "KJ. Nomor 11"),
         Song(songTitle: "Hai Masyhurkanlah",songNumber: "KJ. Nomor 6"),
         Song(songTitle: "Anak-Anak, Pujilah",songNumber: "KJ. Nomor 12"),
-        Song(songTitle: "Allah Bapa, Tuhan", songNumber: "KJ. Nomor 13"),
-        Song(songTitle: "Muliakan Tuhan Allah",songNumber: "KJ. Nomor 14"),
         Song(songTitle: "Berhimpun Semua",songNumber: "KJ. Nomor 15"),
         Song(songTitle: "Ya Khalik Semesta",songNumber: "KJ. Nomor 16"),
         Song(songTitle: "Tuhan Allah Hadir",songNumber: "KJ. Nomor 17"),
@@ -119,8 +130,12 @@ class SongService {
         Song(songTitle: "Muliakanlah", songNumber: "KJ. Nomor 100")
     ]
     
-    // function to get the song, but random (in case the data scaled)
-    func getRandomSong() -> Song? {
-        songs.randomElement()
+    /// Picks a random song for the emotion.
+    /// Falls back to the general list while the emotion has no songs yet.
+    func getRandomSong(for emotion: EmotionType) -> Song? {
+        if let song = songsByEmotion[emotion]?.randomElement() {
+            return song
+        }
+        return generalSongs.randomElement()
     }
 }

@@ -39,3 +39,9 @@ Don't forget to give the project a star! Thanks again!
 
 Walker Simanjuntak -
 walkervalentinussimanjuntak@gmail.com
+
+## Privacy
+
+Read the ReflectIT privacy policy: [English](PRIVACY_POLICY.md) | [Bahasa Indonesia](PRIVACY_POLICY_ID.md).
+
+Published at: https://bluga404.github.io/ReflectIT-C02/ (GitHub Pages, from the `main` branch, root folder). The app links to the Indonesian page from the home screen (`PrivacyPolicyLink.swift`). Enter the same address in App Store Connect.

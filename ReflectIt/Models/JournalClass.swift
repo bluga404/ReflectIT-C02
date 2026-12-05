@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import SwiftData
 
 @Observable
 final class JournalClass {
@@ -22,7 +21,32 @@ final class JournalClass {
     var verseChapter: String
     var verseDescription: String
     var selectedVerse: Verse?
+    var selectedSong: Song?
     var songTitle: String
+
+    /// Clears the draft for a new reflection.
+    /// Reuse this one object instead of making a new `JournalClass()`:
+    /// pushed screens keep the object they got, so a new one would
+    /// split the data between two drafts.
+    func reset() {
+        id = UUID()
+        date = .now
+        emotionName = ""
+        gratitudeText = ""
+        reflectionText = ""
+        selfCorrectionText = ""
+        hopeText = ""
+        verseChapter = ""
+        verseDescription = ""
+        selectedVerse = nil
+        selectedSong = nil
+        songTitle = ""
+    }
+
+    /// The emotion the user picked, or nil when nothing is picked yet.
+    var selectedEmotion: Emotion? {
+        Emotion.find(name: emotionName)
+    }
 
     init(
         id: UUID = UUID(),
@@ -46,6 +70,7 @@ final class JournalClass {
         self.verseChapter = verseChapter
         self.verseDescription = verseDescription
         self.selectedVerse = nil
+        self.selectedSong = nil
         self.songTitle = songTitle
     }
 }
