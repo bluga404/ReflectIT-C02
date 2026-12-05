@@ -4,7 +4,7 @@ title: ReflectIT Privacy Policy
 
 # ReflectIT Privacy Policy
 
-[Baca dalam Bahasa Indonesia](PRIVACY_POLICY_ID)
+[Baca dalam Bahasa Indonesia](PRIVACY_POLICY_ID.md)
 
 Last updated: December 5, 2026
 
