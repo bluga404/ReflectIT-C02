@@ -34,8 +34,17 @@ struct FlowScreen<Content: View>: View {
             .padding(.horizontal, Layout.margin)
             .padding(.top, 8)
             .padding(.bottom, 16)
+            // Tap anywhere outside the text box to close the keyboard.
+            .contentShape(Rectangle())
+            .onTapGesture { hideKeyboard() }
         }
         .scrollDismissesKeyboard(.interactively)
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Selesai") { hideKeyboard() }
+            }
+        }
         .background(Color.backgroundColor.ignoresSafeArea())
         .safeAreaInset(edge: .bottom) {
             PrimaryButton(text: buttonTitle, image: buttonImage, action: action)

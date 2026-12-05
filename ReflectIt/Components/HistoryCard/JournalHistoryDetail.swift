@@ -72,6 +72,11 @@ struct JournalHistoryDetail: View {
         .navigationTitle("Detail Refleksi")
         .navigationBarBackButtonHidden(true)
         .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Selesai") { hideKeyboard() }
+            }
+            
             ToolbarItem(placement: .topBarLeading) {
                 Button {
                     if isChanged {
