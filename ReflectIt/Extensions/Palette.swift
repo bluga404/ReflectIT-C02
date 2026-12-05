@@ -24,6 +24,8 @@ extension Color {
     static let faceMarah = Color(hex: 0xF08A6C)
     /// Face before a feeling is picked.
     static let faceCalm = Color(hex: 0xB4C6D4)
+    /// Resting face on the home screen.
+    static let faceHome = Color(hex: 0x9FC3E0)
 
     // MARK: Pale gradient colors, one per writing step
     static let tintTeduh = Color(hex: 0xD4E4F3)

@@ -26,19 +26,14 @@ struct HomeScreen: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("ReflectIT")
-                        .appText(.screenTitle)
+                        .appText(.cardTitle)
                         .dynamicTypeSize(...DynamicTypeSize.accessibility3)
                         .foregroundColor(.secondaryTextColor)
                         .accessibilityAddTraits(.isHeader)
                         .padding(.top, 8)
                     
                     if journalHistory.isEmpty {
-                        Text("Belum ada refleksi,\nMari bicara pada-Nya")
-                            .appText(.scripture)
-                            .foregroundColor(.secondaryTextColor)
-                            .multilineTextAlignment(.center)
-                            .frame(maxWidth: .infinity)
-                            .padding(.top, 140)
+                        EmptyHome()
                     } else {
                         ForEach(journalHistory) { journal in
                             NavigationLink {
@@ -58,12 +53,15 @@ struct HomeScreen: View {
                 .padding(.horizontal, Layout.margin)
                 .padding(.bottom, 16)
             }
-            .background(Color.backgroundColor.ignoresSafeArea())
+            .background(ScreenBackground(tint: .tintTeduh))
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 12) {
                     PrivacyPolicyLink()
                     
-                    PrimaryButton(text: "Tambah Refleksi", image: "plus") {
+                    PrimaryButton(
+                        text: journalHistory.isEmpty ? "Mulai Refleksi" : "Tambah Refleksi",
+                        image: journalHistory.isEmpty ? nil : "plus"
+                    ) {
                         journalDraft.reset()
                         path.append(AppRoute.EmotionScreen)
                     }
