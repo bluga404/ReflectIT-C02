@@ -27,5 +27,6 @@ struct CardOnly: View {
                     .fill(Color.tertiaryTextColor)
             )
         }
+        .padding(.horizontal, 27)
     }
 }

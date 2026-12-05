@@ -42,11 +42,11 @@ struct VerseScreen: View {
                     .padding(.vertical, 20)
                 }
 
-                PrimaryButton(text: "Mulai Refleksi", image: "arrow.forward", width: 300) {
+                PrimaryButton(text: "Mulai Refleksi", image: "arrow.forward") {
                     path.append(AppRoute.ReflectionPhase1)
                 }
-                .frame(maxWidth: 350)
-                .frame(minHeight: 80)
+                .padding(.horizontal, 27)
+                .padding(.bottom, 10)
             }
         }
         .onAppear {

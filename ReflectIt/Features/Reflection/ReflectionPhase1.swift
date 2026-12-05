@@ -33,8 +33,8 @@ struct ReflectionPhase1: View {
             PrimaryButton(text: "Selanjutnya") {
                 path.append(AppRoute.ReflectionPhase2)
             }
-            .frame(maxWidth: 350)
-            .frame(minHeight: 80)
+            .padding(.horizontal, 27)
+            .padding(.bottom, 10)
         }
     }
 }

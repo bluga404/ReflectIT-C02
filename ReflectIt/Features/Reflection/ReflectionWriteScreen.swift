@@ -28,13 +28,14 @@ struct ReflectionWriteScreen: View {
                     .frame(maxWidth: .infinity, alignment: .topLeading)
 
                 CardTextEditor(config: config, draft: draft)
+                    .padding(.horizontal, 27)
                     .padding(.bottom, 100)
             }
             .scrollDismissesKeyboard(.interactively)
 
             PrimaryButton(text: "Selanjutnya", action: onNext)
-                .frame(maxWidth: 350)
-                .frame(minHeight: 80)
+                .padding(.horizontal, 27)
+                .padding(.bottom, 10)
         }
     }
 }

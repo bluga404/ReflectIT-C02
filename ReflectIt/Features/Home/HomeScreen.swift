@@ -28,7 +28,7 @@ struct HomeScreen: View {
                     .ignoresSafeArea()
                 
                 if journalHistory.isEmpty {
-                    Text("ReflectiT")
+                    Text("ReflectIt")
                         .font(.largeTitle)
                         .padding(.top, 20)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -42,7 +42,7 @@ struct HomeScreen: View {
                 } else {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 16) {
-                            Text("ReflectiT")
+                            Text("ReflectIt")
                                 .font(.largeTitle)
                                 .padding(.top, 20)
                                 .frame(maxWidth: .infinity, alignment: .top)
@@ -76,6 +76,7 @@ struct HomeScreen: View {
             .navigationDestination(for: AppRoute.self) { route in
                 destinationView(for: route)
             }
+
             .alert(
                 "Hapus Refleksi?",
                 isPresented: Binding(
