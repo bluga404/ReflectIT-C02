@@ -19,7 +19,7 @@ struct EmotionScreen: View {
             step: 1,
             title: "Apa yang kamu rasakan hari ini?",
             buttonDisabled: draft.selectedEmotion == nil,
-            tint: draft.selectedEmotion?.type.gradientTint ?? Color.faceCalm.opacity(0.45)
+            tint: draft.screenTint
         ) {
             path.append(AppRoute.VerseScreen)
         } content: {

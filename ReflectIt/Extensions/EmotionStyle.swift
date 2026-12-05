@@ -39,3 +39,16 @@ extension EmotionType {
         }
     }
 }
+
+extension JournalClass {
+    /// Pale color at the top of every screen in the reflection.
+    /// It is the color of the feeling picked on the first screen (DECISIONS.md, 16).
+    var screenTint: Color {
+        selectedEmotion?.type.gradientTint ?? Color.faceCalm.opacity(0.45)
+    }
+
+    /// Strong color of the picked feeling, for small accents.
+    var accentColor: Color {
+        selectedEmotion?.type.faceColor ?? .faceHome
+    }
+}

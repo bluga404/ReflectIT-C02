@@ -27,10 +27,6 @@ extension Color {
     /// Resting face on the home screen.
     static let faceHome = Color(hex: 0x9FC3E0)
 
-    // MARK: Pale gradient colors, one per writing step
+    // MARK: Pale blue for the home screen and the reminder sheet
     static let tintTeduh = Color(hex: 0xD4E4F3)
-    static let tintSyukur = Color(hex: 0xF5DDAA)
-    static let tintRefleksi = Color(hex: 0xC9E8EB)
-    static let tintPengakuan = Color(hex: 0xDDD3F2)
-    static let tintHarapan = Color(hex: 0xC9ECD9)
 }

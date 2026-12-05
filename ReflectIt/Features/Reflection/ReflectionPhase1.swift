@@ -18,13 +18,13 @@ struct ReflectionPhase1: View {
         FlowScreen(
             step: 3,
             title: "Posisikan dirimu di Hadirat Tuhan",
-            tint: .tintTeduh
+            tint: draft.screenTint
         ) {
             path.append(AppRoute.ReflectionPhase2)
         } content: {
             VStack(spacing: 12) {
                 CardOnly()
-                BreathingGlow()
+                HeartbeatGlow(color: draft.accentColor)
             }
         }
     }

@@ -29,5 +29,5 @@ struct ScreenBackground: View {
 }
 
 #Preview {
-    ScreenBackground(tint: .tintSyukur)
+    ScreenBackground(tint: Color.faceSedih.opacity(0.45))
 }
