@@ -24,7 +24,8 @@ struct VerseScreen: View {
             step: 2,
             title: "Firman untukmu hari ini",
             buttonTitle: "Mulai Refleksi",
-            buttonImage: "arrow.forward"
+            buttonImage: "arrow.forward",
+            tint: selectedEmotion.type.gradientTint
         ) {
             path.append(AppRoute.ReflectionPhase1)
         } content: {

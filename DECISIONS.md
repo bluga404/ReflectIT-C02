@@ -11,7 +11,7 @@ Status: **Decided**, **Open**, or **Later**.
 | 2 | Bible text | ALKITAB (TB) © LAI 1974, with written permission from LAI | Apple can ask for proof | Decided |
 | 3 | Devices | iPhone only in version 1 | Layouts are made for phones; iPad needs more work and screenshots | Decided |
 | 4 | App lock | None in version 1; first item of the next update | Keeps version 1 small | Decided |
-| 5 | Songs | Random song from `SongService` for now; per-emotion lists later | Songs are not matched yet | Decided |
+| 5 | Songs | The song card is hidden in version 1 (`AppFeatures.showSong = false`, set by the owner in commit 095d44c). The code that picks a random song from `SongService` stays, so turning it on later is one switch. Per-emotion lists come later. | Songs are not matched to feelings yet | Decided (changed from "random song" to "hidden") |
 | 6 | Privacy policy | English and Indonesian, on GitHub Pages; link on the home screen | Apple needs a public link and one inside the app | Decided |
 | 7 | Apple account | Paid account | Needed to submit | Decided |
 | 8 | Testing | TestFlight with 5 to 10 people for about a week, including one older small phone | Real people find different bugs | Decided |
