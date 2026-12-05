@@ -151,9 +151,11 @@ struct JournalHistoryDetail: View {
             }
             .padding(.leading, 4)
             
-            Label(journal.songTitle.isEmpty ? "Lagu belum tersedia" : journal.songTitle, systemImage: "music.note")
-                .appText(.label)
-                .foregroundColor(Color.verseTextColor)
+            if AppFeatures.showSong {
+                Label(journal.songTitle.isEmpty ? "Lagu belum tersedia" : journal.songTitle, systemImage: "music.note")
+                    .appText(.label)
+                    .foregroundColor(Color.verseTextColor)
+            }
         }
         .padding(.horizontal, 27)
     }

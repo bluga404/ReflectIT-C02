@@ -30,7 +30,9 @@ struct VerseScreen: View {
         } content: {
             VStack(spacing: 16) {
                 VerseOverlay(verse: draft.selectedVerse)
-                SongOverlay(song: draft.selectedSong)
+                if AppFeatures.showSong {
+                    SongOverlay(song: draft.selectedSong)
+                }
                 StartReflectionOverlay()
             }
         }
