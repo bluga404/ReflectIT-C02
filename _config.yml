@@ -5,3 +5,4 @@ exclude:
   - ReflectIt
   - ReflectIt.xcodeproj
   - README.MD
+  - DECISIONS.md
