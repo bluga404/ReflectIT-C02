@@ -1,6 +1,6 @@
 //
 //  SongOverlay.swift
-//  ReflectIt
+//  ReflectIT
 //
 //  Created by Walker Valentinus Simanjuntak on 30/04/26.
 //
@@ -17,39 +17,30 @@ struct SongOverlay: View {
         VStack(alignment: .leading, spacing: 8) {
             if let song {
                 Text(song.songTitle)
-                    .font(.body)
-                    .lineSpacing(4)
-                    .foregroundColor(.black)
+                    .appText(.scripture)
+                    .foregroundColor(.secondaryTextColor)
                     .multilineTextAlignment(.leading)
                 
-                HStack(spacing: 6) {
-                    Image(systemName: "music.note")
-                        .font(.caption)
-                    Text(song.songNumber)
-                        .font(.caption)
-                        .fontWeight(.bold)
-                }
-                .foregroundColor(.primaryTextColor.opacity(0.9))
+                Label(song.songNumber, systemImage: "music.note")
+                    .appText(.label)
+                    .foregroundColor(.primaryTextColor)
             } else {
                 Text("Lagu untuk perasaan ini belum tersedia.")
-                    .font(.body)
-                    .foregroundColor(.black)
+                    .appText(.scripture)
+                    .foregroundColor(.secondaryTextColor)
                     .multilineTextAlignment(.leading)
             }
         }
-        .padding(.horizontal, 24)
-        .padding(.vertical, 20)
-        .frame(maxWidth: 350, minHeight: 80, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(Color.tertiaryTextColor)
-        )
+        .infoCard()
         .overlay(alignment: .bottomTrailing) {
             QuoteIcon(name: "music.quarternote.3").offset(x: -10, y: -10)
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
 #Preview {
     SongOverlay(song: Song.sampleSong)
+        .padding()
+        .background(Color.backgroundColor)
 }

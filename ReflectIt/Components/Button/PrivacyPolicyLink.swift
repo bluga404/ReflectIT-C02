@@ -16,7 +16,7 @@ struct PrivacyPolicyLink: View {
     var body: some View {
         Link(destination: Self.url) {
             Label("Kebijakan Privasi", systemImage: "lock.shield")
-                .font(.footnote)
+                .appText(.note)
                 .foregroundColor(.primaryTextColor)
         }
     }

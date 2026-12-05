@@ -1,6 +1,6 @@
 //
 //  VerseScreen.swift
-//  ReflectIt
+//  ReflectIT
 //
 //  Created by Walker Valentinus Simanjuntak on 29/04/26.
 //
@@ -20,33 +20,18 @@ struct VerseScreen: View {
     }
     
     var body: some View {
-        ZStack {
-            Color.backgroundColor
-                .ignoresSafeArea()
-
-            VStack(spacing: 0) {
-                Text("Firman untukmu\nhari ini")
-                    .font(.largeTitle)
-                    .padding(.top, 20)
-                    .padding(.leading, 27)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-
-                ScrollView {
-                    VStack(spacing: 16) {
-                        VerseOverlay(verse: draft.selectedVerse)
-                        SongOverlay(song: draft.selectedSong)
-                        StartReflectionOverlay()
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.horizontal, 27)
-                    .padding(.vertical, 20)
-                }
-
-                PrimaryButton(text: "Mulai Refleksi", image: "arrow.forward") {
-                    path.append(AppRoute.ReflectionPhase1)
-                }
-                .padding(.horizontal, 27)
-                .padding(.bottom, 10)
+        FlowScreen(
+            step: 2,
+            title: "Firman untukmu hari ini",
+            buttonTitle: "Mulai Refleksi",
+            buttonImage: "arrow.forward"
+        ) {
+            path.append(AppRoute.ReflectionPhase1)
+        } content: {
+            VStack(spacing: 16) {
+                VerseOverlay(verse: draft.selectedVerse)
+                SongOverlay(song: draft.selectedSong)
+                StartReflectionOverlay()
             }
         }
         .onAppear {
@@ -70,5 +55,7 @@ struct VerseScreen: View {
 }
 
 #Preview {
-    VerseScreen(path: .constant(NavigationPath()), draft: JournalClass(emotionName: "Sedih"))
+    NavigationStack {
+        VerseScreen(path: .constant(NavigationPath()), draft: JournalClass(emotionName: "Sedih"))
+    }
 }

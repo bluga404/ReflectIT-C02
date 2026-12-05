@@ -1,6 +1,6 @@
 //
 //  ReflectionPhase1.swift
-//  ReflectIt
+//  ReflectIT
 //
 //  Created by Walker Valentinus Simanjuntak on 30/04/26.
 //
@@ -13,32 +13,16 @@ struct ReflectionPhase1: View {
     var draft: JournalClass
     
     var body: some View {
-        // MARK: Navigation Stack
-        ZStack (alignment: .bottom) {
-            Color.backgroundColor
-                .ignoresSafeArea()
-            
-            Text("Posisikan dirimu di\nHadirat Tuhan")
-                .font(.largeTitle)
-                .padding(.top, 20)
-                .padding(.leading, 27)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            
-            VStack {
-                Spacer()
-                CardOnly()
-                Spacer()
-            }
-            
-            PrimaryButton(text: "Selanjutnya") {
-                path.append(AppRoute.ReflectionPhase2)
-            }
-            .padding(.horizontal, 27)
-            .padding(.bottom, 10)
+        FlowScreen(step: 3, title: "Posisikan dirimu di Hadirat Tuhan") {
+            path.append(AppRoute.ReflectionPhase2)
+        } content: {
+            CardOnly()
         }
     }
 }
 
 #Preview {
-    ReflectionPhase1(path: .constant(NavigationPath()), draft: JournalClass())
+    NavigationStack {
+        ReflectionPhase1(path: .constant(NavigationPath()), draft: JournalClass())
+    }
 }

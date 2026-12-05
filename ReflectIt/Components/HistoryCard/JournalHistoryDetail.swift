@@ -83,6 +83,7 @@ struct JournalHistoryDetail: View {
                     Image(systemName: "xmark")
                         .foregroundColor(.red)
                 }
+                .accessibilityLabel("Tutup")
             }
             
             ToolbarItem(placement: .topBarTrailing) {
@@ -94,20 +95,33 @@ struct JournalHistoryDetail: View {
                         .fontWeight(.bold)
                         .foregroundColor(isChanged ? Color.primaryTextColor : .gray)
                 }
+                .accessibilityLabel("Simpan perubahan")
                 .disabled(!isChanged)
             }
         }
     }
     
+    /// Verse text without the citation line.
+    private var verseText: String {
+        guard !journal.verseDescription.isEmpty else { return "Tidak ada deskripsi ayat." }
+        return journal.verseDescription.components(separatedBy: "\n\n").first ?? journal.verseDescription
+    }
+    
+    /// Citation line saved after the verse, if there is one.
+    private var verseCitation: String? {
+        let parts = journal.verseDescription.components(separatedBy: "\n\n")
+        return parts.count > 1 ? parts.dropFirst().joined(separator: "\n\n") : nil
+    }
+    
     private var headerSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(journal.date.formatted(date: .long, time: .omitted))
-                .font(.title2)
-                .fontWeight(.bold)
+                .appText(.cardTitle)
                 .foregroundColor(.primaryTextColor)
             
             Text("Hari ini kamu merasa \(journal.emotionName)")
-                .font(.subheadline)
+                .appText(.label)
+                .fontWeight(.regular)
                 .foregroundColor(.secondaryTextColor)
         }
         .padding(.horizontal, 27)
@@ -116,20 +130,29 @@ struct JournalHistoryDetail: View {
     private var contextSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Ayat Pegangan", systemImage: "book.fill")
-                .font(.body.bold())
+                .appText(.label)
                 .foregroundColor(Color.verseTextColor)
             
             Text(journal.verseChapter.isEmpty ? "Ayat belum tersedia" : journal.verseChapter)
-                .font(.body)
-                .fontWeight(.bold)
+                .appText(.label)
+                .foregroundColor(.secondaryTextColor)
                 .padding(.leading, 4)
             
-            Text(journal.verseDescription.isEmpty ? "Tidak ada deskripsi ayat." : journal.verseDescription)
-                .font(.body)
-                .padding(.leading, 4)
+            // The saved text is "verse\n\ncitation". Show the citation as a small note.
+            VStack(alignment: .leading, spacing: 6) {
+                Text(verseText)
+                    .appText(.scripture)
+                    .foregroundColor(.secondaryTextColor)
+                if let citation = verseCitation {
+                    Text(citation)
+                        .appText(.note)
+                        .foregroundColor(.primaryTextColor)
+                }
+            }
+            .padding(.leading, 4)
             
             Label(journal.songTitle.isEmpty ? "Lagu belum tersedia" : journal.songTitle, systemImage: "music.note")
-                .font(.body.bold())
+                .appText(.label)
                 .foregroundColor(Color.verseTextColor)
         }
         .padding(.horizontal, 27)
@@ -137,10 +160,10 @@ struct JournalHistoryDetail: View {
     
     private var reflectionSection: some View {
         VStack(alignment: .leading, spacing: 20) {
-            detailSection(title: "UCAPAN SYUKUR", text: $gratitudeText)
-            detailSection(title: "REFLEKSI DIRI", text: $reflectionText)
-            detailSection(title: "KOREKSI DIRI", text: $selfCorrectionText)
-            detailSection(title: "HARAPAN & DOA", text: $hopeText)
+            detailSection(title: "Ucapan syukur", text: $gratitudeText)
+            detailSection(title: "Refleksi diri", text: $reflectionText)
+            detailSection(title: "Koreksi diri", text: $selfCorrectionText)
+            detailSection(title: "Harapan & doa", text: $hopeText)
         }
         .padding(.horizontal, 27)
     }
@@ -149,12 +172,13 @@ struct JournalHistoryDetail: View {
     private func detailSection(title: String, text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
-                .font(.caption)
-                .fontWeight(.bold)
-                .foregroundColor(.gray)
-                .textCase(.uppercase)
+                .appText(.sectionLabel)
+                .foregroundColor(.secondaryTextColor.opacity(0.75))
+                .accessibilityAddTraits(.isHeader)
             
             TextEditor(text: text)
+                .appText(.journal)
+                .foregroundColor(.secondaryTextColor)
                 .tint(Color.primaryTextColor)
                 .frame(minHeight: 110)
                 .padding(10)

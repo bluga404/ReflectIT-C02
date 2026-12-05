@@ -16,6 +16,16 @@ struct Emotion {
         type.rawValue
     }
     
+    /// Short feeling words shown under the name in the list layout.
+    var hint: String {
+        switch type {
+        case .senang: return "Bersyukur, lega"
+        case .sedih: return "Berduka, kecewa"
+        case .takut: return "Cemas, khawatir"
+        case .marah: return "Kesal, terluka"
+        }
+    }
+    
     static let emotionList: [Emotion] = [
         Emotion(emoji: "😊", type: .senang),
         Emotion(emoji: "😢", type: .sedih),

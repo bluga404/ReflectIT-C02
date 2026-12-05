@@ -1,6 +1,6 @@
 //
 //  ReflectionWriteScreen.swift
-//  ReflectIt
+//  ReflectIT
 //
 //  Shared screen for the writing steps of the reflection flow
 //  (gratitude, reflection, confession, hope).
@@ -14,32 +14,23 @@ struct ReflectionWriteScreen: View {
     var draft: JournalClass
     var onNext: () -> Void
 
+    private var isLastStep: Bool { config.step == Layout.totalSteps }
+
     var body: some View {
-        ZStack(alignment: .bottom) {
-            Color.backgroundColor
-                .ignoresSafeArea()
-
-            ScrollView {
-                Text(config.screenTitle)
-                    .font(.largeTitle)
-                    .padding(.top, 20)
-                    .padding(.bottom, 40)
-                    .padding(.leading, 27)
-                    .frame(maxWidth: .infinity, alignment: .topLeading)
-
-                CardTextEditor(config: config, draft: draft)
-                    .padding(.horizontal, 27)
-                    .padding(.bottom, 100)
-            }
-            .scrollDismissesKeyboard(.interactively)
-
-            PrimaryButton(text: "Selanjutnya", action: onNext)
-                .padding(.horizontal, 27)
-                .padding(.bottom, 10)
+        FlowScreen(
+            step: config.step,
+            title: config.screenTitle,
+            buttonTitle: isLastStep ? "Selesai" : "Selanjutnya",
+            buttonImage: isLastStep ? "checkmark" : nil,
+            action: onNext
+        ) {
+            CardTextEditor(config: config, draft: draft)
         }
     }
 }
 
 #Preview {
-    ReflectionWriteScreen(config: .gratitude, draft: JournalClass(), onNext: {})
+    NavigationStack {
+        ReflectionWriteScreen(config: .gratitude, draft: JournalClass(), onNext: {})
+    }
 }

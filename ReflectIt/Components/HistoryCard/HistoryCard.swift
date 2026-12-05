@@ -15,14 +15,12 @@ struct HistoryCard: View {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(journal.date, format: .dateTime.day().month().year())
-                        .font(.title3)
-                        .fontWeight(.bold)
+                        .appText(.listTitle)
                         .foregroundColor(.primaryTextColor)
                     
                     Text("Kamu merasa \(journal.emotionName)")
-                        .font(.caption)
-                        .fontWeight(.semibold)
-                        .foregroundColor(.secondaryTextColor.opacity(0.7))
+                        .appText(.label)
+                        .foregroundColor(.secondaryTextColor.opacity(0.75))
                 }
                 
                 Spacer()
@@ -32,7 +30,7 @@ struct HistoryCard: View {
             }
             
             Text(journal.reflectionText.isEmpty ? "Tidak ada refleksi..." : journal.reflectionText)
-                .font(.subheadline)
+                .appText(.journalSmall)
                 .foregroundColor(.secondaryTextColor)
                 .lineLimit(2)
                 .multilineTextAlignment(.leading)
@@ -46,10 +44,11 @@ struct HistoryCard: View {
                     .foregroundStyle(Color.verseTextColor)
                 
                 Text(journal.verseChapter.isEmpty ? "Ayat belum tersedia" : journal.verseChapter)
-                    .font(.caption)
+                    .appText(.note)
                     .foregroundStyle(Color.verseTextColor)
             }
         }
+        .accessibilityElement(children: .combine)
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(

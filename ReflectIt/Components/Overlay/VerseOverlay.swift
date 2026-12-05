@@ -1,6 +1,6 @@
 //
 //  VerseOverlay.swift
-//  ReflectIt
+//  ReflectIT
 //
 //  Created by Walker Valentinus Simanjuntak on 29/04/26.
 //
@@ -12,54 +12,42 @@ struct VerseOverlay: View {
     let verse: Verse?
     
     var body: some View {
-        
         Group {
             if let verse {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(verse.verseContent)
-                        .font(.body)
-                        .lineSpacing(4)
-                        .foregroundColor(.black)
+                        .appText(.scripture)
+                        .foregroundColor(.secondaryTextColor)
                         .multilineTextAlignment(.leading)
                     
-                    HStack(spacing: 6) {
-                        Image(systemName: "book.closed.fill")
-                            .font(.caption)
-                        Text(verse.verseChapter)
-                            .font(.caption)
-                            .fontWeight(.bold)
-                    }
-                    .foregroundColor(.primaryTextColor.opacity(0.9))
+                    Label(verse.verseChapter, systemImage: "book.closed.fill")
+                        .appText(.label)
+                        .foregroundColor(.primaryTextColor)
 
                     Text(verse.citation)
-                        .font(.caption2)
-                        .foregroundColor(.primaryTextColor.opacity(0.75))
+                        .appText(.note)
+                        .foregroundColor(.primaryTextColor)
                 }
             } else {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text("Ayat untuk perasaan ini belum tersedia.")
-                        .font(.body)
-                        .foregroundColor(.black)
-                        .multilineTextAlignment(.leading)
-                }
+                Text("Ayat untuk perasaan ini belum tersedia.")
+                    .appText(.scripture)
+                    .foregroundColor(.secondaryTextColor)
+                    .multilineTextAlignment(.leading)
             }
         }
-        .padding(.horizontal, 24)
-        .padding(.vertical, 20)
-        .frame(maxWidth: 350, minHeight: 80, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(Color.tertiaryTextColor)
-        )
+        .infoCard()
         .overlay(alignment: .topLeading) {
             QuoteIcon(name: "quote.opening").offset(x: 10, y: 10)
         }
         .overlay(alignment: .bottomTrailing) {
             QuoteIcon(name: "quote.closing").offset(x: -10, y: -10)
         }
+        .accessibilityElement(children: .combine)
     }
 }
 
 #Preview {
     VerseOverlay(verse: VerseService().getRandomVerse(for: Emotion.emotionList[0]))
+        .padding()
+        .background(Color.backgroundColor)
 }

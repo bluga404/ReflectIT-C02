@@ -23,49 +23,43 @@ struct HomeScreen: View {
     var body: some View {
         // MARK: Navigation Stack
         NavigationStack(path: $path) {
-            ZStack (alignment: .bottom) {
-                Color.backgroundColor
-                    .ignoresSafeArea()
-                
-                if journalHistory.isEmpty {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
                     Text("ReflectIT")
-                        .font(.largeTitle)
-                        .padding(.top, 20)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                        .appText(.screenTitle)
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
+                        .foregroundColor(.secondaryTextColor)
+                        .accessibilityAddTraits(.isHeader)
+                        .padding(.top, 8)
                     
-                    VStack {
-                        Spacer()
+                    if journalHistory.isEmpty {
                         Text("Belum ada refleksi,\nMari bicara pada-Nya")
+                            .appText(.scripture)
+                            .foregroundColor(.secondaryTextColor)
                             .multilineTextAlignment(.center)
-                        Spacer()
-                    }
-                } else {
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 16) {
-                            Text("ReflectIT")
-                                .font(.largeTitle)
-                                .padding(.top, 20)
-                                .frame(maxWidth: .infinity, alignment: .top)
-                            
-                            ForEach(journalHistory) { journal in
-                                NavigationLink {
-                                    JournalHistoryDetail(journal: journal)
-                                } label: {
-                                    HistoryCard(journal: journal)
-                                }
-                                .buttonStyle(.plain)
-                                .contextMenu {
-                                    Button("Hapus Refleksi", systemImage: "trash", role: .destructive) {
-                                        journalToDelete = journal
-                                    }
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, 140)
+                    } else {
+                        ForEach(journalHistory) { journal in
+                            NavigationLink {
+                                JournalHistoryDetail(journal: journal)
+                            } label: {
+                                HistoryCard(journal: journal)
+                            }
+                            .buttonStyle(.plain)
+                            .contextMenu {
+                                Button("Hapus Refleksi", systemImage: "trash", role: .destructive) {
+                                    journalToDelete = journal
                                 }
                             }
                         }
-                        .padding(.horizontal, 27)
-                        .padding(.bottom, 120)
                     }
                 }
-                
+                .padding(.horizontal, Layout.margin)
+                .padding(.bottom, 16)
+            }
+            .background(Color.backgroundColor.ignoresSafeArea())
+            .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 12) {
                     PrivacyPolicyLink()
                     
@@ -74,8 +68,9 @@ struct HomeScreen: View {
                         path.append(AppRoute.EmotionScreen)
                     }
                 }
-                .padding(.horizontal, 27)
-                .padding(.bottom, 10)
+                .padding(.horizontal, Layout.margin)
+                .padding(.vertical, 10)
+                .background(Color.backgroundColor)
             }
             .navigationDestination(for: AppRoute.self) { route in
                 destinationView(for: route)
