@@ -23,7 +23,7 @@ extension Color {
     static let faceTakut = Color(hex: 0xB9A6E3)
     static let faceMarah = Color(hex: 0xF08A6C)
     /// Face before a feeling is picked.
-    static let faceCalm = Color(hex: 0x8FB8DE)
+    static let faceCalm = Color(hex: 0xB4C6D4)
 
     // MARK: Pale gradient colors, one per writing step
     static let tintTeduh = Color(hex: 0xD4E4F3)
