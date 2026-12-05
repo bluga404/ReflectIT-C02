@@ -4,7 +4,7 @@ title: Kebijakan Privasi ReflectIT
 
 # Kebijakan Privasi ReflectIT
 
-[Read in English](PRIVACY_POLICY)
+[Read in English](PRIVACY_POLICY.md)
 
 Terakhir diperbarui: 5 Desember 2026
 
