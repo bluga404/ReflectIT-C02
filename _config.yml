@@ -1,0 +1,7 @@
+title: ReflectIT
+theme: jekyll-theme-minimal
+# Only the privacy pages are published; the app source is not part of the site.
+exclude:
+  - ReflectIt
+  - ReflectIt.xcodeproj
+  - README.MD

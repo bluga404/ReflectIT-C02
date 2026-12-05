@@ -28,7 +28,7 @@ struct HomeScreen: View {
                     .ignoresSafeArea()
                 
                 if journalHistory.isEmpty {
-                    Text("ReflectIt")
+                    Text("ReflectIT")
                         .font(.largeTitle)
                         .padding(.top, 20)
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -42,7 +42,7 @@ struct HomeScreen: View {
                 } else {
                     ScrollView {
                         VStack(alignment: .leading, spacing: 16) {
-                            Text("ReflectIt")
+                            Text("ReflectIT")
                                 .font(.largeTitle)
                                 .padding(.top, 20)
                                 .frame(maxWidth: .infinity, alignment: .top)
@@ -62,13 +62,17 @@ struct HomeScreen: View {
                             }
                         }
                         .padding(.horizontal, 27)
-                        .padding(.bottom, 80)
+                        .padding(.bottom, 120)
                     }
                 }
                 
-                PrimaryButton(text: "Tambah Refleksi", image: "plus") {
-                    journalDraft.reset()
-                    path.append(AppRoute.EmotionScreen)
+                VStack(spacing: 12) {
+                    PrivacyPolicyLink()
+                    
+                    PrimaryButton(text: "Tambah Refleksi", image: "plus") {
+                        journalDraft.reset()
+                        path.append(AppRoute.EmotionScreen)
+                    }
                 }
                 .padding(.horizontal, 27)
                 .padding(.bottom, 10)
