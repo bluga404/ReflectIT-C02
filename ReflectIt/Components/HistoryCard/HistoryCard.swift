@@ -25,8 +25,12 @@ struct HistoryCard: View {
                 
                 Spacer()
                 
-                Text(journal.emotionEmoji)
-                    .font(.title2)
+                // A small face in the feeling's color replaces the old emoji.
+                MoodFace(
+                    expression: journal.emotionType?.faceExpression ?? .neutral,
+                    color: journal.emotionType?.faceColor ?? .faceCalm,
+                    size: 38
+                )
             }
             
             Text(journal.reflectionText.isEmpty ? "Tidak ada refleksi..." : journal.reflectionText)
@@ -52,8 +56,12 @@ struct HistoryCard: View {
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
-            RoundedRectangle(cornerRadius: 18)
-                .fill(Color.white)
+            ZStack {
+                RoundedRectangle(cornerRadius: 18).fill(Color.white)
+                // A soft tint of the feeling's color (DECISIONS.md, 26). Under 20 percent.
+                RoundedRectangle(cornerRadius: 18)
+                    .fill((journal.emotionType?.faceColor ?? .faceCalm).opacity(0.18))
+            }
         )
         .overlay(
             RoundedRectangle(cornerRadius: 18)

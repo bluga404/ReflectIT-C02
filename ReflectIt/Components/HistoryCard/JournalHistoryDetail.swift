@@ -42,8 +42,7 @@ struct JournalHistoryDetail: View {
     
     var body: some View {
         ZStack {
-            Color.backgroundColor
-                .ignoresSafeArea()
+            ScreenBackground(tint: journal.emotionType?.gradientTint ?? Color.faceCalm.opacity(0.45))
             
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
@@ -56,7 +55,6 @@ struct JournalHistoryDetail: View {
                 .padding(.vertical, 24)
             }
             .scrollContentBackground(.hidden)
-            .background(Color.backgroundColor)
             .onTapGesture {
                 hideKeyboard()
             }
@@ -70,6 +68,7 @@ struct JournalHistoryDetail: View {
             }
         }
         .navigationTitle("Detail Refleksi")
+        .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
