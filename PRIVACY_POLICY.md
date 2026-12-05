@@ -26,6 +26,10 @@ The current app does not contain advertising or analytics SDKs. It does not use 
 
 If you choose to share crash reports or analytics with app developers in your iPhone settings, or you install a test version through TestFlight, Apple may give us anonymous crash and usage information. That information does not include your journal entries.
 
+## Daily reminder
+
+You can turn on a daily reminder with the bell on the home screen. If you do, iOS asks your permission to send notifications. The reminder is a notification created and delivered on your device at the time you pick. It uses a fixed message and never includes what you wrote. It does not use a server. You can turn it off in the app or in iOS Settings at any time. The time you pick is stored only on your device.
+
 ## Bible text and songs
 
 Bible verses are quoted from ALKITAB (Terjemahan Baru) © LAI 1974, used with permission from Lembaga Alkitab Indonesia. Song suggestions show only the title and number from Kidung Jemaat. The app does not include song lyrics.

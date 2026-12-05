@@ -22,29 +22,54 @@ struct VerseLine: View {
         return words.prefix(3).joined(separator: " ") + "…"
     }
 
+
+    private var icon: some View {
+        Image(systemName: "book.closed.fill")
+            .foregroundColor(.primaryTextColor)
+            .accessibilityHidden(true)
+    }
+
+    private var reference: some View {
+        Text(verse.verseChapter)
+            .appText(.label)
+            .foregroundColor(.primaryTextColor)
+    }
+
+    private var previewText: some View {
+        Text(preview)
+            .appText(.journalSmall)
+            .foregroundColor(.secondaryTextColor)
+    }
+
+    private var chevron: some View {
+        Image(systemName: "chevron.up")
+            .font(.caption)
+            .foregroundColor(.primaryTextColor)
+            .accessibilityHidden(true)
+    }
+
     var body: some View {
         Button { showFull = true } label: {
-            HStack(spacing: 8) {
-                Image(systemName: "book.closed.fill")
-                    .foregroundColor(.primaryTextColor)
-                    .accessibilityHidden(true)
+            // One row if it fits. At large text sizes it stacks instead of overflowing.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) {
+                    icon
+                    reference.fixedSize()
+                    previewText.lineLimit(1)
+                    Spacer(minLength: 0)
+                    chevron
+                }
 
-                Text(verse.verseChapter)
-                    .appText(.label)
-                    .foregroundColor(.primaryTextColor)
-                    .fixedSize()
-
-                Text(preview)
-                    .appText(.journalSmall)
-                    .foregroundColor(.secondaryTextColor)
-                    .lineLimit(1)
-
-                Spacer(minLength: 0)
-
-                Image(systemName: "chevron.up")
-                    .font(.caption)
-                    .foregroundColor(.primaryTextColor)
-                    .accessibilityHidden(true)
+                HStack(alignment: .top, spacing: 8) {
+                    icon
+                    VStack(alignment: .leading, spacing: 2) {
+                        reference
+                        previewText.lineLimit(2)
+                    }
+                    Spacer(minLength: 0)
+                    chevron
+                }
+                .padding(.vertical, 8)
             }
             .padding(.horizontal, 14)
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)

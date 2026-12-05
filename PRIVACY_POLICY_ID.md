@@ -26,6 +26,10 @@ Aplikasi saat ini tidak memuat SDK iklan atau analitik. Aplikasi tidak memakai i
 
 Jika kamu memilih membagikan laporan kerusakan atau analitik kepada pengembang aplikasi di pengaturan iPhone, atau memasang versi uji lewat TestFlight, Apple dapat memberi kami informasi kerusakan dan penggunaan yang anonim. Informasi itu tidak memuat isi refleksimu.
 
+## Pengingat harian
+
+Kamu bisa menyalakan pengingat harian lewat ikon lonceng di layar utama. Jika kamu menyalakannya, iOS meminta izinmu untuk mengirim notifikasi. Pengingat adalah notifikasi yang dibuat dan ditampilkan di perangkatmu pada jam yang kamu pilih. Isinya pesan tetap dan tidak pernah memuat tulisanmu. Tidak ada server yang dipakai. Kamu bisa mematikannya kapan saja di aplikasi atau di Pengaturan iOS. Jam yang kamu pilih hanya disimpan di perangkatmu.
+
 ## Teks Alkitab dan lagu
 
 Ayat Alkitab dikutip dari ALKITAB (Terjemahan Baru) © LAI 1974, dipakai dengan izin dari Lembaga Alkitab Indonesia. Saran lagu hanya menampilkan judul dan nomor dari Kidung Jemaat. Aplikasi tidak memuat syair lagu.

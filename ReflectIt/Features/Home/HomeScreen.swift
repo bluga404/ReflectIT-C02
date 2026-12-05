@@ -15,6 +15,8 @@ struct HomeScreen: View {
     @State private var journalDraft = JournalClass()
     @State private var path = NavigationPath()
     @State private var journalToDelete: JournalModel?
+    @State private var showReminder = false
+    @AppStorage("reminder.enabled") private var reminderOn = false
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \JournalModel.date, order: .reverse) private var journalHistory: [JournalModel]
     
@@ -25,12 +27,25 @@ struct HomeScreen: View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("ReflectIT")
-                        .appText(.cardTitle)
-                        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
-                        .foregroundColor(.secondaryTextColor)
-                        .accessibilityAddTraits(.isHeader)
-                        .padding(.top, 8)
+                    HStack {
+                        Text("ReflectIT")
+                            .appText(.cardTitle)
+                            .dynamicTypeSize(...DynamicTypeSize.accessibility3)
+                            .foregroundColor(.secondaryTextColor)
+                            .accessibilityAddTraits(.isHeader)
+                        
+                        Spacer()
+                        
+                        Button { showReminder = true } label: {
+                            Image(systemName: reminderOn ? "bell.fill" : "bell")
+                                .foregroundColor(.primaryTextColor)
+                                .frame(width: 44, height: 44)
+                                .background(Circle().fill(Color.white.opacity(0.7)))
+                        }
+                        .accessibilityLabel("Pengingat harian")
+                        .accessibilityValue(reminderOn ? "Nyala" : "Mati")
+                    }
+                    .padding(.top, 8)
                     
                     if journalHistory.isEmpty {
                         EmptyHome()
@@ -54,6 +69,11 @@ struct HomeScreen: View {
                 .padding(.bottom, 16)
             }
             .background(ScreenBackground(tint: .tintTeduh))
+            .toolbar(.hidden, for: .navigationBar)
+            .sheet(isPresented: $showReminder) {
+                ReminderSheet()
+                    .presentationDetents([.medium, .large])
+            }
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 12) {
                     PrivacyPolicyLink()
