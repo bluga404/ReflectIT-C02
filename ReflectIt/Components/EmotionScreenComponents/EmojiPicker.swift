@@ -55,7 +55,7 @@ struct EmojiCard: View {
                 Text(emotion.emoji)
                     .font(.system(size: emojiSize))
                 Text(emotion.name)
-                    .font(.title3)
+                    .appText(.emotionName)
                     .fontWeight(isSelected ? .bold : .regular)
             }
             .foregroundColor(isSelected ? .white : .secondaryTextColor)
@@ -104,10 +104,11 @@ struct EmojiRow: View {
                 }
                 
                 Text(emotion.name)
-                    .font(.title3)
+                    .appText(.emotionName)
                     .fontWeight(isSelected ? .bold : .regular)
                 Text(emotion.hint)
-                    .font(.subheadline)
+                    .appText(.label)
+                    .fontWeight(.regular)
                     .foregroundColor(.secondaryTextColor.opacity(0.75))
             }
             .frame(maxWidth: .infinity, alignment: .leading)

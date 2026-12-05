@@ -24,7 +24,8 @@ struct FlowScreen<Content: View>: View {
                 StepProgressBar(current: step, total: Layout.totalSteps)
 
                 Text(title)
-                    .font(.largeTitle)
+                    .appText(.screenTitle)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility3)
                     .foregroundColor(.secondaryTextColor)
                     .accessibilityAddTraits(.isHeader)
 

@@ -23,6 +23,8 @@ struct CardTextEditor: View {
             
             ZStack(alignment: .topLeading) {
                 TextEditor(text: textBinding)
+                    .appText(.journal)
+                    .foregroundColor(.secondaryTextColor)
                     .frame(minHeight: 240)
                     .padding(12)
                     .scrollContentBackground(.hidden)
@@ -34,9 +36,10 @@ struct CardTextEditor: View {
                 // Drawn after the editor so the white box does not cover it.
                 if draft[keyPath: config.keyPath].isEmpty {
                     Text(config.placeholder)
+                        .appText(.journal)
                         .italic()
                         .foregroundColor(Color.secondaryTextColor.opacity(0.65))
-                        .padding(.horizontal, 17)
+                        .padding(.horizontal, 14)
                         .padding(.vertical, 20)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)

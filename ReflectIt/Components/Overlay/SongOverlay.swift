@@ -17,17 +17,16 @@ struct SongOverlay: View {
         VStack(alignment: .leading, spacing: 8) {
             if let song {
                 Text(song.songTitle)
-                    .font(.body)
-                    .lineSpacing(4)
+                    .appText(.scripture)
                     .foregroundColor(.secondaryTextColor)
                     .multilineTextAlignment(.leading)
                 
                 Label(song.songNumber, systemImage: "music.note")
-                    .font(.caption.bold())
+                    .appText(.label)
                     .foregroundColor(.primaryTextColor)
             } else {
                 Text("Lagu untuk perasaan ini belum tersedia.")
-                    .font(.body)
+                    .appText(.scripture)
                     .foregroundColor(.secondaryTextColor)
                     .multilineTextAlignment(.leading)
             }

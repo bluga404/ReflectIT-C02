@@ -26,13 +26,16 @@ struct HomeScreen: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("ReflectIT")
-                        .font(.largeTitle)
+                        .appText(.screenTitle)
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
                         .foregroundColor(.secondaryTextColor)
                         .accessibilityAddTraits(.isHeader)
                         .padding(.top, 8)
                     
                     if journalHistory.isEmpty {
                         Text("Belum ada refleksi,\nMari bicara pada-Nya")
+                            .appText(.scripture)
+                            .foregroundColor(.secondaryTextColor)
                             .multilineTextAlignment(.center)
                             .frame(maxWidth: .infinity)
                             .padding(.top, 140)

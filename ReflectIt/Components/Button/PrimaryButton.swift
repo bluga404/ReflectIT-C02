@@ -20,6 +20,7 @@ struct PrimaryButton: View {
                         .accessibilityHidden(true)
                 }
                 Text(text)
+                    .appText(.button)
             }
             .frame(maxWidth: .infinity, minHeight: 30)
         }

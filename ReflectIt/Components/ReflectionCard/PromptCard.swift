@@ -12,18 +12,19 @@ struct PromptCard: View {
     let text: String
 
     var body: some View {
-        VStack(spacing: 8) {
+        // Left aligned: centered text is harder to read over several lines.
+        VStack(alignment: .leading, spacing: 8) {
             Text(title)
-                .font(.title)
+                .appText(.cardTitle)
                 .foregroundColor(.secondaryTextColor)
                 .accessibilityAddTraits(.isHeader)
 
             Text(text)
-                .font(.body)
+                .appText(.journal)
                 .foregroundColor(.secondaryTextColor)
-                .multilineTextAlignment(.center)
+                .multilineTextAlignment(.leading)
         }
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(20)
         .background(
             RoundedRectangle(cornerRadius: Layout.cardRadius)

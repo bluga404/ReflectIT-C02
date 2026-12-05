@@ -10,8 +10,7 @@ import SwiftUI
 struct StartReflectionOverlay: View {
     var body: some View {
         Text("Marilah kepada-Ku semua yang letih lesu dan berbeban berat, Aku akan memberi kelegaan kepadamu.")
-            .font(.body)
-            .lineSpacing(4)
+            .appText(.scripture)
             .foregroundColor(.secondaryTextColor)
             .multilineTextAlignment(.leading)
             .infoCard()
