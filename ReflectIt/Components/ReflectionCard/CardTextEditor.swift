@@ -1,6 +1,6 @@
 //
 //  CardTextEditor.swift
-//  ReflectIt
+//  ReflectIT
 //
 //  Created by Walker Valentinus Simanjuntak on 01/05/26.
 //
@@ -14,51 +14,34 @@ struct CardTextEditor: View {
     
     var body: some View {
         let textBinding = Binding<String>(
-            get: {
-                draft[keyPath: config.keyPath]
-            },
-            set: { newValue in
-                draft[keyPath: config.keyPath] = newValue
-            }
+            get: { draft[keyPath: config.keyPath] },
+            set: { draft[keyPath: config.keyPath] = $0 }
         )
         
         VStack(spacing: 16) {
+            PromptCard(title: config.title, text: config.description)
             
-            // HEADER
-            VStack(spacing: 8) {
-                Text(config.title)
-                    .font(.largeTitle)
-                
-                Text(config.description)
-                    .multilineTextAlignment(.center)
-            }
-            .padding()
-            .frame(maxWidth: 350)
-            .background(
-                RoundedRectangle(cornerRadius: 16)
-                    .fill(Color.tertiaryTextColor)
-            )
-            
-            // INPUT
             ZStack(alignment: .topLeading) {
+                TextEditor(text: textBinding)
+                    .frame(minHeight: 240)
+                    .padding(12)
+                    .scrollContentBackground(.hidden)
+                    .background(Color.white)
+                    .cornerRadius(12)
+                    .accessibilityLabel(config.title)
+                    .accessibilityHint(config.placeholder)
                 
+                // Drawn after the editor so the white box does not cover it.
                 if draft[keyPath: config.keyPath].isEmpty {
                     Text(config.placeholder)
-                        .foregroundColor(Color.secondaryTextColor.opacity(0.6))
                         .italic()
-                        .padding(.horizontal, 16)
+                        .foregroundColor(Color.secondaryTextColor.opacity(0.65))
+                        .padding(.horizontal, 17)
                         .padding(.vertical, 20)
                         .allowsHitTesting(false)
+                        .accessibilityHidden(true)
                 }
-                
-                TextEditor(text: textBinding)
-                .frame(height: 300)
-                .padding(12)
-                .scrollContentBackground(.hidden)
-                .background(Color.gray.opacity(0.1))
-                .cornerRadius(12)
             }
-            .frame(maxWidth: 350)
         }
     }
 }

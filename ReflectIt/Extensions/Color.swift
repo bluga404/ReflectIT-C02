@@ -34,10 +34,11 @@ extension Color {
         blue: 247 / 255
     )
     
+    // Darker gold so small text passes the 4.5:1 contrast check on white.
     static let verseTextColor = Color(
-        red: 191 / 255,
-        green: 161 / 255,
-        blue: 99 / 255
+        red: 138 / 255,
+        green: 109 / 255,
+        blue: 47 / 255
     )
     
     static let songTextColor = Color(

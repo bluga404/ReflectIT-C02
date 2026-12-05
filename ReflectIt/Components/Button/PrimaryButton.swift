@@ -1,6 +1,6 @@
 //
 //  PrimaryButton.swift
-//  ReflectIt
+//  ReflectIT
 //
 //  Created by Walker Valentinus Simanjuntak on 29/04/26.
 //
@@ -10,8 +10,6 @@ import SwiftUI
 struct PrimaryButton: View {
     var text: String
     var image: String? = nil
-    var height: CGFloat = 30
-    var width: CGFloat = 350
     var action: () -> Void
     
     var body: some View {
@@ -19,13 +17,21 @@ struct PrimaryButton: View {
             HStack(spacing: 8) {
                 if let imageName = image {
                     Image(systemName: imageName)
+                        .accessibilityHidden(true)
                 }
                 Text(text)
             }
-            .frame(maxWidth: width)
-            .frame(height: height)
+            .frame(maxWidth: .infinity, minHeight: 30)
         }
         .buttonStyle(.borderedProminent)
+        .controlSize(.large)
+        // Keeps the pinned button bar from filling the screen at the largest sizes.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .tint(Color.primaryTextColor)
     }
+}
+
+#Preview {
+    PrimaryButton(text: "Selanjutnya", image: "arrow.forward") {}
+        .padding()
 }

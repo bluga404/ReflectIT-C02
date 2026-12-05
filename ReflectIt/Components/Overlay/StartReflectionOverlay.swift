@@ -1,6 +1,6 @@
 //
 //  StartReflectionOverlay.swift
-//  ReflectIt
+//  ReflectIT
 //
 //  Created by Walker Valentinus Simanjuntak on 30/04/26.
 //
@@ -9,27 +9,17 @@ import SwiftUI
 
 struct StartReflectionOverlay: View {
     var body: some View {
-        
-        let displayText = "Marilah kepada-Ku semua yang letih lesu dan berbeban berat, Aku akan memberi kelegaan kepadamu."
-        
-        VStack(alignment: .leading, spacing: 8) {
-            Text(displayText)
-                .font(.body)
-                .lineSpacing(4)
-                .foregroundColor(.black)
-                .multilineTextAlignment(.leading)
-            
-        }
-        .padding(.horizontal, 24)
-        .padding(.vertical, 20)
-        .frame(maxWidth: 350, minHeight: 80, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(Color.tertiaryTextColor)
-        )
+        Text("Marilah kepada-Ku semua yang letih lesu dan berbeban berat, Aku akan memberi kelegaan kepadamu.")
+            .font(.body)
+            .lineSpacing(4)
+            .foregroundColor(.secondaryTextColor)
+            .multilineTextAlignment(.leading)
+            .infoCard()
     }
 }
 
 #Preview {
     StartReflectionOverlay()
+        .padding()
+        .background(Color.backgroundColor)
 }

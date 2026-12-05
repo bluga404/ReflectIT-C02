@@ -1,6 +1,6 @@
 //
 //  EmotionScreen.swift
-//  ReflectIt
+//  ReflectIT
 //
 //  Created by Walker Valentinus Simanjuntak on 29/04/26.
 //
@@ -13,33 +13,22 @@ struct EmotionScreen: View {
     var draft: JournalClass
     
     var body: some View {
-        ZStack (alignment: .bottom) {
-            Color.backgroundColor
-                .ignoresSafeArea()
-            
-            Text("Apa yang kamu\nrasakan hari ini?")
-                .font(.largeTitle)
-                .padding(.top, 10)
-                .padding(.leading, 27)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            
-            VStack {
-                Spacer()
-                EmojiCarouselView(draft: draft)
-                Spacer()
-            }
-            
-            // Stays disabled until an emotion is picked (BE-1).
-            PrimaryButton(text: "Selanjutnya") {
-                path.append(AppRoute.VerseScreen)
-            }
-            .disabled(draft.selectedEmotion == nil)
-            .padding(.horizontal, 27)
-            .padding(.bottom, 10)
+        // The button stays disabled until an emotion is picked (BE-1).
+        FlowScreen(
+            step: 1,
+            title: "Apa yang kamu rasakan hari ini?",
+            buttonDisabled: draft.selectedEmotion == nil
+        ) {
+            path.append(AppRoute.VerseScreen)
+        } content: {
+            EmojiPicker(draft: draft)
+                .padding(.top, 12)
         }
     }
 }
 
 #Preview {
-    EmotionScreen(path: .constant(NavigationPath()), draft: JournalClass())
+    NavigationStack {
+        EmotionScreen(path: .constant(NavigationPath()), draft: JournalClass())
+    }
 }

@@ -1,11 +1,13 @@
 //
 //  ReflectionCardConfig.swift
-//  ReflectIt
+//  ReflectIT
 //
 //  Created by Walker Valentinus Simanjuntak on 01/05/26.
 //
 
 struct ReflectionCardConfig {
+    /// Position in the whole flow (see `Layout.totalSteps`).
+    let step: Int
     let screenTitle: String
     let title: String
     let description: String
@@ -16,7 +18,8 @@ struct ReflectionCardConfig {
 extension ReflectionCardConfig {
     
     static let gratitude = ReflectionCardConfig(
-        screenTitle: "Berikan syukur\nkepada Tuhan",
+        step: 4,
+        screenTitle: "Berikan syukur kepada Tuhan",
         title: "Ucapan Syukur",
         description: "Hal baik apa yang terjadi hari ini dan apa yang ingin kamu syukuri dari hal tersebut?",
         placeholder: "Aku ingin berterima kasih kepada-Mu karena hari ini Engkau telah...",
@@ -24,7 +27,8 @@ extension ReflectionCardConfig {
     )
     
     static let reflection = ReflectionCardConfig(
-        screenTitle: "Tinjau harimu\nbersama Tuhan",
+        step: 5,
+        screenTitle: "Tinjau harimu bersama Tuhan",
         title: "Refleksi Diri",
         description: "Kejadian apa yang kamu alami hari ini? dan apa menurutmu makna ayat yang kamu baca pada kejadian tersebut?",
         placeholder: "Hari ini aku mengalami... dan ayat tadi mengingatkanku bahwa...",
@@ -32,7 +36,8 @@ extension ReflectionCardConfig {
     )
     
     static let confession = ReflectionCardConfig(
-        screenTitle: "Sadari setiap\nkekurangan diri",
+        step: 6,
+        screenTitle: "Sadari setiap kekurangan diri",
         title: "Pengakuan Diri",
         description: "Apa kekurangan atau kesalahan dari hari ini yang ingin kamu perbaiki?",
         placeholder: "Aku menyadari bahwa...",
@@ -40,7 +45,8 @@ extension ReflectionCardConfig {
     )
     
     static let hope = ReflectionCardConfig(
-        screenTitle: "Undang Tuhan untuk\nmembimbingmu",
+        step: 7,
+        screenTitle: "Undang Tuhan untuk membimbingmu",
         title: "Harapan",
         description: "Apa harapan atau kekhawatiranmu yang ingin kamu serahkan pada-Nya?",
         placeholder: "Aku berharap...",

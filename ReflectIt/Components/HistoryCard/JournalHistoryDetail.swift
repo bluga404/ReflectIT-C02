@@ -83,6 +83,7 @@ struct JournalHistoryDetail: View {
                     Image(systemName: "xmark")
                         .foregroundColor(.red)
                 }
+                .accessibilityLabel("Tutup")
             }
             
             ToolbarItem(placement: .topBarTrailing) {
@@ -94,6 +95,7 @@ struct JournalHistoryDetail: View {
                         .fontWeight(.bold)
                         .foregroundColor(isChanged ? Color.primaryTextColor : .gray)
                 }
+                .accessibilityLabel("Simpan perubahan")
                 .disabled(!isChanged)
             }
         }
@@ -151,8 +153,9 @@ struct JournalHistoryDetail: View {
             Text(title)
                 .font(.caption)
                 .fontWeight(.bold)
-                .foregroundColor(.gray)
+                .foregroundColor(.secondaryTextColor.opacity(0.75))
                 .textCase(.uppercase)
+                .accessibilityAddTraits(.isHeader)
             
             TextEditor(text: text)
                 .tint(Color.primaryTextColor)

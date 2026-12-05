@@ -50,6 +50,7 @@ struct HistoryCard: View {
                     .foregroundStyle(Color.verseTextColor)
             }
         }
+        .accessibilityElement(children: .combine)
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
