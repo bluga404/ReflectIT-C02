@@ -57,7 +57,7 @@ struct HeartbeatGlow: View {
             .frame(width: diameter * 1.5, height: diameter * 1.2)
             .accessibilityHidden(true)
 
-            Text("Tarik napas… embuskan…")
+            Text("Tarik napas… hembuskan…")
                 .appText(.journal)
                 .foregroundColor(.primaryTextColor)
                 .multilineTextAlignment(.center)
