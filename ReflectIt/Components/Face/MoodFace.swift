@@ -23,6 +23,8 @@ struct MoodFace: View {
     let expression: FaceExpression
     let color: Color
     var size: CGFloat = 120
+    /// Optional ring around the face, for example the app's main color.
+    var outline: Color? = nil
 
     var body: some View {
         ZStack {
@@ -35,6 +37,10 @@ struct MoodFace: View {
                     )
                 )
                 .shadow(color: color.opacity(0.35), radius: size * 0.08, y: size * 0.04)
+
+            if let outline {
+                Circle().strokeBorder(outline, lineWidth: max(2, size * 0.028))
+            }
 
             features
         }
@@ -64,8 +70,10 @@ struct MoodFace: View {
                 FaceShape.eyes(radius: 0.055).fill(ink)
                 FaceShape.mouth(curve: -0.12, width: 0.16, y: 0.7).stroke(ink, style: .init(lineWidth: line, lineCap: .round))
             case .scared:
-                FaceShape.eyes(radius: 0.07).fill(ink)
-                FaceShape.mouthO.stroke(ink, style: .init(lineWidth: line, lineCap: .round))
+                FaceShape.eyes(radius: 0.058, y: 0.45).fill(ink)
+                FaceShape.worriedBrows.stroke(ink, style: .init(lineWidth: line, lineCap: .round))
+                FaceShape.tremblingMouth.stroke(ink, style: .init(lineWidth: line, lineCap: .round, lineJoin: .round))
+                FaceShape.sweatDrop.fill(Color.white.opacity(0.75))
             case .mad:
                 FaceShape.eyes(radius: 0.05, y: 0.44).fill(ink)
                 FaceShape.brows.stroke(ink, style: .init(lineWidth: line, lineCap: .round))
@@ -122,12 +130,41 @@ private struct FaceShape: Shape {
         }
     }
 
-    static let mouthO = FaceShape { r in
-        Path(ellipseIn: CGRect(
-            x: r.midX - r.width * 0.05,
-            y: r.minY + r.height * 0.62,
-            width: r.width * 0.1,
-            height: r.height * 0.13))
+    /// Inner ends raised: a worried look.
+    static let worriedBrows = FaceShape { r in
+        var p = Path()
+        p.move(to: CGPoint(x: r.minX + r.width * 0.2, y: r.minY + r.height * 0.37))
+        p.addLine(to: CGPoint(x: r.minX + r.width * 0.4, y: r.minY + r.height * 0.3))
+        p.move(to: CGPoint(x: r.minX + r.width * 0.8, y: r.minY + r.height * 0.37))
+        p.addLine(to: CGPoint(x: r.minX + r.width * 0.6, y: r.minY + r.height * 0.3))
+        return p
+    }
+
+    /// A wavy line, like a shaking mouth.
+    static let tremblingMouth = FaceShape { r in
+        var p = Path()
+        let y = r.minY + r.height * 0.7
+        p.move(to: CGPoint(x: r.minX + r.width * 0.33, y: y))
+        p.addQuadCurve(to: CGPoint(x: r.minX + r.width * 0.5, y: y),
+                       control: CGPoint(x: r.minX + r.width * 0.415, y: y - r.height * 0.06))
+        p.addQuadCurve(to: CGPoint(x: r.minX + r.width * 0.67, y: y),
+                       control: CGPoint(x: r.minX + r.width * 0.585, y: y + r.height * 0.06))
+        return p
+    }
+
+    /// A small drop at the temple: nervous sweat.
+    static let sweatDrop = FaceShape { r in
+        var p = Path()
+        let cx = r.minX + r.width * 0.84
+        let top = r.minY + r.height * 0.2
+        p.move(to: CGPoint(x: cx, y: top))
+        p.addQuadCurve(to: CGPoint(x: cx - r.width * 0.035, y: top + r.height * 0.1),
+                       control: CGPoint(x: cx - r.width * 0.045, y: top + r.height * 0.05))
+        p.addQuadCurve(to: CGPoint(x: cx + r.width * 0.035, y: top + r.height * 0.1),
+                       control: CGPoint(x: cx, y: top + r.height * 0.15))
+        p.addQuadCurve(to: CGPoint(x: cx, y: top),
+                       control: CGPoint(x: cx + r.width * 0.045, y: top + r.height * 0.05))
+        return p
     }
 
     static let brows = FaceShape { r in

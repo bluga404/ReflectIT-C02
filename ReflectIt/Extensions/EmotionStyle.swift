@@ -46,9 +46,4 @@ extension JournalClass {
     var screenTint: Color {
         selectedEmotion?.type.gradientTint ?? .tintNeutral
     }
-
-    /// Strong color of the picked feeling, for small accents.
-    var accentColor: Color {
-        selectedEmotion?.type.faceColor ?? .faceHome
-    }
 }

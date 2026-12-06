@@ -22,10 +22,7 @@ struct ReflectionPhase1: View {
         ) {
             path.append(AppRoute.ReflectionPhase2)
         } content: {
-            VStack(spacing: 12) {
-                CardOnly()
-                HeartbeatGlow(color: draft.accentColor)
-            }
+            CardOnly()
         }
     }
 }

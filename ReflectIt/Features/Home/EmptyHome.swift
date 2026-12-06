@@ -13,7 +13,7 @@ struct EmptyHome: View {
 
     var body: some View {
         VStack(spacing: 18) {
-            MoodFace(expression: .calm, color: .faceHome, size: min(faceSize, 200))
+            MoodFace(expression: .calm, color: .faceHome, size: min(faceSize, 200), outline: .primaryTextColor)
                 .breathing()
                 .padding(.top, 36)
 

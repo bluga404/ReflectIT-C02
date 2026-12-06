@@ -44,10 +44,6 @@ struct ReminderSheet: View {
                 .foregroundColor(.secondaryTextColor)
                 .accessibilityAddTraits(.isHeader)
 
-            Text("Satu pesan lembut setiap hari, pada jam yang kamu pilih.")
-                .appText(.journalSmall)
-                .foregroundColor(.secondaryTextColor)
-
             VStack(spacing: 0) {
                 Toggle("Ingatkan aku setiap hari", isOn: switchBinding)
                     .appText(.label)
@@ -83,10 +79,6 @@ struct ReminderSheet: View {
                     .frame(minHeight: 44, alignment: .leading)
                 }
             }
-
-            Text("Pesan dibuat di ponselmu. Isinya tidak pernah memuat tulisanmu.")
-                .appText(.note)
-                .foregroundColor(.secondaryTextColor.opacity(0.8))
 
             Spacer(minLength: 0)
 

@@ -25,7 +25,7 @@ extension Color {
     /// Face before a feeling is picked.
     static let faceCalm = Color(hex: 0xB4C6D4)
     /// Resting face on the home screen.
-    static let faceHome = Color(hex: 0x9FC3E0)
+    static let faceHome = Color(hex: 0xC9CED3)
 
     // MARK: Neutral color for the home screen, the reminder sheet, and before a feeling is picked.
     // Warm gray: it is not close to any of the four feeling colors, so a pick always shows a clear change.
