@@ -21,6 +21,10 @@ struct CardTextEditor: View {
         VStack(spacing: 16) {
             PromptCard(title: config.title, text: config.description)
             
+            if config.showsVerse, let verse = draft.selectedVerse {
+                VerseLine(verse: verse)
+            }
+            
             ZStack(alignment: .topLeading) {
                 TextEditor(text: textBinding)
                     .appText(.journal)

@@ -24,13 +24,16 @@ struct VerseScreen: View {
             step: 2,
             title: "Firman untukmu hari ini",
             buttonTitle: "Mulai Refleksi",
-            buttonImage: "arrow.forward"
+            buttonImage: "arrow.forward",
+            tint: draft.screenTint
         ) {
             path.append(AppRoute.ReflectionPhase1)
         } content: {
             VStack(spacing: 16) {
                 VerseOverlay(verse: draft.selectedVerse)
-                SongOverlay(song: draft.selectedSong)
+                if AppFeatures.showSong {
+                    SongOverlay(song: draft.selectedSong)
+                }
                 StartReflectionOverlay()
             }
         }

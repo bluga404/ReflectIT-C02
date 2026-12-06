@@ -50,3 +50,8 @@ final class JournalModel {
         self.songTitle = songTitle
     }
 }
+
+extension JournalModel {
+    /// The saved feeling as a type, or nil for an unknown name.
+    var emotionType: EmotionType? { EmotionType(rawValue: emotionName) }
+}

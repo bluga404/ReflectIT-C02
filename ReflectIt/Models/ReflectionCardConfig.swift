@@ -13,6 +13,8 @@ struct ReflectionCardConfig {
     let description: String
     let placeholder: String
     let keyPath: ReferenceWritableKeyPath<JournalClass, String>
+    /// Show a small verse line under the prompt (Refleksi only).
+    var showsVerse: Bool = false
 }
 
 extension ReflectionCardConfig {
@@ -32,7 +34,8 @@ extension ReflectionCardConfig {
         title: "Refleksi Diri",
         description: "Kejadian apa yang kamu alami hari ini? dan apa menurutmu makna ayat yang kamu baca pada kejadian tersebut?",
         placeholder: "Hari ini aku mengalami... dan ayat tadi mengingatkanku bahwa...",
-        keyPath: \.reflectionText
+        keyPath: \.reflectionText,
+        showsVerse: true
     )
     
     static let confession = ReflectionCardConfig(
@@ -48,7 +51,7 @@ extension ReflectionCardConfig {
         step: 7,
         screenTitle: "Undang Tuhan untuk membimbingmu",
         title: "Harapan",
-        description: "Apa harapan atau kekhawatiranmu yang ingin kamu serahkan pada-Nya?",
+        description: "Apa harapan atau kekhawatiranmu yang ingin kamu serahkan pada‑Nya?",
         placeholder: "Aku berharap...",
         keyPath: \.hopeText
     )

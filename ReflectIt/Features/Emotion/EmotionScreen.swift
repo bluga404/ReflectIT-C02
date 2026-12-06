@@ -13,16 +13,17 @@ struct EmotionScreen: View {
     var draft: JournalClass
     
     var body: some View {
-        // The button stays disabled until an emotion is picked (BE-1).
+        // The button stays disabled until a feeling is picked (BE-1).
+        // The color at the top follows the picked feeling.
         FlowScreen(
             step: 1,
             title: "Apa yang kamu rasakan hari ini?",
-            buttonDisabled: draft.selectedEmotion == nil
+            buttonDisabled: draft.selectedEmotion == nil,
+            tint: draft.screenTint
         ) {
             path.append(AppRoute.VerseScreen)
         } content: {
-            EmojiPicker(draft: draft)
-                .padding(.top, 12)
+            FeelingPicker(draft: draft)
         }
     }
 }

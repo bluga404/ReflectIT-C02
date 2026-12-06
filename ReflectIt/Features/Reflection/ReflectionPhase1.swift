@@ -2,6 +2,8 @@
 //  ReflectionPhase1.swift
 //  ReflectIT
 //
+//  "Saat Teduh": a quiet moment before writing. No text box.
+//
 //  Created by Walker Valentinus Simanjuntak on 30/04/26.
 //
 
@@ -13,7 +15,11 @@ struct ReflectionPhase1: View {
     var draft: JournalClass
     
     var body: some View {
-        FlowScreen(step: 3, title: "Posisikan dirimu di Hadirat Tuhan") {
+        FlowScreen(
+            step: 3,
+            title: "Posisikan dirimu di Hadirat Tuhan",
+            tint: draft.screenTint
+        ) {
             path.append(AppRoute.ReflectionPhase2)
         } content: {
             CardOnly()

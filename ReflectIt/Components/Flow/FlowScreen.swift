@@ -15,6 +15,8 @@ struct FlowScreen<Content: View>: View {
     var buttonTitle: String = "Selanjutnya"
     var buttonImage: String? = nil
     var buttonDisabled: Bool = false
+    /// Color at the top of the screen. It fades into the cream background.
+    var tint: Color = .backgroundColor
     let action: () -> Void
     @ViewBuilder var content: Content
 
@@ -34,9 +36,12 @@ struct FlowScreen<Content: View>: View {
             .padding(.horizontal, Layout.margin)
             .padding(.top, 8)
             .padding(.bottom, 16)
+            // Tap anywhere outside the text box to close the keyboard.
+            .contentShape(Rectangle())
+            .onTapGesture { hideKeyboard() }
         }
         .scrollDismissesKeyboard(.interactively)
-        .background(Color.backgroundColor.ignoresSafeArea())
+        .background(ScreenBackground(tint: tint))
         .safeAreaInset(edge: .bottom) {
             PrimaryButton(text: buttonTitle, image: buttonImage, action: action)
                 .disabled(buttonDisabled)
