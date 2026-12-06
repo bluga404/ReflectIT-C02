@@ -71,11 +71,6 @@ struct JournalHistoryDetail: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
         .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button("Selesai") { hideKeyboard() }
-            }
-            
             ToolbarItem(placement: .topBarLeading) {
                 Button {
                     if isChanged {

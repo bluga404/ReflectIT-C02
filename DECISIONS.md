@@ -38,12 +38,13 @@ Status: **Decided**, **Open**, or **Later**.
 | 24 | Feeling colors | Senang warm yellow (#f4c542), Sedih soft blue (#8fb8de), Takut lilac (#b9a6e3), Marah soft coral (#f08a6c). The clash with the old per-step colors is gone (see 16). | Warm and calm look kept | Decided |
 | 25 | Verse screen ("Firman untukmu") | The top gradient uses the color of the feeling just picked, pale at the top and fading to cream. The verse, song and quiet-time cards stay soft cream with dark text. | The screen answers the person's choice | Built |
 | 26 | Saved reflections | Each card in the home list gets a soft tint of its feeling's color (under 20 percent, text stays dark). The detail screen gets the same gradient on top. No streak and no counts. | Looking back shows the feelings as a row of soft colors | Built |
+| 27 | Neutral color | The home screen, the reminder sheet, and the feeling screen before a pick use a warm gray (#DDD9D2). It is not close to any feeling color, so every pick shows a clear change. | The old pale blue looked like Sedih | Built |
 
 ## Bugs to fix
 
 | # | Bug | Planned fix |
 |---|---|---|
-| B1 (fixed) | While writing, the keyboard cannot be closed by tapping elsewhere. The only way out is the "Selanjutnya" button. | Tap outside the box closes the keyboard. Add a "Selesai" button on the keyboard bar. Keep drag-down. Applies to the writing screens and the saved-entry screen. |
+| B1 (fixed) | While writing, the keyboard could not be closed by tapping elsewhere. | Tap outside the box closes the keyboard, and dragging down closes it too. A "Selesai" button above the keyboard was tried and removed at the user's request. |
 
 ## Open points
 

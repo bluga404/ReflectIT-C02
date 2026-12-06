@@ -41,12 +41,6 @@ struct FlowScreen<Content: View>: View {
             .onTapGesture { hideKeyboard() }
         }
         .scrollDismissesKeyboard(.interactively)
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Spacer()
-                Button("Selesai") { hideKeyboard() }
-            }
-        }
         .background(ScreenBackground(tint: tint))
         .safeAreaInset(edge: .bottom) {
             PrimaryButton(text: buttonTitle, image: buttonImage, action: action)

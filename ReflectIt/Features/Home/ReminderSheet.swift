@@ -93,7 +93,7 @@ struct ReminderSheet: View {
             PrimaryButton(text: "Selesai") { dismiss() }
         }
         .padding(Layout.margin)
-        .background(ScreenBackground(tint: .tintTeduh, height: 220))
+        .background(ScreenBackground(tint: .tintNeutral, height: 220))
         .task { await refreshBlocked() }
     }
 

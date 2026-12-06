@@ -36,5 +36,5 @@ struct EmptyHome: View {
 #Preview {
     EmptyHome()
         .padding()
-        .background(ScreenBackground(tint: .tintTeduh))
+        .background(ScreenBackground(tint: .tintNeutral))
 }

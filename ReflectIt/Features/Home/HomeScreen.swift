@@ -68,7 +68,7 @@ struct HomeScreen: View {
                 .padding(.horizontal, Layout.margin)
                 .padding(.bottom, 16)
             }
-            .background(ScreenBackground(tint: .tintTeduh))
+            .background(ScreenBackground(tint: .tintNeutral))
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showReminder) {
                 ReminderSheet()

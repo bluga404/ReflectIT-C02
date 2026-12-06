@@ -27,6 +27,7 @@ extension Color {
     /// Resting face on the home screen.
     static let faceHome = Color(hex: 0x9FC3E0)
 
-    // MARK: Pale blue for the home screen and the reminder sheet
-    static let tintTeduh = Color(hex: 0xD4E4F3)
+    // MARK: Neutral color for the home screen, the reminder sheet, and before a feeling is picked.
+    // Warm gray: it is not close to any of the four feeling colors, so a pick always shows a clear change.
+    static let tintNeutral = Color(hex: 0xDDD9D2)
 }
